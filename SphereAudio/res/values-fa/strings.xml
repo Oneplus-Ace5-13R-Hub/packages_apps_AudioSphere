@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">جلوه‌های صوتی</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">استفاده از Sphere Audio</string>
+    <string name="sound_effects_unavailable">Sphere Audio در دسترس نیست</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">بلندگو</string>
+    <string name="sound_effects_headphones">هدفون</string>
+    <string name="sound_effects_off_headphones">خاموش برای هدفون</string>
+    <string name="sound_effects_blocked">هنگام پخش %s موقتاً متوقف است</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">هوشمند</string>
+    <string name="sound_effects_mode_smart_summary">انتخاب خودکار جلوه‌های صوتی</string>
+    <string name="sound_effects_mode_immersive">دربرگیرنده</string>
+    <string name="sound_effects_mode_immersive_summary">صدای فراگیر سه‌بعدی گسترده‌تر</string>
+    <string name="sound_effects_mode_fidelity">بازآفرینی دقیق</string>
+    <string name="sound_effects_mode_fidelity_summary">صدای واضح‌تر و واقعی‌تر</string>
+    <string name="sound_effects_mode_custom">سفارشی</string>
+    <string name="sound_effects_mode_custom_summary">تنظیمات اکولایزر سفارشی</string>
+    <string name="sound_effects_section_mode">حالت‌های Sphere Audio</string>
+    <string name="sound_effects_mode_game_summary">جزئیات صدای بازی‌ها را برجسته می‌کند، انگار در میدان هستید</string>
+    <string name="sound_effects_mode_game">بازی‌ها</string>
+    <string name="sound_effects_scene_standard">استاندارد</string>
+    <string name="sound_effects_scene_video">ویدیو</string>
+    <string name="sound_effects_scene_music">موسیقی</string>
+    <string name="sound_effects_scene_gaming">بازی</string>
+    <string name="sound_effects_scene_voice">گفتار</string>
+    <string name="sound_effects_scene_short_video">ویدیوی کوتاه</string>
+    <string name="sound_effects_eq_title">اکوالایزر</string>
+    <string name="sound_effects_eq_speaker">بلندگو</string>
+    <string name="sound_effects_eq_headphones">هدفون</string>
+    <string name="sound_effects_eq_reset">بازنشانی</string>
+    <string name="sound_effects_preset_pop">پاپ</string>
+    <string name="sound_effects_preset_rock">راک</string>
+    <string name="sound_effects_preset_electronic">الکترونیک</string>
+    <string name="sound_effects_preset_classical">کلاسیک</string>
+    <string name="sound_effects_preset_vocal">تقویت صدا</string>
+    <string name="sound_effects_preset_bass">تقویت باس</string>
+    <string name="sound_effects_preset_treble">تقویت صدای زیر</string>
+    <string name="sound_effects_preset_custom">سفارشی</string>
+    <string name="sound_effects_spatial_title">"صدای فضایی"</string>
+    <string name="sound_effects_spatial_summary">صدای فراگیر از بلندگوی تلفن</string>
+</resources>

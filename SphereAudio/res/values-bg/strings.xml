@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Звукови ефекти</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">Използване на Sphere Audio</string>
+    <string name="sound_effects_unavailable">Sphere Audio не е налице</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">Високоговорител</string>
+    <string name="sound_effects_headphones">Слушалки</string>
+    <string name="sound_effects_off_headphones">Изключено за слушалки</string>
+    <string name="sound_effects_blocked">На пауза, докато %s възпроизвежда звук</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Интелигентен</string>
+    <string name="sound_effects_mode_smart_summary">Автоматичен избор на звукови ефекти</string>
+    <string name="sound_effects_mode_immersive">Обгръщащ</string>
+    <string name="sound_effects_mode_immersive_summary">По-широк 3D съраунд звук</string>
+    <string name="sound_effects_mode_fidelity">Вярност</string>
+    <string name="sound_effects_mode_fidelity_summary">По-ясен и по-реалистичен звук</string>
+    <string name="sound_effects_mode_custom">Персонализирано</string>
+    <string name="sound_effects_mode_custom_summary">Персонализирани настройки на еквалайзера</string>
+    <string name="sound_effects_section_mode">Режими на Sphere Audio</string>
+    <string name="sound_effects_mode_game_summary">Подчертава детайлите в звука на игрите, сякаш сте на арената</string>
+    <string name="sound_effects_mode_game">Игри</string>
+    <string name="sound_effects_scene_standard">Стандартно</string>
+    <string name="sound_effects_scene_video">Видео</string>
+    <string name="sound_effects_scene_music">Музика</string>
+    <string name="sound_effects_scene_gaming">Игри</string>
+    <string name="sound_effects_scene_voice">Реч</string>
+    <string name="sound_effects_scene_short_video">Кратко видео</string>
+    <string name="sound_effects_eq_title">Еквалайзер</string>
+    <string name="sound_effects_eq_speaker">Високоговорител</string>
+    <string name="sound_effects_eq_headphones">Слушалки</string>
+    <string name="sound_effects_eq_reset">Нулиране</string>
+    <string name="sound_effects_preset_pop">Поп</string>
+    <string name="sound_effects_preset_rock">Рок</string>
+    <string name="sound_effects_preset_electronic">Електронна</string>
+    <string name="sound_effects_preset_classical">Класическа</string>
+    <string name="sound_effects_preset_vocal">Усилване на вокалите</string>
+    <string name="sound_effects_preset_bass">Усилване на баса</string>
+    <string name="sound_effects_preset_treble">Усилване на високите честоти</string>
+    <string name="sound_effects_preset_custom">Персонализирано</string>
+    <string name="sound_effects_spatial_title">"Пространствено аудио"</string>
+    <string name="sound_effects_spatial_summary">Съраунд звук от високоговорителя на телефона</string>
+</resources>

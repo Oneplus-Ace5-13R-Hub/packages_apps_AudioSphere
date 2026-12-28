@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Zvučni efekti</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">Koristi Sphere Audio</string>
+    <string name="sound_effects_unavailable">Sphere Audio nije dostupan</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">Zvučnik</string>
+    <string name="sound_effects_headphones">Slušalice</string>
+    <string name="sound_effects_off_headphones">Isključeno za slušalice</string>
+    <string name="sound_effects_blocked">Pauzirano dok %s reprodukuje zvuk</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Inteligentan</string>
+    <string name="sound_effects_mode_smart_summary">Automatski odaberite zvučne efekte</string>
+    <string name="sound_effects_mode_immersive">Obavijajući</string>
+    <string name="sound_effects_mode_immersive_summary">Širi 3D surround zvuk</string>
+    <string name="sound_effects_mode_fidelity">Vjernost</string>
+    <string name="sound_effects_mode_fidelity_summary">Jasniji i realističniji zvuk</string>
+    <string name="sound_effects_mode_custom">Prilagođeno</string>
+    <string name="sound_effects_mode_custom_summary">Prilagođene postavke ekvilajzera</string>
+    <string name="sound_effects_section_mode">Režimi Sphere Audio</string>
+    <string name="sound_effects_mode_game_summary">Istiće detalje u zvuku igara kao da ste u areni</string>
+    <string name="sound_effects_mode_game">Igre</string>
+    <string name="sound_effects_scene_standard">Standardno</string>
+    <string name="sound_effects_scene_video">Video</string>
+    <string name="sound_effects_scene_music">Muzika</string>
+    <string name="sound_effects_scene_gaming">Igranje</string>
+    <string name="sound_effects_scene_voice">Govor</string>
+    <string name="sound_effects_scene_short_video">Kratki video</string>
+    <string name="sound_effects_eq_title">Ekvilajzer</string>
+    <string name="sound_effects_eq_speaker">Zvučnik</string>
+    <string name="sound_effects_eq_headphones">Slušalice</string>
+    <string name="sound_effects_eq_reset">Ponovo postavi</string>
+    <string name="sound_effects_preset_pop">Pop</string>
+    <string name="sound_effects_preset_rock">Rock</string>
+    <string name="sound_effects_preset_electronic">Elektronska</string>
+    <string name="sound_effects_preset_classical">Klasična</string>
+    <string name="sound_effects_preset_vocal">Pojačanje vokala</string>
+    <string name="sound_effects_preset_bass">Pojačanje basa</string>
+    <string name="sound_effects_preset_treble">Pojačanje visokog tona</string>
+    <string name="sound_effects_preset_custom">Prilagođeno</string>
+    <string name="sound_effects_spatial_title">"Prostorni zvuk"</string>
+    <string name="sound_effects_spatial_summary">Surround zvuk iz zvučnika telefona</string>
+</resources>

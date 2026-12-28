@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">کاریگەرییە دەنگییەکان</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">بەکارهێنانی Sphere Audio</string>
+    <string name="sound_effects_unavailable">Sphere Audio بەردەست نییە</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">بڵندگۆ</string>
+    <string name="sound_effects_headphones">بیستۆک</string>
+    <string name="sound_effects_off_headphones">ناچالاکە بۆ بیستۆک</string>
+    <string name="sound_effects_blocked">ڕاگیراوە لە کاتێکدا %s لێدەدات</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">زیرەک</string>
+    <string name="sound_effects_mode_smart_summary">کاریگەرییە دەنگییەکان بە خۆکار هەڵدەبژێرێت</string>
+    <string name="sound_effects_mode_immersive">دەوروبەر</string>
+    <string name="sound_effects_mode_immersive_summary">دەنگی دەوروبەری 3D فراوانتر</string>
+    <string name="sound_effects_mode_fidelity">ڕەسەنایەتی</string>
+    <string name="sound_effects_mode_fidelity_summary">دەنگی ڕوونتر و ڕاستەقینەتر</string>
+    <string name="sound_effects_mode_custom">تایبەت</string>
+    <string name="sound_effects_mode_custom_summary">ڕێکخستنە تایبەتەکانی یەکسانکەر</string>
+    <string name="sound_effects_section_mode">دۆخەکانی Sphere Audio</string>
+    <string name="sound_effects_mode_game_summary">وردەکاری دەنگی یارییەکان دەردەخات، وەک ئەوەی لە یاریگادایە</string>
+    <string name="sound_effects_mode_game">یارییەکان</string>
+    <string name="sound_effects_scene_standard">ستاندارد</string>
+    <string name="sound_effects_scene_video">ڤیدیۆ</string>
+    <string name="sound_effects_scene_music">مۆسیقا</string>
+    <string name="sound_effects_scene_gaming">یاری</string>
+    <string name="sound_effects_scene_voice">قسەکردن</string>
+    <string name="sound_effects_scene_short_video">ڤیدیۆی کورت</string>
+    <string name="sound_effects_eq_title">یەکسانکەر</string>
+    <string name="sound_effects_eq_speaker">بڵندگۆ</string>
+    <string name="sound_effects_eq_headphones">بیستۆک</string>
+    <string name="sound_effects_eq_reset">ڕێکخستنەوە</string>
+    <string name="sound_effects_preset_pop">پۆپ</string>
+    <string name="sound_effects_preset_rock">ڕۆک</string>
+    <string name="sound_effects_preset_electronic">ئەلیکترۆنی</string>
+    <string name="sound_effects_preset_classical">کلاسیک</string>
+    <string name="sound_effects_preset_vocal">بەهێزکردنی دەنگی گۆرانی</string>
+    <string name="sound_effects_preset_bass">بەهێزکردنی باس</string>
+    <string name="sound_effects_preset_treble">بەهێزکردنی دەنگە بەرزەکان</string>
+    <string name="sound_effects_preset_custom">تایبەت</string>
+    <string name="sound_effects_spatial_title">دەنگی بۆشایی</string>
+    <string name="sound_effects_spatial_summary">دەنگی دەوروبەر لە بڵندگۆی مۆبایلەکەوە</string>
+</resources>

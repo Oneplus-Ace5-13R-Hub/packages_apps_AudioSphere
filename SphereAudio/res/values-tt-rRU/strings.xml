@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Тавыш эффектлары</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">Sphere Audio куллану</string>
+    <string name="sound_effects_unavailable">Sphere Audio кулланып булмый</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">Динамик</string>
+    <string name="sound_effects_headphones">Колакчыннар</string>
+    <string name="sound_effects_off_headphones">Колакчыннар өчен сүндерелгән</string>
+    <string name="sound_effects_blocked">%s уйнаганда туктатылган</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Акыллы</string>
+    <string name="sound_effects_mode_smart_summary">Тавыш эффектларын автоматик сайлый</string>
+    <string name="sound_effects_mode_immersive">Чорнаучы</string>
+    <string name="sound_effects_mode_immersive_summary">Киңрәк 3D әйләнә-тирә тавыш</string>
+    <string name="sound_effects_mode_fidelity">Төгәллек</string>
+    <string name="sound_effects_mode_fidelity_summary">Ачыграк һәм реалистикрак тавыш</string>
+    <string name="sound_effects_mode_custom">Шәхси</string>
+    <string name="sound_effects_mode_custom_summary">Шәхси эквалайзер көйләүләре</string>
+    <string name="sound_effects_section_mode">Sphere Audio режимнары</string>
+    <string name="sound_effects_mode_game_summary">Уен тавышындагы детальләрне, әллә аренада дигән сыман ассызыклый</string>
+    <string name="sound_effects_mode_game">Уеннар</string>
+    <string name="sound_effects_scene_standard">Стандарт</string>
+    <string name="sound_effects_scene_video">Видео</string>
+    <string name="sound_effects_scene_music">Музыка</string>
+    <string name="sound_effects_scene_gaming">Уеннар</string>
+    <string name="sound_effects_scene_voice">Сөйләм</string>
+    <string name="sound_effects_scene_short_video">Кыска видео</string>
+    <string name="sound_effects_eq_title">Эквалайзер</string>
+    <string name="sound_effects_eq_speaker">Динамик</string>
+    <string name="sound_effects_eq_headphones">Колакчыннар</string>
+    <string name="sound_effects_eq_reset">Ташлау</string>
+    <string name="sound_effects_preset_pop">Поп</string>
+    <string name="sound_effects_preset_rock">Рок</string>
+    <string name="sound_effects_preset_electronic">Электрон</string>
+    <string name="sound_effects_preset_classical">Классик</string>
+    <string name="sound_effects_preset_vocal">Вокалны көчәйтү</string>
+    <string name="sound_effects_preset_bass">Басны көчәйтү</string>
+    <string name="sound_effects_preset_treble">Югары ешлыкларны көчәйтү</string>
+    <string name="sound_effects_preset_custom">Шәхси</string>
+    <string name="sound_effects_spatial_title">Киңлекле тавыш</string>
+    <string name="sound_effects_spatial_summary">Телефон динамигыннан әйләнә-тирә тавыш</string>
+</resources>

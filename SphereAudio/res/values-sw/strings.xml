@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Athari za sauti</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">Tumia Sphere Audio</string>
+    <string name="sound_effects_unavailable">Sphere Audio haipatikani</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">Spika</string>
+    <string name="sound_effects_headphones">Vipokea sauti vya kichwani</string>
+    <string name="sound_effects_off_headphones">Imezimwa kwa vipokea sauti vya kichwani</string>
+    <string name="sound_effects_blocked">Imesitishwa wakati %s inacheza</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Werevu</string>
+    <string name="sound_effects_mode_smart_summary">Chagua athari za sauti kiotomatiki</string>
+    <string name="sound_effects_mode_immersive">Inayozunguka</string>
+    <string name="sound_effects_mode_immersive_summary">Sauti halisi ya mzunguko ya 3D</string>
+    <string name="sound_effects_mode_fidelity">Uaminifu</string>
+    <string name="sound_effects_mode_fidelity_summary">Sauti wazi na ya kweli zaidi</string>
+    <string name="sound_effects_mode_custom">Maalum</string>
+    <string name="sound_effects_mode_custom_summary">Mipangilio maalum ya kusawazisha</string>
+    <string name="sound_effects_section_mode">Hali za Sphere Audio</string>
+    <string name="sound_effects_mode_game_summary">Huonyesha maelezo katika sauti ya michezo, kana kwamba uko uwanjani</string>
+    <string name="sound_effects_mode_game">Michezo</string>
+    <string name="sound_effects_scene_standard">Kawaida</string>
+    <string name="sound_effects_scene_video">Video</string>
+    <string name="sound_effects_scene_music">Muziki</string>
+    <string name="sound_effects_scene_gaming">Michezo</string>
+    <string name="sound_effects_scene_voice">Mazungumzo</string>
+    <string name="sound_effects_scene_short_video">Video fupi</string>
+    <string name="sound_effects_eq_title">Kisawazishaji</string>
+    <string name="sound_effects_eq_speaker">Spika</string>
+    <string name="sound_effects_eq_headphones">Vipokea sauti vya kichwani</string>
+    <string name="sound_effects_eq_reset">Weka upya</string>
+    <string name="sound_effects_preset_pop">Muziki Pendwa</string>
+    <string name="sound_effects_preset_rock">Rock</string>
+    <string name="sound_effects_preset_electronic">Elektroniki</string>
+    <string name="sound_effects_preset_classical">Wa jadi</string>
+    <string name="sound_effects_preset_vocal">Kukuza sauti</string>
+    <string name="sound_effects_preset_bass">Nyongeza ya besi</string>
+    <string name="sound_effects_preset_treble">Kuongezeka kwa treble</string>
+    <string name="sound_effects_preset_custom">Maalum</string>
+    <string name="sound_effects_spatial_title">"Sauti Inayojirekebisha"</string>
+    <string name="sound_effects_spatial_summary">Sauti ya mzunguko kutoka kwenye spika ya simu</string>
+</resources>

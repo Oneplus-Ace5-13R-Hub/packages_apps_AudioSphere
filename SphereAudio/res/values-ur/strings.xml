@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">آواز کے اثرات</string>
+    <string name="sound_effects_summary">Sphere Audio</string>
+    <string name="sound_effects_switch">Sphere Audio استعمال کریں</string>
+    <string name="sound_effects_unavailable">Sphere Audio دستیاب نہیں ہے</string>
+    <string name="sound_effects_stage_label">Sphere Audio</string>
+    <string name="sound_effects_speaker">اسپیکر</string>
+    <string name="sound_effects_headphones">ہیڈ فونز</string>
+    <string name="sound_effects_off_headphones">ہیڈ فونز کے لیے آف</string>
+    <string name="sound_effects_blocked">%s کے چلنے کے دوران موقوف ہے</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">ذہین</string>
+    <string name="sound_effects_mode_smart_summary">آواز کے اثرات کو خود بخود منتخب کریں</string>
+    <string name="sound_effects_mode_immersive">گھیرنے والا</string>
+    <string name="sound_effects_mode_immersive_summary">اصلی 3D محیط آواز۔</string>
+    <string name="sound_effects_mode_fidelity">وفاداری</string>
+    <string name="sound_effects_mode_fidelity_summary">واضح اور زیادہ حقیقت پسندانہ آواز۔</string>
+    <string name="sound_effects_mode_custom">حسبِ ضرورت</string>
+    <string name="sound_effects_mode_custom_summary">حسبِ ضرورت برابری کی ترتیبات۔</string>
+    <string name="sound_effects_section_mode">Sphere Audio موڈز</string>
+    <string name="sound_effects_mode_game_summary">گیم کی آواز کی تفصیلات کو نمایاں کرتا ہے، جیسے آپ میدان میں ہوں</string>
+    <string name="sound_effects_mode_game">گیمز</string>
+    <string name="sound_effects_scene_standard">معیاری</string>
+    <string name="sound_effects_scene_video">ویڈیو</string>
+    <string name="sound_effects_scene_music">موسیقی</string>
+    <string name="sound_effects_scene_gaming">گیمنگ</string>
+    <string name="sound_effects_scene_voice">بولا گیا مواد</string>
+    <string name="sound_effects_scene_short_video">مختصر ویڈیو</string>
+    <string name="sound_effects_eq_title">مساوی کار</string>
+    <string name="sound_effects_eq_speaker">اسپیکر</string>
+    <string name="sound_effects_eq_headphones">ہیڈ فونز</string>
+    <string name="sound_effects_eq_reset">پھر سیٹ کریں</string>
+    <string name="sound_effects_preset_pop">پاپ</string>
+    <string name="sound_effects_preset_rock">راک</string>
+    <string name="sound_effects_preset_electronic">الیکٹرانک</string>
+    <string name="sound_effects_preset_classical">کلاسیکی</string>
+    <string name="sound_effects_preset_vocal">آواز کو بڑھانا</string>
+    <string name="sound_effects_preset_bass">باس اضافہ</string>
+    <string name="sound_effects_preset_treble">ٹریبل بوسٹ</string>
+    <string name="sound_effects_preset_custom">حسبِ ضرورت</string>
+    <string name="sound_effects_spatial_title">"اسپیشیئل آڈیو"</string>
+    <string name="sound_effects_spatial_summary">فون کے اسپیکر سے محیط آواز</string>
+</resources>

@@ -1,0 +1,35 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.lineageos.audiosphere
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+import org.lineageos.audiosphere.audio.AudioxController
+
+class BootCompletedReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_LOCKED_BOOT_COMPLETED,
+            Intent.ACTION_BOOT_COMPLETED -> {
+                try {
+                    SphereAudioService.start(context)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to start Sphere Audio service", e)
+                }
+                try {
+                    AudioxController.getInstance(context).start()
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to start Sphere Audio controller", e)
+                }
+            }
+        }
+    }
+
+    companion object {
+        private const val TAG = "SphereAudioBoot"
+    }
+}
