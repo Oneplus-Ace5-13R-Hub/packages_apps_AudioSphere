@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Heliefektid</string>
+    <string name="sound_effects_summary">AudioSphere</string>
+    <string name="sound_effects_switch">Kasuta AudioSphere-i</string>
+    <string name="sound_effects_unavailable">AudioSphere pole saadaval</string>
+    <string name="sound_effects_stage_label">AudioSphere</string>
+    <string name="sound_effects_speaker">Kõlar</string>
+    <string name="sound_effects_headphones">Kõrvaklapid</string>
+    <string name="sound_effects_off_headphones">Kõrvaklappide jaoks väljas</string>
+    <string name="sound_effects_blocked">Peatatud, kuni %s esitab heli</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Intelligentne</string>
+    <string name="sound_effects_mode_smart_summary">Valige heliefektid automaatselt</string>
+    <string name="sound_effects_mode_immersive">Ümbritsev</string>
+    <string name="sound_effects_mode_immersive_summary">Laiem 3D-ruumiline heli</string>
+    <string name="sound_effects_mode_fidelity">Tõepärane</string>
+    <string name="sound_effects_mode_fidelity_summary">Selgem ja realistlikum heli</string>
+    <string name="sound_effects_mode_custom">Kohandatud</string>
+    <string name="sound_effects_mode_custom_summary">Kohandatud ekvalaiseri sätted</string>
+    <string name="sound_effects_section_mode">AudioSphere režiimid</string>
+    <string name="sound_effects_mode_game_summary">Toob esile mänguheli detaile, nagu oleksid areenil</string>
+    <string name="sound_effects_mode_game">Mängud</string>
+    <string name="sound_effects_scene_standard">Standardne</string>
+    <string name="sound_effects_scene_video">Video</string>
+    <string name="sound_effects_scene_music">Muusika</string>
+    <string name="sound_effects_scene_gaming">Mängud</string>
+    <string name="sound_effects_scene_voice">Kõne</string>
+    <string name="sound_effects_scene_short_video">Lühivideo</string>
+    <string name="sound_effects_eq_title">Ekvalaiser</string>
+    <string name="sound_effects_eq_speaker">Kõlar</string>
+    <string name="sound_effects_eq_headphones">Kõrvaklapid</string>
+    <string name="sound_effects_eq_reset">Lähtesta</string>
+    <string name="sound_effects_preset_pop">Popmuusika</string>
+    <string name="sound_effects_preset_rock">Rokk</string>
+    <string name="sound_effects_preset_electronic">Elektrooniline</string>
+    <string name="sound_effects_preset_classical">Klassikaline muusika</string>
+    <string name="sound_effects_preset_vocal">Vokaali võimendus</string>
+    <string name="sound_effects_preset_bass">Bass Boost</string>
+    <string name="sound_effects_preset_treble">Kõrgete sageduste võimendus</string>
+    <string name="sound_effects_preset_custom">Kohandatud</string>
+    <string name="sound_effects_spatial_title">"Ruumiline heli"</string>
+    <string name="sound_effects_spatial_summary">Ruumiline heli telefoni kõlarist</string>
+</resources>

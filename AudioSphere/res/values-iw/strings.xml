@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">אפקטים קוליים</string>
+    <string name="sound_effects_summary">AudioSphere</string>
+    <string name="sound_effects_switch">שימוש ב-AudioSphere</string>
+    <string name="sound_effects_unavailable">AudioSphere לא זמין</string>
+    <string name="sound_effects_stage_label">AudioSphere</string>
+    <string name="sound_effects_speaker">רמקול</string>
+    <string name="sound_effects_headphones">אוזניות</string>
+    <string name="sound_effects_off_headphones">כבוי לאוזניות</string>
+    <string name="sound_effects_blocked">מושהה בזמן הניגון של %s</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">חכם</string>
+    <string name="sound_effects_mode_smart_summary">בחירה אוטומטית של אפקטים קוליים</string>
+    <string name="sound_effects_mode_immersive">עוטף</string>
+    <string name="sound_effects_mode_immersive_summary">צליל סראונד תלת-ממדי רחב יותר</string>
+    <string name="sound_effects_mode_fidelity">נאמן למקור</string>
+    <string name="sound_effects_mode_fidelity_summary">איכות קול ברורה וריאליסטית יותר</string>
+    <string name="sound_effects_mode_custom">מותאם</string>
+    <string name="sound_effects_mode_custom_summary">הגדרות אקולייזר בהתאמה אישית</string>
+    <string name="sound_effects_section_mode">מצבי AudioSphere</string>
+    <string name="sound_effects_mode_game_summary">מדגיש פרטים בצליל המשחק, כאילו אתם בזירה</string>
+    <string name="sound_effects_mode_game">משחקים</string>
+    <string name="sound_effects_scene_standard">רגיל</string>
+    <string name="sound_effects_scene_video">וידאו</string>
+    <string name="sound_effects_scene_music">מוזיקה</string>
+    <string name="sound_effects_scene_gaming">משחקים</string>
+    <string name="sound_effects_scene_voice">דיבור</string>
+    <string name="sound_effects_scene_short_video">סרטונים קצרים</string>
+    <string name="sound_effects_eq_title">אקולייזר</string>
+    <string name="sound_effects_eq_speaker">רמקול</string>
+    <string name="sound_effects_eq_headphones">אוזניות</string>
+    <string name="sound_effects_eq_reset">אפס</string>
+    <string name="sound_effects_preset_pop">פופ</string>
+    <string name="sound_effects_preset_rock">רוק</string>
+    <string name="sound_effects_preset_electronic">אלקטרונית</string>
+    <string name="sound_effects_preset_classical">קלאסית</string>
+    <string name="sound_effects_preset_vocal">הגברת קול</string>
+    <string name="sound_effects_preset_bass">הגברת בס</string>
+    <string name="sound_effects_preset_treble">הגברת צלילים גבוהים</string>
+    <string name="sound_effects_preset_custom">מותאם</string>
+    <string name="sound_effects_spatial_title">"אודיו מרחבי"</string>
+    <string name="sound_effects_spatial_summary">צליל סראונד מהרמקול של הטלפון</string>
+</resources>

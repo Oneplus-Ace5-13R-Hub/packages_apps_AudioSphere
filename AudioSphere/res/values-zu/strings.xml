@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Imiphumela yomsindo</string>
+    <string name="sound_effects_summary">AudioSphere</string>
+    <string name="sound_effects_switch">Sebenzisa i-AudioSphere</string>
+    <string name="sound_effects_unavailable">I-AudioSphere ayitholakali</string>
+    <string name="sound_effects_stage_label">AudioSphere</string>
+    <string name="sound_effects_speaker">Isipikha</string>
+    <string name="sound_effects_headphones">Ama-headphone</string>
+    <string name="sound_effects_off_headphones">Kuvaliwe kuma-headphone</string>
+    <string name="sound_effects_blocked">Kumisiwe ngenkathi i-%s idlala</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Ehlakaniphile</string>
+    <string name="sound_effects_mode_smart_summary">Ikhetha imiphumela yomsindo ngokuzenzakalelayo</string>
+    <string name="sound_effects_mode_immersive">Azungezayo</string>
+    <string name="sound_effects_mode_immersive_summary">Umsindo ozungezayo we-3D obanzi kakhulu</string>
+    <string name="sound_effects_mode_fidelity">Ukwethembeka</string>
+    <string name="sound_effects_mode_fidelity_summary">Umsindo ocacile futhi ongokoqobo kakhulu</string>
+    <string name="sound_effects_mode_custom">Ngokwezifiso</string>
+    <string name="sound_effects_mode_custom_summary">Izilungiselelo ze-equalizer ngokwezifiso</string>
+    <string name="sound_effects_section_mode">Amamodi e-AudioSphere</string>
+    <string name="sound_effects_mode_game_summary">Iveza kabanzi imininingwane yomsindo womdlalo, njengokungathi unenkundla</string>
+    <string name="sound_effects_mode_game">Imidlalo</string>
+    <string name="sound_effects_scene_standard">Okujwayelekile</string>
+    <string name="sound_effects_scene_video">Ividiyo</string>
+    <string name="sound_effects_scene_music">Umculo</string>
+    <string name="sound_effects_scene_gaming">Amageyimu</string>
+    <string name="sound_effects_scene_voice">Inkulumo</string>
+    <string name="sound_effects_scene_short_video">Ividiyo emfushane</string>
+    <string name="sound_effects_eq_title">I-Equalizer</string>
+    <string name="sound_effects_eq_speaker">Isipikha</string>
+    <string name="sound_effects_eq_headphones">Ama-headphone</string>
+    <string name="sound_effects_eq_reset">Setha kabusha</string>
+    <string name="sound_effects_preset_pop">I-Pop</string>
+    <string name="sound_effects_preset_rock">I-Rock</string>
+    <string name="sound_effects_preset_electronic">I-Electronic</string>
+    <string name="sound_effects_preset_classical">I-Classical</string>
+    <string name="sound_effects_preset_vocal">Ukukhulisa izwi</string>
+    <string name="sound_effects_preset_bass">Ukukhulisa i-bass</string>
+    <string name="sound_effects_preset_treble">Ukukhulisa i-treble</string>
+    <string name="sound_effects_preset_custom">Ngokwezifiso</string>
+    <string name="sound_effects_spatial_title">"Umsindo Wokulalelwayo"</string>
+    <string name="sound_effects_spatial_summary">Umsindo ozungezayo ovela kusipikha sefoni</string>
+</resources>

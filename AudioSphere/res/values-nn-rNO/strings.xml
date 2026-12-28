@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">Lydeffektar</string>
+    <string name="sound_effects_summary">AudioSphere</string>
+    <string name="sound_effects_switch">Bruk AudioSphere</string>
+    <string name="sound_effects_unavailable">AudioSphere er ikkje tilgjengeleg</string>
+    <string name="sound_effects_stage_label">AudioSphere</string>
+    <string name="sound_effects_speaker">Høgtalar</string>
+    <string name="sound_effects_headphones">Hovudtelefonar</string>
+    <string name="sound_effects_off_headphones">Av for hovudtelefonar</string>
+    <string name="sound_effects_blocked">Pausa medan %s spelar</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">Intelligent</string>
+    <string name="sound_effects_mode_smart_summary">Vel lydeffektar automatisk</string>
+    <string name="sound_effects_mode_immersive">Omsluttande</string>
+    <string name="sound_effects_mode_immersive_summary">Breiare 3D-surroundlyd</string>
+    <string name="sound_effects_mode_fidelity">Naturtru</string>
+    <string name="sound_effects_mode_fidelity_summary">Klarare og meir realistisk lyd</string>
+    <string name="sound_effects_mode_custom">Eigendefinert</string>
+    <string name="sound_effects_mode_custom_summary">Eigendefinerte equalizerinnstillingar</string>
+    <string name="sound_effects_section_mode">AudioSphere-modusar</string>
+    <string name="sound_effects_mode_game_summary">Framhevar detaljar i spelld, som om du er på arenaen</string>
+    <string name="sound_effects_mode_game">Spel</string>
+    <string name="sound_effects_scene_standard">Standard</string>
+    <string name="sound_effects_scene_video">Video</string>
+    <string name="sound_effects_scene_music">Musikk</string>
+    <string name="sound_effects_scene_gaming">Speling</string>
+    <string name="sound_effects_scene_voice">Tale</string>
+    <string name="sound_effects_scene_short_video">Kortvideo</string>
+    <string name="sound_effects_eq_title">Equalizer</string>
+    <string name="sound_effects_eq_speaker">Høgtalar</string>
+    <string name="sound_effects_eq_headphones">Hovudtelefonar</string>
+    <string name="sound_effects_eq_reset">Nullstill</string>
+    <string name="sound_effects_preset_pop">Pop</string>
+    <string name="sound_effects_preset_rock">Rock</string>
+    <string name="sound_effects_preset_electronic">Elektronisk</string>
+    <string name="sound_effects_preset_classical">Klassisk</string>
+    <string name="sound_effects_preset_vocal">Vokalforsterking</string>
+    <string name="sound_effects_preset_bass">Bassforsterking</string>
+    <string name="sound_effects_preset_treble">Diskantforsterking</string>
+    <string name="sound_effects_preset_custom">Eigendefinert</string>
+    <string name="sound_effects_spatial_title">Romleg lyd</string>
+    <string name="sound_effects_spatial_summary">Surroundlyd frå telefonhøgtalaren</string>
+</resources>

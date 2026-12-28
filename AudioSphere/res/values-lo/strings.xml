@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_effects_title">ເອັບເຟັກສຽງ</string>
+    <string name="sound_effects_summary">AudioSphere</string>
+    <string name="sound_effects_switch">ໃຊ້ AudioSphere</string>
+    <string name="sound_effects_unavailable">AudioSphere ບໍ່ພ້ອມໃຊ້ງານ</string>
+    <string name="sound_effects_stage_label">AudioSphere</string>
+    <string name="sound_effects_speaker">ລຳໂພງ</string>
+    <string name="sound_effects_headphones">ຫູຟັງ</string>
+    <string name="sound_effects_off_headphones">ປິດສຳລັບຫູຟັງ</string>
+    <string name="sound_effects_blocked">ຢຸດຊົ່ວຄາວຂະນະທີ່ %s ກຳລັງຫຼິ້ນ</string>
+    <string name="sound_effects_now">%1$s · %2$s</string>
+    <string name="sound_effects_mode_smart">ສະຫຼາດ</string>
+    <string name="sound_effects_mode_smart_summary">ເລືອກເອັບເຟັກສຽງໂດຍອັດຕະໂນມັດ</string>
+    <string name="sound_effects_mode_immersive">ອ້ອມຮອບ</string>
+    <string name="sound_effects_mode_immersive_summary">ສຽງອ້ອມຮອບ 3D ທີ່ກວ້າງຂຶ້ນ</string>
+    <string name="sound_effects_mode_fidelity">ຄວາມທ່ຽງກົງ</string>
+    <string name="sound_effects_mode_fidelity_summary">ສຽງທີ່ຊັດເຈນຍິ່ງຂຶ້ນ ແລະ ສົມຈິງຍິ່ງຂຶ້ນ</string>
+    <string name="sound_effects_mode_custom">ປັບຕາມຄວາມຕ້ອງການ</string>
+    <string name="sound_effects_mode_custom_summary">ການຕັ້ງຄ່າຕົວປັບແຕ່ງສຽງທີ່ປັບກຳນົດເອງໄດ້</string>
+    <string name="sound_effects_section_mode">ໂໝດ AudioSphere</string>
+    <string name="sound_effects_mode_game_summary">ເນັ້ນລາຍລະອຽດສຽງເກມ ຄືກັບວ່າທ່ານຢູ່ໃນເດີ່ນ</string>
+    <string name="sound_effects_mode_game">ເກມ</string>
+    <string name="sound_effects_scene_standard">ມາດຕະຖານ</string>
+    <string name="sound_effects_scene_video">ວິດີໂອ</string>
+    <string name="sound_effects_scene_music">ເພງ</string>
+    <string name="sound_effects_scene_gaming">ເກມ</string>
+    <string name="sound_effects_scene_voice">ສຽງເວົ້າ</string>
+    <string name="sound_effects_scene_short_video">ວິດີໂອສັ້ນ</string>
+    <string name="sound_effects_eq_title">ຕົວປັບແຕ່ງສຽງ</string>
+    <string name="sound_effects_eq_speaker">ລຳໂພງ</string>
+    <string name="sound_effects_eq_headphones">ຫູຟັງ</string>
+    <string name="sound_effects_eq_reset">ຕັ້ງຄືນໃໝ່</string>
+    <string name="sound_effects_preset_pop">ປັອບ</string>
+    <string name="sound_effects_preset_rock">ຣັອກ</string>
+    <string name="sound_effects_preset_electronic">ອີເລັກໂທຣນິກ</string>
+    <string name="sound_effects_preset_classical">ຄລາດສິກ</string>
+    <string name="sound_effects_preset_vocal">ການເພີ່ມສຽງຮ້ອງ</string>
+    <string name="sound_effects_preset_bass">ການເພີ່ມສຽງເບສ</string>
+    <string name="sound_effects_preset_treble">ການເພີ່ມສຽງສູງ</string>
+    <string name="sound_effects_preset_custom">ປັບຕາມຄວາມຕ້ອງການ</string>
+    <string name="sound_effects_spatial_title">"ສຽງຮອບທິດທາງ"</string>
+    <string name="sound_effects_spatial_summary">ສຽງອ້ອມຮອບຈາກລຳໂພງໂທລະສັບ</string>
+</resources>
