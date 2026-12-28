@@ -19,6 +19,8 @@ android_app {
     system_ext_specific: true,
     privileged: true,
 
+    overrides: ["MusicFX", "AudioFX"],
+
     static_libs: [
         "ax_compose",
         "androidx.activity_activity-compose",
