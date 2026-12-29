@@ -1826,14 +1826,23 @@ private fun AxSwitch(
     onCheckedChange: ((Boolean) -> Unit)? = null,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val track by animateColorAsState(
+    val trackStart by animateColorAsState(
         targetValue = when {
             checked && enabled -> ax.primary
             checked -> ax.primary.copy(alpha = 0.45f)
             else -> ax.outline
         },
         animationSpec = tween(180),
-        label = "track",
+        label = "trackStart",
+    )
+    val trackEnd by animateColorAsState(
+        targetValue = when {
+            checked && enabled -> ax.accent
+            checked -> ax.accent.copy(alpha = 0.45f)
+            else -> ax.outline
+        },
+        animationSpec = tween(180),
+        label = "trackEnd",
     )
     val thumb by animateColorAsState(
         targetValue = if (checked) ax.background else ax.secondary,
@@ -1855,7 +1864,11 @@ private fun AxSwitch(
             .width(48.dp)
             .height(28.dp)
             .clip(CircleShape)
-            .background(track)
+            .background(
+                Brush.horizontalGradient(
+                    colors = listOf(trackStart, trackEnd),
+                ),
+            )
             .then(if (enabled) Modifier else Modifier.alpha(0.6f))
             .then(clickModifier),
     ) {
