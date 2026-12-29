@@ -79,4 +79,5 @@
     <string name="sound_effects_eq_export_failed">Error al exportar el preajuste</string>
     <string name="sound_effects_eq_import_failed">Error al importar el preajuste</string>
     <string name="sound_effects_eq_invalid_file">Archivo de preajuste no válido</string>
+    <string name="app_name">AudioSphere</string>
 </resources>
