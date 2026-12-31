@@ -10,10 +10,18 @@ import android.os.Vibrator
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -243,7 +251,11 @@ fun SoundEffectsScreen(contentPadding: PaddingValues) {
             )
         }
 
-        if (state.mode == AudioSphereMode.CUSTOM) {
+        AnimatedVisibility(
+            visible = state.mode == AudioSphereMode.CUSTOM,
+            enter = fadeIn(tween(220)) + expandVertically(tween(260)),
+            exit = fadeOut(tween(140)) + shrinkVertically(tween(220)),
+        ) {
             EqualizerPanel(
                 state = state,
                 enabled = adjustable,
@@ -372,7 +384,7 @@ private fun MasterCard(
             }
             Spacer(Modifier.weight(1f))
             AxSwitch(
-                checked = state.enabled && !spatialBlocks,
+                checked = state.enabled,
                 enabled = state.available,
                 onCheckedChange = onEnabledChange,
             )
@@ -429,8 +441,8 @@ private fun statusInfo(state: AudioSphereState, spatialBlocks: Boolean): Pair<St
     val detail = when {
         !state.available -> stringResource(R.string.sound_effects_switch_summary)
         !state.enabled -> stringResource(R.string.sound_effects_off_summary)
-        spatialBlocks -> stringResource(R.string.sound_effects_off_spatial)
-        blocked != null -> stringResource(R.string.sound_effects_blocked, blockedLabel)
+        spatialBlocks -> stringResource(R.string.sound_effects_off_summary)
+        blocked != null -> stringResource(R.string.sound_effects_off_summary)
         state.mode == AudioSphereMode.CUSTOM -> stringResource(R.string.sound_effects_mode_custom_summary)
         else -> stringResource(state.mode.summary)
     }
@@ -496,6 +508,21 @@ private fun ModeCard(
     val shape = RoundedCornerShape(24.dp)
     val tileShape = RoundedCornerShape(14.dp)
     val colors = modeGradient(mode, ax)
+    val cardBackground by animateColorAsState(
+        targetValue = if (selected) ax.glassElevated else ax.glass,
+        animationSpec = tween(220),
+        label = "mode-card-bg",
+    )
+    val cardBorder by animateColorAsState(
+        targetValue = if (selected) ax.primary else ax.outline,
+        animationSpec = tween(220),
+        label = "mode-card-border",
+    )
+    val titleColor by animateColorAsState(
+        targetValue = if (selected) ax.primary else ax.text,
+        animationSpec = tween(220),
+        label = "mode-card-title",
+    )
     val tileBrush = Brush.linearGradient(
         colors = listOf(
             colors.first().copy(alpha = if (selected) 0.28f else 0.15f),
@@ -511,10 +538,10 @@ private fun ModeCard(
     Column(
         modifier = modifier
             .clip(shape)
-            .background(if (selected) ax.glassElevated else ax.glass)
+            .background(cardBackground)
             .border(
                 if (selected) 1.5.dp else 1.dp,
-                if (selected) ax.primary else ax.outline,
+                cardBorder,
                 shape,
             )
             .clickable(enabled = enabled) { onSelect(mode) }
@@ -539,7 +566,7 @@ private fun ModeCard(
         Text(
             text = stringResource(mode.title),
             style = MaterialTheme.typography.titleSmall,
-            color = if (selected) ax.primary else ax.text,
+            color = titleColor,
             fontWeight = FontWeight.SemiBold,
         )
         Text(
@@ -798,12 +825,27 @@ private fun SceneChips(
     ) {
         AudioSphereScene.entries.forEach { item ->
             val selected = item == scene
+            val chipBackground by animateColorAsState(
+                targetValue = if (selected) ax.primary else ax.glass,
+                animationSpec = tween(200),
+                label = "scene-chip-bg",
+            )
+            val chipBorder by animateColorAsState(
+                targetValue = if (selected) ax.primary else ax.outline,
+                animationSpec = tween(200),
+                label = "scene-chip-border",
+            )
+            val chipContent by animateColorAsState(
+                targetValue = if (selected) ax.background else ax.secondary,
+                animationSpec = tween(200),
+                label = "scene-chip-text",
+            )
             Box(
                 modifier = Modifier
                     .height(44.dp)
                     .clip(CircleShape)
-                    .background(if (selected) ax.primary else ax.glass)
-                    .border(1.dp, if (selected) ax.primary else ax.outline, CircleShape)
+                    .background(chipBackground)
+                    .border(1.dp, chipBorder, CircleShape)
                     .clickable(enabled = enabled) { onSelect(item) }
                     .alpha(if (enabled) 1f else 0.5f)
                     .padding(horizontal = 18.dp),
@@ -812,7 +854,7 @@ private fun SceneChips(
                 Text(
                     text = stringResource(item.title),
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) ax.background else ax.secondary,
+                    color = chipContent,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 )
             }
@@ -924,26 +966,36 @@ private fun EqualizerPanel(
             )
         }
 
-        if (view == EqView.CURVE) {
-            CurveEditor(
-                gains = state.gains,
-                enabled = enabled,
-                selectedBand = selectedBand,
-                onSelectBand = onSelectBand,
-                onBandChange = onBandChange,
-                haptic = haptic,
-                modifier = Modifier.padding(horizontal = 18.dp),
-            )
-        } else {
-            SliderBank(
-                gains = state.gains,
-                enabled = enabled,
-                selectedBand = selectedBand,
-                onSelectBand = onSelectBand,
-                onBandChange = onBandChange,
-                haptic = haptic,
-                modifier = Modifier.padding(horizontal = 12.dp),
-            )
+        AnimatedContent(
+            targetState = view,
+            transitionSpec = {
+                (fadeIn(tween(200)) togetherWith fadeOut(tween(140))).using(
+                    SizeTransform(clip = false),
+                )
+            },
+            label = "eq-view",
+        ) { targetView ->
+            if (targetView == EqView.CURVE) {
+                CurveEditor(
+                    gains = state.gains,
+                    enabled = enabled,
+                    selectedBand = selectedBand,
+                    onSelectBand = onSelectBand,
+                    onBandChange = onBandChange,
+                    haptic = haptic,
+                    modifier = Modifier.padding(horizontal = 18.dp),
+                )
+            } else {
+                SliderBank(
+                    gains = state.gains,
+                    enabled = enabled,
+                    selectedBand = selectedBand,
+                    onSelectBand = onSelectBand,
+                    onBandChange = onBandChange,
+                    haptic = haptic,
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                )
+            }
         }
 
         BandTuner(
@@ -1053,11 +1105,21 @@ private fun SegmentedItem(
     onClick: () -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
+    val itemBackground by animateColorAsState(
+        targetValue = if (selected) ax.primary else Color.Transparent,
+        animationSpec = tween(200),
+        label = "segment-bg",
+    )
+    val itemContent by animateColorAsState(
+        targetValue = if (selected) ax.background else ax.secondary,
+        animationSpec = tween(200),
+        label = "segment-content",
+    )
     Row(
         modifier = modifier
             .height(42.dp)
             .clip(CircleShape)
-            .background(if (selected) ax.primary else Color.Transparent)
+            .background(itemBackground)
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.Center,
@@ -1067,13 +1129,13 @@ private fun SegmentedItem(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
-            tint = if (selected) ax.background else ax.secondary,
+            tint = itemContent,
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
-            color = if (selected) ax.background else ax.secondary,
+            color = itemContent,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
         )
@@ -1095,12 +1157,27 @@ private fun PresetChips(
     ) {
         AudioSpherePreset.entries.forEach { item ->
             val selected = item == preset
+            val chipBackground by animateColorAsState(
+                targetValue = if (selected) ax.primary else ax.glassElevated,
+                animationSpec = tween(200),
+                label = "preset-chip-bg",
+            )
+            val chipBorder by animateColorAsState(
+                targetValue = if (selected) ax.primary else ax.outline,
+                animationSpec = tween(200),
+                label = "preset-chip-border",
+            )
+            val chipContent by animateColorAsState(
+                targetValue = if (selected) ax.background else ax.secondary,
+                animationSpec = tween(200),
+                label = "preset-chip-text",
+            )
             Box(
                 modifier = Modifier
                     .height(38.dp)
                     .clip(CircleShape)
-                    .background(if (selected) ax.primary else ax.glassElevated)
-                    .border(1.dp, if (selected) ax.primary else ax.outline, CircleShape)
+                    .background(chipBackground)
+                    .border(1.dp, chipBorder, CircleShape)
                     .clickable(enabled = enabled) { onSelect(item) }
                     .padding(horizontal = 15.dp),
                 contentAlignment = Alignment.Center,
@@ -1108,7 +1185,7 @@ private fun PresetChips(
                 Text(
                     text = stringResource(item.title),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) ax.background else ax.secondary,
+                    color = chipContent,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 )
             }
@@ -1774,6 +1851,11 @@ private fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
+    val iconTint by animateColorAsState(
+        targetValue = if (checked) ax.primary else ax.secondary,
+        animationSpec = tween(200),
+        label = "switch-row-icon",
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1794,7 +1876,7 @@ private fun SwitchRow(
                 painter = painterResource(iconRes),
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
-                tint = if (checked) ax.primary else ax.secondary,
+                tint = iconTint,
             )
         }
         Column(

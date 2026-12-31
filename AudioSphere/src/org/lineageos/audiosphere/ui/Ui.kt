@@ -31,8 +31,10 @@ internal fun SettingsScroll(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            // Keep the scroll viewport below the fixed banner/status bar so
+            // scrolled content is clipped instead of bleeding behind them.
             .padding(padding)
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp)
             .padding(top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
