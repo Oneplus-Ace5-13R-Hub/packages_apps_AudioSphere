@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">సౌండ్ ఎఫెక్ట్‌లు</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ఉపయోగించండి</string>
     <string name="sound_effects_unavailable">AudioSphere అందుబాటులో లేదు</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">స్పీకర్</string>
     <string name="sound_effects_headphones">హెడ్‌ఫోన్స్</string>
-    <string name="sound_effects_off_headphones">హెడ్‌ఫోన్స్‌కు ఆఫ్</string>
     <string name="sound_effects_blocked">%s ప్లే అవుతున్నప్పుడు పాజ్ చేయబడింది</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">తెలివైన</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">మాట్లాడే కంటెంట్</string>
     <string name="sound_effects_scene_short_video">షార్ట్ వీడియో</string>
     <string name="sound_effects_eq_title">ఈక్విలైజర్</string>
-    <string name="sound_effects_eq_speaker">స్పీకర్</string>
-    <string name="sound_effects_eq_headphones">హెడ్‌ఫోన్స్</string>
     <string name="sound_effects_eq_reset">మళ్ళీ సెట్ చేయి</string>
     <string name="sound_effects_preset_pop">పాప్</string>
     <string name="sound_effects_preset_rock">రాయి</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">కంటెంట్ అంతటా వాల్యూమ్ స్థిరంగా ఉంచుతుంది</string>
     <string name="sound_effects_eq_view_curve">వంపు</string>
     <string name="sound_effects_eq_view_sliders">స్లయిడర్‌లు</string>
-    <string name="sound_effects_eq_view_curve_summary">మీ ఫ్రీక్వెన్సీ ప్రతిస్పందన వక్రరేఖను గీయండి</string>
-    <string name="sound_effects_eq_view_sliders_summary">ఖచ్చితమైన ప్రతి బ్యాండ్ లాభం స్లయిడర్‌లు</string>
     <string name="sound_effects_eq_curve_hint">మీ ఫ్రీక్వెన్సీ కర్వ్‌ను ఆకృతి చేయడానికి పాయింట్‌లను లాగండి</string>
     <string name="sound_effects_eq_sliders_hint">దాని బ్యాండ్‌ని సర్దుబాటు చేయడానికి స్లయిడర్‌ను లాగండి</string>
     <string name="sound_effects_section_extra">మెరుగుదలలు</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ఎగుమతి ప్రీసెట్</string>
     <string name="sound_effects_eq_import">దిగుమతి ప్రీసెట్</string>
-    <string name="sound_effects_eq_save_as">ఇలా సేవ్ చేయి...</string>
     <string name="sound_effects_eq_exported">ప్రీసెట్ విజయవంతంగా ఎగుమతి చేయబడింది</string>
     <string name="sound_effects_eq_imported">ప్రీసెట్ విజయవంతంగా దిగుమతి చేయబడింది</string>
     <string name="sound_effects_eq_export_failed">ప్రీసెట్‌ను ఎగుమతి చేయడంలో విఫలమైంది</string>
-    <string name="sound_effects_eq_import_failed">ప్రీసెట్‌ను దిగుమతి చేయడంలో విఫలమైంది</string>
     <string name="sound_effects_eq_invalid_file">చెల్లని ప్రీసెట్ ఫైల్</string>
 </resources>

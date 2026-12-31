@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Maisíochtaí fuaime</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Úsáid AudioSphere</string>
     <string name="sound_effects_unavailable">Níl AudioSphere ar fáil</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Callaire</string>
     <string name="sound_effects_headphones">Cluasáin</string>
-    <string name="sound_effects_off_headphones">As do chluasáin</string>
     <string name="sound_effects_blocked">Ar sos fad atá %s ag seinm</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intleachtach</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Caint</string>
     <string name="sound_effects_scene_short_video">Físeán gearr</string>
     <string name="sound_effects_eq_title">Cothromóir</string>
-    <string name="sound_effects_eq_speaker">Callaire</string>
-    <string name="sound_effects_eq_headphones">Cluasáin</string>
     <string name="sound_effects_eq_reset">Athshocraigh</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rac</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Coinníonn sé toirt comhsheasmhach trasna an ábhair</string>
     <string name="sound_effects_eq_view_curve">Cuar</string>
     <string name="sound_effects_eq_view_sliders">Barraí Sleamhnáin</string>
-    <string name="sound_effects_eq_view_curve_summary">Tarraing do chuar freagartha minicíochta</string>
-    <string name="sound_effects_eq_view_sliders_summary">Sleamhnáin ghnóthachain chruinn in aghaidh an bhanna</string>
     <string name="sound_effects_eq_curve_hint">Tarraing na pointí chun do chuar minicíochta a chumadh</string>
     <string name="sound_effects_eq_sliders_hint">Tarraing sleamhnán chun a bhanna a choigeartú</string>
     <string name="sound_effects_section_extra">Feabhsuithe</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Easpórtáil réamhshocraithe</string>
     <string name="sound_effects_eq_import">Iompórtáil réamhshocraithe</string>
-    <string name="sound_effects_eq_save_as">Sábháil mar…</string>
     <string name="sound_effects_eq_exported">D\'éirigh leis an réamhshocrú a easpórtáil</string>
     <string name="sound_effects_eq_imported">D\'éirigh leis an réamhshocrú a iompórtáil</string>
     <string name="sound_effects_eq_export_failed">Theip ar easpórtáil an réamhshocraithe</string>
-    <string name="sound_effects_eq_import_failed">Theip ar an réamhshocrú a iompórtáil</string>
     <string name="sound_effects_eq_invalid_file">Comhad réamhshocraithe neamhbhailí</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Tovush effektlari</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ishlatish</string>
     <string name="sound_effects_unavailable">AudioSphere mavjud emas</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Karnay</string>
     <string name="sound_effects_headphones">Quloqliklar</string>
-    <string name="sound_effects_off_headphones">Quloqliklar uchun o‘chiq</string>
     <string name="sound_effects_blocked">%s ijro etayotganda pauzada</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Aqlli</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Nutq</string>
     <string name="sound_effects_scene_short_video">Qisqa video</string>
     <string name="sound_effects_eq_title">Ekvalayzer</string>
-    <string name="sound_effects_eq_speaker">Karnay</string>
-    <string name="sound_effects_eq_headphones">Quloqliklar</string>
     <string name="sound_effects_eq_reset">Asliga qaytarish</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rok</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Ovoz balandligini kontent bo\'ylab barqaror ushlab turadi</string>
     <string name="sound_effects_eq_view_curve">Egri chiziq</string>
     <string name="sound_effects_eq_view_sliders">Slayderlar</string>
-    <string name="sound_effects_eq_view_curve_summary">Chastota javob egri chizig\'ini chizing</string>
-    <string name="sound_effects_eq_view_sliders_summary">Har bir tarmoqli daromadli slayderlar</string>
     <string name="sound_effects_eq_curve_hint">Chastotangiz egri chizig\'ini shakllantirish uchun nuqtalarni torting</string>
     <string name="sound_effects_eq_sliders_hint">Bandini sozlash uchun slayderni torting</string>
     <string name="sound_effects_section_extra">Yaxshilashlar</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Oldindan o\'rnatilgan eksport</string>
     <string name="sound_effects_eq_import">Oldindan o\'rnatilgan import</string>
-    <string name="sound_effects_eq_save_as">Saqlash…</string>
     <string name="sound_effects_eq_exported">Oldindan oʻrnatish muvaffaqiyatli eksport qilindi</string>
     <string name="sound_effects_eq_imported">Oldindan oʻrnatish muvaffaqiyatli import qilindi</string>
     <string name="sound_effects_eq_export_failed">Oldindan sozlamalarni eksport qilib bo‘lmadi</string>
-    <string name="sound_effects_eq_import_failed">Oldindan sozlamalarni import qilib bo‘lmadi</string>
     <string name="sound_effects_eq_invalid_file">Yaroqsiz oldindan oʻrnatilgan fayl</string>
 </resources>

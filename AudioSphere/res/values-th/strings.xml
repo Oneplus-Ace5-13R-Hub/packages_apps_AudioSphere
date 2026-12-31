@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">เอฟเฟกต์เสียง</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">ใช้ AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere ไม่พร้อมใช้งาน</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ลำโพง</string>
     <string name="sound_effects_headphones">หูฟัง</string>
-    <string name="sound_effects_off_headphones">ปิดสำหรับหูฟัง</string>
     <string name="sound_effects_blocked">หยุดชั่วคราวขณะที่ %s กำลังเล่นเสียง</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">อัจฉริยะ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">เสียงพูด</string>
     <string name="sound_effects_scene_short_video">วิดีโอสั้น</string>
     <string name="sound_effects_eq_title">อีควอไลเซอร์</string>
-    <string name="sound_effects_eq_speaker">ลำโพง</string>
-    <string name="sound_effects_eq_headphones">หูฟัง</string>
     <string name="sound_effects_eq_reset">รีเซ็ต</string>
     <string name="sound_effects_preset_pop">ป๊อป</string>
     <string name="sound_effects_preset_rock">ร็อก</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">รักษาระดับเสียงให้สม่ำเสมอในเนื้อหา</string>
     <string name="sound_effects_eq_view_curve">เส้นโค้ง</string>
     <string name="sound_effects_eq_view_sliders">สไลเดอร์</string>
-    <string name="sound_effects_eq_view_curve_summary">วาดเส้นโค้งการตอบสนองความถี่ของคุณ</string>
-    <string name="sound_effects_eq_view_sliders_summary">ตัวเลื่อนเกนต่อแบนด์ที่แม่นยำ</string>
     <string name="sound_effects_eq_curve_hint">ลากจุดเพื่อสร้างเส้นโค้งความถี่ของคุณ</string>
     <string name="sound_effects_eq_sliders_hint">ลากแถบเลื่อนเพื่อปรับสายรัด</string>
     <string name="sound_effects_section_extra">การปรับปรุง</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 เดซิเบล</string>
     <string name="sound_effects_eq_export">ส่งออกที่ตั้งไว้ล่วงหน้า</string>
     <string name="sound_effects_eq_import">นำเข้าค่าที่ตั้งล่วงหน้า</string>
-    <string name="sound_effects_eq_save_as">บันทึกเป็น...</string>
     <string name="sound_effects_eq_exported">ส่งออกค่าที่กำหนดล่วงหน้าเรียบร้อยแล้ว</string>
     <string name="sound_effects_eq_imported">นำเข้าค่าที่ตั้งล่วงหน้าเรียบร้อยแล้ว</string>
     <string name="sound_effects_eq_export_failed">ส่งออกค่าที่กำหนดล่วงหน้าไม่สำเร็จ</string>
-    <string name="sound_effects_eq_import_failed">ไม่สามารถนำเข้าค่าที่กำหนดล่วงหน้าได้</string>
     <string name="sound_effects_eq_invalid_file">ไฟล์ที่กำหนดไว้ล่วงหน้าไม่ถูกต้อง</string>
 </resources>

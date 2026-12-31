@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">បែបផែនសំឡេង</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">ប្រើ AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere មិនអាចប្រើបានទេ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ឧបករណ៍បំពងសំឡេង</string>
     <string name="sound_effects_headphones">កាស</string>
-    <string name="sound_effects_off_headphones">បិទសម្រាប់កាស</string>
     <string name="sound_effects_blocked">បានផ្អាក ខណៈពេល %s កំពុងចាក់</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ឆ្លាតវៃ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">ការនិយាយ</string>
     <string name="sound_effects_scene_short_video">វីដេអូខ្លី</string>
     <string name="sound_effects_eq_title">អេហ្គុយ</string>
-    <string name="sound_effects_eq_speaker">ឧបករណ៍បំពងសំឡេង</string>
-    <string name="sound_effects_eq_headphones">កាស</string>
     <string name="sound_effects_eq_reset">កំណត់ឡើងវិញ</string>
     <string name="sound_effects_preset_pop">ផប់</string>
     <string name="sound_effects_preset_rock">រ៉ក់</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">រក្សា​កម្រិត​សំឡេង​ឱ្យ​ស្រប​តាម​ខ្លឹមសារ</string>
     <string name="sound_effects_eq_view_curve">ខ្សែកោង</string>
     <string name="sound_effects_eq_view_sliders">គ្រាប់រំកិល</string>
-    <string name="sound_effects_eq_view_curve_summary">គូរខ្សែកោងការឆ្លើយតបប្រេកង់របស់អ្នក។</string>
-    <string name="sound_effects_eq_view_sliders_summary">គ្រាប់រំកិលទទួលបានក្នុងមួយក្រុមជាក់លាក់</string>
     <string name="sound_effects_eq_curve_hint">អូសចំណុចដើម្បីកំណត់ខ្សែកោងប្រេកង់របស់អ្នក។</string>
     <string name="sound_effects_eq_sliders_hint">អូស​គ្រាប់រំកិល​ដើម្បី​កែតម្រូវ​ក្រុម​របស់វា។</string>
     <string name="sound_effects_section_extra">ការលើកកម្ពស់</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">នាំចេញការកំណត់ជាមុន</string>
     <string name="sound_effects_eq_import">នាំចូលការកំណត់ជាមុន</string>
-    <string name="sound_effects_eq_save_as">រក្សាទុកជា…</string>
     <string name="sound_effects_eq_exported">បាននាំចេញការកំណត់ជាមុនដោយជោគជ័យ</string>
     <string name="sound_effects_eq_imported">កំណត់ជាមុនបាននាំចូលដោយជោគជ័យ</string>
     <string name="sound_effects_eq_export_failed">បានបរាជ័យក្នុងការនាំចេញការកំណត់ជាមុន</string>
-    <string name="sound_effects_eq_import_failed">បានបរាជ័យក្នុងការនាំចូលការកំណត់ជាមុន</string>
     <string name="sound_effects_eq_invalid_file">ឯកសារកំណត់ជាមុនមិនត្រឹមត្រូវ</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Дууны эффект</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ашиглах</string>
     <string name="sound_effects_unavailable">AudioSphere боломжгүй байна</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Чанга яригч</string>
     <string name="sound_effects_headphones">Чихэвч</string>
-    <string name="sound_effects_off_headphones">Чихэвчид унтраалттай</string>
     <string name="sound_effects_blocked">%s тоглож байх үед түр зогссон</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Оюун ухаант</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Яриа</string>
     <string name="sound_effects_scene_short_video">Богино видео</string>
     <string name="sound_effects_eq_title">Тэнцвэржүүлэгч</string>
-    <string name="sound_effects_eq_speaker">Чанга яригч</string>
-    <string name="sound_effects_eq_headphones">Чихэвч</string>
     <string name="sound_effects_eq_reset">Анхдагч тохиргоог сэргээх</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Агуулга даяар дууны хэмжээг тогтвортой байлгадаг</string>
     <string name="sound_effects_eq_view_curve">Муруй</string>
     <string name="sound_effects_eq_view_sliders">Слайдер</string>
-    <string name="sound_effects_eq_view_curve_summary">Өөрийн давтамжийн хариуны муруйг зур</string>
-    <string name="sound_effects_eq_view_sliders_summary">Нарийвчлалтай тууз тус бүрийг нэмэгдүүлэх гулсагч</string>
     <string name="sound_effects_eq_curve_hint">Давтамжийн муруйгаа хэлбэржүүлэхийн тулд цэгүүдийг чирнэ үү</string>
     <string name="sound_effects_eq_sliders_hint">Гулсагчийг чирж туузыг нь тохируулна уу</string>
     <string name="sound_effects_section_extra">Сайжруулалт</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Экспортын урьдчилсан тохируулга</string>
     <string name="sound_effects_eq_import">Урьдчилан тохируулсан импорт</string>
-    <string name="sound_effects_eq_save_as">Хадгалах...</string>
     <string name="sound_effects_eq_exported">Урьдчилсан тохируулгыг амжилттай экспортлов</string>
     <string name="sound_effects_eq_imported">Урьдчилсан тохируулгыг амжилттай импортлов</string>
     <string name="sound_effects_eq_export_failed">Урьдчилсан тохируулгыг экспорт хийж чадсангүй</string>
-    <string name="sound_effects_eq_import_failed">Урьдчилсан тохируулгыг импорт хийж чадсангүй</string>
     <string name="sound_effects_eq_invalid_file">Урьдчилан тохируулсан файл буруу</string>
 </resources>

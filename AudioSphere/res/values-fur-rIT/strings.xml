@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efiets sonôrs</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Dopre AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere nol è disponibil</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Casse</string>
     <string name="sound_effects_headphones">Scufis</string>
-    <string name="sound_effects_off_headphones">Disativât pes scufis</string>
     <string name="sound_effects_blocked">In pause intant che %s al sune</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Inteligjent</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Vôs</string>
     <string name="sound_effects_scene_short_video">Video curt</string>
     <string name="sound_effects_eq_title">Ecualizadôr</string>
-    <string name="sound_effects_eq_speaker">Casse</string>
-    <string name="sound_effects_eq_headphones">Scufis</string>
     <string name="sound_effects_eq_reset">Ristabilìs</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Manten il volum coerent in dut il contignût</string>
     <string name="sound_effects_eq_view_curve">Curve</string>
     <string name="sound_effects_eq_view_sliders">Cursôrs</string>
-    <string name="sound_effects_eq_view_curve_summary">Disegnâ la tô curve di rispueste a frecuence</string>
-    <string name="sound_effects_eq_view_sliders_summary">Cursôrs di guadagn par bande precîs</string>
     <string name="sound_effects_eq_curve_hint">Sburtâ i ponts par formâ la curve di frecuence</string>
     <string name="sound_effects_eq_sliders_hint">Sburtâ un cursôr par regolâ la sô fasse</string>
     <string name="sound_effects_section_extra">Mioraments</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Esportâ preset</string>
     <string name="sound_effects_eq_import">Importâ preset</string>
-    <string name="sound_effects_eq_save_as">Salvâ come...</string>
     <string name="sound_effects_eq_exported">Preset esportât cun sucès</string>
     <string name="sound_effects_eq_imported">Preset impuartât cun sucès</string>
     <string name="sound_effects_eq_export_failed">Nol è rivât a esportâ il preset</string>
-    <string name="sound_effects_eq_import_failed">Nol è rivât a impuartâ il preset</string>
     <string name="sound_effects_eq_invalid_file">File preset no valit</string>
 </resources>

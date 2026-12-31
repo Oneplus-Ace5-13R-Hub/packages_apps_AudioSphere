@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Звукови ефекти</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Използване на AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere не е налице</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Високоговорител</string>
     <string name="sound_effects_headphones">Слушалки</string>
-    <string name="sound_effects_off_headphones">Изключено за слушалки</string>
     <string name="sound_effects_blocked">На пауза, докато %s възпроизвежда звук</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Интелигентен</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Реч</string>
     <string name="sound_effects_scene_short_video">Кратко видео</string>
     <string name="sound_effects_eq_title">Еквалайзер</string>
-    <string name="sound_effects_eq_speaker">Високоговорител</string>
-    <string name="sound_effects_eq_headphones">Слушалки</string>
     <string name="sound_effects_eq_reset">Нулиране</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Поддържа силата на звука в цялото съдържание</string>
     <string name="sound_effects_eq_view_curve">Извивка</string>
     <string name="sound_effects_eq_view_sliders">Плъзгачи</string>
-    <string name="sound_effects_eq_view_curve_summary">Начертайте вашата крива на честотната характеристика</string>
-    <string name="sound_effects_eq_view_sliders_summary">Прецизни плъзгачи за усилване за всяка лента</string>
     <string name="sound_effects_eq_curve_hint">Плъзнете точките, за да оформите вашата честотна крива</string>
     <string name="sound_effects_eq_sliders_hint">Плъзнете плъзгач, за да регулирате лентата му</string>
     <string name="sound_effects_section_extra">Подобрения</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Предварителна настройка за експортиране</string>
     <string name="sound_effects_eq_import">Импортиране на предварителна настройка</string>
-    <string name="sound_effects_eq_save_as">Запази като...</string>
     <string name="sound_effects_eq_exported">Предварителната настройка е експортирана успешно</string>
     <string name="sound_effects_eq_imported">Предварителната настройка е импортирана успешно</string>
     <string name="sound_effects_eq_export_failed">Неуспешно експортиране на предварителна настройка</string>
-    <string name="sound_effects_eq_import_failed">Неуспешно импортиране на предварителна настройка</string>
     <string name="sound_effects_eq_invalid_file">Невалиден предварително зададен файл</string>
 </resources>

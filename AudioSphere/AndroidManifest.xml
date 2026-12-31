@@ -62,7 +62,7 @@
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
                 android:name="com.android.settings.summary"
-                android:resource="@string/sound_effects_summary" />
+                android:resource="@string/sound_effects_title" />
         </activity>
 
         <!-- Launcher entry so AudioSphere shows up in the app drawer. -->

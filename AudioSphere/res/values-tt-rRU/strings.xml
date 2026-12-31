@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Тавыш эффектлары</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere куллану</string>
     <string name="sound_effects_unavailable">AudioSphere кулланып булмый</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Динамик</string>
     <string name="sound_effects_headphones">Колакчыннар</string>
-    <string name="sound_effects_off_headphones">Колакчыннар өчен сүндерелгән</string>
     <string name="sound_effects_blocked">%s уйнаганда туктатылган</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Акыллы</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Сөйләм</string>
     <string name="sound_effects_scene_short_video">Кыска видео</string>
     <string name="sound_effects_eq_title">Эквалайзер</string>
-    <string name="sound_effects_eq_speaker">Динамик</string>
-    <string name="sound_effects_eq_headphones">Колакчыннар</string>
     <string name="sound_effects_eq_reset">Ташлау</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Эчтәлек күләмен эзлекле саклый</string>
     <string name="sound_effects_eq_view_curve">Кәкре</string>
     <string name="sound_effects_eq_view_sliders">Слайдерлар</string>
-    <string name="sound_effects_eq_view_curve_summary">Сезнең ешлыкка җавап сызыгы сызыгыз</string>
-    <string name="sound_effects_eq_view_sliders_summary">Һәр ешлык төркеме өчен төгәл көчәйтү слайдерлары</string>
     <string name="sound_effects_eq_curve_hint">Сезнең ешлык сызыгыгызны формалаштыру өчен нокталарны сөйрәгез</string>
     <string name="sound_effects_eq_sliders_hint">Аның тасмасын көйләү өчен слайдерны сузыгыз</string>
     <string name="sound_effects_section_extra">Күчерелешләр</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Экспорт</string>
     <string name="sound_effects_eq_import">Импорт</string>
-    <string name="sound_effects_eq_save_as">Саклагыз…</string>
     <string name="sound_effects_eq_exported">Алдан билгеләнгән экспорт</string>
     <string name="sound_effects_eq_imported">Алдан кертелгән</string>
     <string name="sound_effects_eq_export_failed">Алдан билгеләнгән экспортка ирешә алмады</string>
-    <string name="sound_effects_eq_import_failed">Алдан кертелгән импорт</string>
     <string name="sound_effects_eq_invalid_file">Дөрес булмаган файл</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efetos de àudio</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Imprea AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere no est a disponimentu</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Altoparlante</string>
     <string name="sound_effects_headphones">Auricolares</string>
-    <string name="sound_effects_off_headphones">Istudadu pro is auricolares</string>
     <string name="sound_effects_blocked">In pàusa mentras %s sonat</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intelligente</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Boghe</string>
     <string name="sound_effects_scene_short_video">Vìdeu curtzu</string>
     <string name="sound_effects_eq_title">Ecualizadore</string>
-    <string name="sound_effects_eq_speaker">Altoparlante</string>
-    <string name="sound_effects_eq_headphones">Auricolares</string>
     <string name="sound_effects_eq_reset">Reseta</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Mantiene il volume coerente tra i contenuti</string>
     <string name="sound_effects_eq_view_curve">Curva</string>
     <string name="sound_effects_eq_view_sliders">Cursori</string>
-    <string name="sound_effects_eq_view_curve_summary">Disegna la curva di risposta in frequenza</string>
-    <string name="sound_effects_eq_view_sliders_summary">Cursori di guadagno precisi per banda</string>
     <string name="sound_effects_eq_curve_hint">Trascina i punti per modellare la curva di frequenza</string>
     <string name="sound_effects_eq_sliders_hint">Trascina un cursore per regolarne la banda</string>
     <string name="sound_effects_section_extra">Miglioramenti</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1dB</string>
     <string name="sound_effects_eq_export">Esporta preimpostazione</string>
     <string name="sound_effects_eq_import">Importa preimpostazione</string>
-    <string name="sound_effects_eq_save_as">Salva con nome...</string>
     <string name="sound_effects_eq_exported">Preimpostazione esportata correttamente</string>
     <string name="sound_effects_eq_imported">Preimpostazione importata correttamente</string>
     <string name="sound_effects_eq_export_failed">Impossibile esportare la preimpostazione</string>
-    <string name="sound_effects_eq_import_failed">Impossibile importare la preimpostazione</string>
     <string name="sound_effects_eq_invalid_file">File preimpostato non valido</string>
 </resources>

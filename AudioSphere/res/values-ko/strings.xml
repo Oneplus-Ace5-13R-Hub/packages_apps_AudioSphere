@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">사운드 효과</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere 사용</string>
     <string name="sound_effects_unavailable">AudioSphere를 사용할 수 없음</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">스피커</string>
     <string name="sound_effects_headphones">헤드폰</string>
-    <string name="sound_effects_off_headphones">헤드폰에서 꺼짐</string>
     <string name="sound_effects_blocked">%s 재생 중 일시정지됨</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">인텔리전트</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">음성 콘텐츠</string>
     <string name="sound_effects_scene_short_video">짧은 동영상</string>
     <string name="sound_effects_eq_title">이퀄라이저</string>
-    <string name="sound_effects_eq_speaker">스피커</string>
-    <string name="sound_effects_eq_headphones">헤드폰</string>
     <string name="sound_effects_eq_reset">재설정</string>
     <string name="sound_effects_preset_pop">팝</string>
     <string name="sound_effects_preset_rock">락</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">콘텐츠 전반에 걸쳐 볼륨을 일관되게 유지합니다.</string>
     <string name="sound_effects_eq_view_curve">곡선</string>
     <string name="sound_effects_eq_view_sliders">슬라이더</string>
-    <string name="sound_effects_eq_view_curve_summary">주파수 응답 곡선 그리기</string>
-    <string name="sound_effects_eq_view_sliders_summary">정확한 대역별 게인 슬라이더</string>
     <string name="sound_effects_eq_curve_hint">주파수 곡선을 형성하려면 점을 드래그하세요.</string>
     <string name="sound_effects_eq_sliders_hint">슬라이더를 드래그하여 밴드를 조정하세요.</string>
     <string name="sound_effects_section_extra">향상된 기능</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1dB</string>
     <string name="sound_effects_eq_export">사전 설정 내보내기</string>
     <string name="sound_effects_eq_import">사전 설정 가져오기</string>
-    <string name="sound_effects_eq_save_as">다른 이름으로 저장…</string>
     <string name="sound_effects_eq_exported">사전 설정을 성공적으로 내보냈습니다.</string>
     <string name="sound_effects_eq_imported">사전 설정을 성공적으로 가져왔습니다.</string>
     <string name="sound_effects_eq_export_failed">사전 설정을 내보내지 못했습니다.</string>
-    <string name="sound_effects_eq_import_failed">사전 설정을 가져오지 못했습니다.</string>
     <string name="sound_effects_eq_invalid_file">잘못된 사전 설정 파일</string>
 </resources>

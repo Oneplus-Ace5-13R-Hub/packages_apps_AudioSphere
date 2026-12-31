@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">آواز کے اثرات</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere استعمال کریں</string>
     <string name="sound_effects_unavailable">AudioSphere دستیاب نہیں ہے</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">اسپیکر</string>
     <string name="sound_effects_headphones">ہیڈ فونز</string>
-    <string name="sound_effects_off_headphones">ہیڈ فونز کے لیے آف</string>
     <string name="sound_effects_blocked">%s کے چلنے کے دوران موقوف ہے</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ذہین</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">بولا گیا مواد</string>
     <string name="sound_effects_scene_short_video">مختصر ویڈیو</string>
     <string name="sound_effects_eq_title">مساوی کار</string>
-    <string name="sound_effects_eq_speaker">اسپیکر</string>
-    <string name="sound_effects_eq_headphones">ہیڈ فونز</string>
     <string name="sound_effects_eq_reset">پھر سیٹ کریں</string>
     <string name="sound_effects_preset_pop">پاپ</string>
     <string name="sound_effects_preset_rock">راک</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">تمام مواد میں حجم کو یکساں رکھتا ہے۔</string>
     <string name="sound_effects_eq_view_curve">وکر</string>
     <string name="sound_effects_eq_view_sliders">سلائیڈرز</string>
-    <string name="sound_effects_eq_view_curve_summary">اپنی فریکوئنسی رسپانس وکر کھینچیں۔</string>
-    <string name="sound_effects_eq_view_sliders_summary">عین مطابق فی بینڈ گین سلائیڈرز</string>
     <string name="sound_effects_eq_curve_hint">اپنے فریکوئنسی وکر کو شکل دینے کے لیے پوائنٹس کو گھسیٹیں۔</string>
     <string name="sound_effects_eq_sliders_hint">اس کے بینڈ کو ایڈجسٹ کرنے کے لیے سلائیڈر کو گھسیٹیں۔</string>
     <string name="sound_effects_section_extra">اضافہ</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 ڈی بی</string>
     <string name="sound_effects_eq_export">پیش سیٹ برآمد کریں۔</string>
     <string name="sound_effects_eq_import">پیش سیٹ درآمد کریں۔</string>
-    <string name="sound_effects_eq_save_as">محفوظ کریں بطور…</string>
     <string name="sound_effects_eq_exported">پیش سیٹ کامیابی کے ساتھ برآمد ہو گیا۔</string>
     <string name="sound_effects_eq_imported">پیش سیٹ کامیابی کے ساتھ درآمد ہو گیا۔</string>
     <string name="sound_effects_eq_export_failed">پیش سیٹ برآمد کرنے میں ناکام</string>
-    <string name="sound_effects_eq_import_failed">پیش سیٹ درآمد کرنے میں ناکام</string>
     <string name="sound_effects_eq_invalid_file">غلط پیش سیٹ فائل</string>
 </resources>

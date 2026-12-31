@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ஒலி விளைவுகள்</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ஐப் பயன்படுத்து</string>
     <string name="sound_effects_unavailable">AudioSphere கிடைக்கவில்லை</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ஸ்பீக்கர்</string>
     <string name="sound_effects_headphones">ஹெட்ஃபோன்கள்</string>
-    <string name="sound_effects_off_headphones">ஹெட்ஃபோன்களுக்கு முடக்கப்பட்டுள்ளது</string>
     <string name="sound_effects_blocked">%s இயக்கும்போது இடைநிறுத்தப்பட்டுள்ளது</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">புத்திசாலித்தனமான</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">பேச்சு</string>
     <string name="sound_effects_scene_short_video">குறும் வீடியோ</string>
     <string name="sound_effects_eq_title">ஈக்வலைசர்</string>
-    <string name="sound_effects_eq_speaker">ஸ்பீக்கர்</string>
-    <string name="sound_effects_eq_headphones">ஹெட்ஃபோன்கள்</string>
     <string name="sound_effects_eq_reset">மீட்டமை</string>
     <string name="sound_effects_preset_pop">பாப்</string>
     <string name="sound_effects_preset_rock">ராக்</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">உள்ளடக்கம் முழுவதும் ஒலியளவை சீராக வைத்திருக்கும்</string>
     <string name="sound_effects_eq_view_curve">வளைவு</string>
     <string name="sound_effects_eq_view_sliders">ஸ்லைடர்கள்</string>
-    <string name="sound_effects_eq_view_curve_summary">உங்கள் அதிர்வெண் மறுமொழி வளைவை வரையவும்</string>
-    <string name="sound_effects_eq_view_sliders_summary">துல்லியமான ஒவ்வொரு இசைக்குழு ஆதாய ஸ்லைடர்கள்</string>
     <string name="sound_effects_eq_curve_hint">உங்கள் அதிர்வெண் வளைவை வடிவமைக்க புள்ளிகளை இழுக்கவும்</string>
     <string name="sound_effects_eq_sliders_hint">ஸ்லைடரை அதன் பேண்டைச் சரிசெய்ய இழுக்கவும்</string>
     <string name="sound_effects_section_extra">மேம்பாடுகள்</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ஏற்றுமதி முன்னமைவு</string>
     <string name="sound_effects_eq_import">முன்னமைவை இறக்குமதி செய்</string>
-    <string name="sound_effects_eq_save_as">இவ்வாறு சேமி...</string>
     <string name="sound_effects_eq_exported">முன்னமைவு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="sound_effects_eq_imported">முன்னமைவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது</string>
     <string name="sound_effects_eq_export_failed">முன்னமைவை ஏற்றுமதி செய்ய முடியவில்லை</string>
-    <string name="sound_effects_eq_import_failed">முன்னமைவை இறக்குமதி செய்ய முடியவில்லை</string>
     <string name="sound_effects_eq_invalid_file">தவறான முன்னமைக்கப்பட்ட கோப்பு</string>
 </resources>

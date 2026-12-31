@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Skaņas efekti</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Izmantot AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere nav pieejams</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Skaļrunis</string>
     <string name="sound_effects_headphones">Austiņas</string>
-    <string name="sound_effects_off_headphones">Izslēgts austiņām</string>
     <string name="sound_effects_blocked">Pauzēts, kamēr %s atskaņo audio</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intelektuāls</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Runa</string>
     <string name="sound_effects_scene_short_video">Īsie video</string>
     <string name="sound_effects_eq_title">Ekvalaizers</string>
-    <string name="sound_effects_eq_speaker">Skaļrunis</string>
-    <string name="sound_effects_eq_headphones">Austiņas</string>
     <string name="sound_effects_eq_reset">Atiestatīt</string>
     <string name="sound_effects_preset_pop">Popmūzika</string>
     <string name="sound_effects_preset_rock">Roks</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Uztur konsekventu apjomu visā saturā</string>
     <string name="sound_effects_eq_view_curve">Līkne</string>
     <string name="sound_effects_eq_view_sliders">Slīdņi</string>
-    <string name="sound_effects_eq_view_curve_summary">Uzzīmējiet savu frekvences reakcijas līkni</string>
-    <string name="sound_effects_eq_view_sliders_summary">Precīzi pastiprinājuma slīdņi pa joslu</string>
     <string name="sound_effects_eq_curve_hint">Velciet punktus, lai veidotu frekvences līkni</string>
     <string name="sound_effects_eq_sliders_hint">Velciet slīdni, lai pielāgotu tā joslu</string>
     <string name="sound_effects_section_extra">Uzlabojumi</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Eksportēt sākotnējo iestatījumu</string>
     <string name="sound_effects_eq_import">Importēt sākotnējo iestatījumu</string>
-    <string name="sound_effects_eq_save_as">Saglabāt kā…</string>
     <string name="sound_effects_eq_exported">Iepriekšējais iestatījums ir veiksmīgi eksportēts</string>
     <string name="sound_effects_eq_imported">Iepriekšējais iestatījums veiksmīgi importēts</string>
     <string name="sound_effects_eq_export_failed">Neizdevās eksportēt sākotnējo iestatījumu</string>
-    <string name="sound_effects_eq_import_failed">Neizdevās importēt sākotnējo iestatījumu</string>
     <string name="sound_effects_eq_invalid_file">Nederīgs iepriekš iestatītais fails</string>
 </resources>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Звуковые эффекты</string>
     <string name="sound_effects_switch">Использовать AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere недоступен</string>
     <string name="sound_effects_speaker">Динамик</string>
     <string name="sound_effects_headphones">Наушники</string>
-    <string name="sound_effects_off_headphones">Выключено для наушников</string>
     <string name="sound_effects_blocked">Приостановлено, пока %s воспроизводит звук</string>
     <string name="sound_effects_mode_smart">Интеллектуальный</string>
     <string name="sound_effects_mode_smart_summary">Автоматический выбор звуковых эффектов</string>
@@ -25,8 +24,6 @@
     <string name="sound_effects_scene_voice">Речь</string>
     <string name="sound_effects_scene_short_video">Короткие видео</string>
     <string name="sound_effects_eq_title">Эквалайзер</string>
-    <string name="sound_effects_eq_speaker">Динамик</string>
-    <string name="sound_effects_eq_headphones">Наушники</string>
     <string name="sound_effects_eq_reset">Сброс</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -39,7 +36,6 @@
     <string name="sound_effects_spatial_title">Пространственное звучание</string>
     <string name="sound_effects_spatial_summary">Объемный звук из динамика телефона</string>
     <string name="app_name">AudioSphere</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch_summary">Если параметр выключен, для динамика и наушников используется системный звук по умолчанию.</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_signature_title">Звуковая подпись</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Обеспечивает постоянную громкость всего контента</string>
     <string name="sound_effects_eq_view_curve">Кривая</string>
     <string name="sound_effects_eq_view_sliders">Слайдеры</string>
-    <string name="sound_effects_eq_view_curve_summary">Нарисуйте кривую частотной характеристики</string>
-    <string name="sound_effects_eq_view_sliders_summary">Точные ползунки усиления для каждой полосы</string>
     <string name="sound_effects_eq_curve_hint">Перетащите точки, чтобы сформировать кривую частоты.</string>
     <string name="sound_effects_eq_sliders_hint">Перетащите ползунок, чтобы настроить его полосу.</string>
     <string name="sound_effects_section_extra">Улучшения</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Экспортировать пресет</string>
     <string name="sound_effects_eq_import">Импортировать пресет</string>
-    <string name="sound_effects_eq_save_as">Сохранить как…</string>
     <string name="sound_effects_eq_exported">Пресет успешно экспортирован.</string>
     <string name="sound_effects_eq_imported">Пресет успешно импортирован.</string>
     <string name="sound_effects_eq_export_failed">Не удалось экспортировать набор настроек.</string>
-    <string name="sound_effects_eq_import_failed">Не удалось импортировать набор настроек.</string>
     <string name="sound_effects_eq_invalid_file">Неверный файл настроек</string>
 </resources>

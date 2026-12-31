@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">साउंड इफेक्ट</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere का इस्तेमाल करें</string>
     <string name="sound_effects_unavailable">AudioSphere उपलब्ध नहीं है</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">स्पीकर</string>
     <string name="sound_effects_headphones">हेडफ़ोन</string>
-    <string name="sound_effects_off_headphones">हेडफ़ोन के लिए बंद</string>
     <string name="sound_effects_blocked">%s के चलने के दौरान रुका हुआ</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">बुद्धिमान</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">बोली गई सामग्री</string>
     <string name="sound_effects_scene_short_video">शॉर्ट वीडियो</string>
     <string name="sound_effects_eq_title">समकारी</string>
-    <string name="sound_effects_eq_speaker">स्पीकर</string>
-    <string name="sound_effects_eq_headphones">हेडफ़ोन</string>
     <string name="sound_effects_eq_reset">रीसेट करें</string>
     <string name="sound_effects_preset_pop">पॉप</string>
     <string name="sound_effects_preset_rock">रॉक</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">संपूर्ण सामग्री में वॉल्यूम को एक समान रखता है</string>
     <string name="sound_effects_eq_view_curve">वक्र</string>
     <string name="sound_effects_eq_view_sliders">स्लाइडर</string>
-    <string name="sound_effects_eq_view_curve_summary">अपना आवृत्ति प्रतिक्रिया वक्र बनाएं</string>
-    <string name="sound_effects_eq_view_sliders_summary">सटीक प्रति-बैंड लाभ स्लाइडर</string>
     <string name="sound_effects_eq_curve_hint">अपने आवृत्ति वक्र को आकार देने के लिए बिंदुओं को खींचें</string>
     <string name="sound_effects_eq_sliders_hint">किसी स्लाइडर का बैंड समायोजित करने के लिए उसे खींचें</string>
     <string name="sound_effects_section_extra">संवर्द्धन</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 डीबी</string>
     <string name="sound_effects_eq_export">पूर्व निर्धारित निर्यात करें</string>
     <string name="sound_effects_eq_import">प्रीसेट आयात करें</string>
-    <string name="sound_effects_eq_save_as">इस रूप में सहेजें...</string>
     <string name="sound_effects_eq_exported">प्रीसेट सफलतापूर्वक निर्यात किया गया</string>
     <string name="sound_effects_eq_imported">प्रीसेट सफलतापूर्वक आयात किया गया</string>
     <string name="sound_effects_eq_export_failed">प्रीसेट निर्यात करने में विफल</string>
-    <string name="sound_effects_eq_import_failed">प्रीसेट आयात करने में विफल</string>
     <string name="sound_effects_eq_invalid_file">अमान्य प्रीसेट फ़ाइल</string>
 </resources>

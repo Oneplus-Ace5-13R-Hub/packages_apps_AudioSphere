@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ເອັບເຟັກສຽງ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">ໃຊ້ AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere ບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ລຳໂພງ</string>
     <string name="sound_effects_headphones">ຫູຟັງ</string>
-    <string name="sound_effects_off_headphones">ປິດສຳລັບຫູຟັງ</string>
     <string name="sound_effects_blocked">ຢຸດຊົ່ວຄາວຂະນະທີ່ %s ກຳລັງຫຼິ້ນ</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ສະຫຼາດ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">ສຽງເວົ້າ</string>
     <string name="sound_effects_scene_short_video">ວິດີໂອສັ້ນ</string>
     <string name="sound_effects_eq_title">ຕົວປັບແຕ່ງສຽງ</string>
-    <string name="sound_effects_eq_speaker">ລຳໂພງ</string>
-    <string name="sound_effects_eq_headphones">ຫູຟັງ</string>
     <string name="sound_effects_eq_reset">ຕັ້ງຄືນໃໝ່</string>
     <string name="sound_effects_preset_pop">ປັອບ</string>
     <string name="sound_effects_preset_rock">ຣັອກ</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ຮັກສາປະລິມານທີ່ສອດຄ່ອງໃນທົ່ວເນື້ອຫາ</string>
     <string name="sound_effects_eq_view_curve">ໂຄ້ງ</string>
     <string name="sound_effects_eq_view_sliders">ຕົວເລື່ອນ</string>
-    <string name="sound_effects_eq_view_curve_summary">ແຕ້ມເສັ້ນໂຄ້ງຕອບສະຫນອງຄວາມຖີ່ຂອງທ່ານ</string>
-    <string name="sound_effects_eq_view_sliders_summary">ຕົວເລື່ອນການຮັບຕໍ່ແຖບທີ່ຊັດເຈນ</string>
     <string name="sound_effects_eq_curve_hint">ລາກຈຸດເພື່ອສ້າງເສັ້ນໂຄ້ງຄວາມຖີ່ຂອງທ່ານ</string>
     <string name="sound_effects_eq_sliders_hint">ລາກຕົວເລື່ອນເພື່ອປັບແຖບຂອງມັນ</string>
     <string name="sound_effects_section_extra">ການປັບປຸງ</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ສົ່ງອອກທີ່ກໍານົດໄວ້ກ່ອນ</string>
     <string name="sound_effects_eq_import">ນຳເຂົ້າທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ</string>
-    <string name="sound_effects_eq_save_as">ບັນທຶກເປັນ…</string>
     <string name="sound_effects_eq_exported">ສົ່ງອອກທີ່ຕັ້ງໄວ້ລ່ວງໜ້າສຳເລັດແລ້ວ</string>
     <string name="sound_effects_eq_imported">ນຳເຂົ້າລ່ວງໜ້າສຳເລັດແລ້ວ</string>
     <string name="sound_effects_eq_export_failed">ລົ້ມເຫລວໃນການສົ່ງອອກທີ່ກໍານົດໄວ້ກ່ອນ</string>
-    <string name="sound_effects_eq_import_failed">ລົ້ມເຫລວໃນການນໍາເຂົ້າທີ່ກໍານົດໄວ້ກ່ອນ</string>
     <string name="sound_effects_eq_invalid_file">ໄຟລ໌ທີ່ຕັ້ງໄວ້ລ່ວງໜ້າບໍ່ຖືກຕ້ອງ</string>
 </resources>

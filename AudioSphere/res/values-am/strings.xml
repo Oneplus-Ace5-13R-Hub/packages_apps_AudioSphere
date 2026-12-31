@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">የድምፅ ውጤቶች</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphereን ይጠቀሙ</string>
     <string name="sound_effects_unavailable">AudioSphere አይገኝም</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ድምፅ ማጉያ</string>
     <string name="sound_effects_headphones">የጆሮ ማዳመጫዎች</string>
-    <string name="sound_effects_off_headphones">ለጆሮ ማዳመጫዎች ጠፍቷል</string>
     <string name="sound_effects_blocked">%s እየተጫወተ ሳለ ለአፍታ ቆሟል</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ብልህ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">ንግግር</string>
     <string name="sound_effects_scene_short_video">አጭር ቪዲዮ</string>
     <string name="sound_effects_eq_title">ማመጣጠኛ</string>
-    <string name="sound_effects_eq_speaker">ድምፅ ማጉያ</string>
-    <string name="sound_effects_eq_headphones">የጆሮ ማዳመጫዎች</string>
     <string name="sound_effects_eq_reset">ዳግም አስጀምር</string>
     <string name="sound_effects_preset_pop">ፖፕ</string>
     <string name="sound_effects_preset_rock">ሮክ</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ድምጹን በይዘት ላይ ወጥነት እንዲኖረው ያደርጋል</string>
     <string name="sound_effects_eq_view_curve">ከርቭ</string>
     <string name="sound_effects_eq_view_sliders">ተንሸራታቾች</string>
-    <string name="sound_effects_eq_view_curve_summary">የእርስዎን ድግግሞሽ ምላሽ ከርቭ ይሳሉ</string>
-    <string name="sound_effects_eq_view_sliders_summary">ትክክለኛ የአንድ ባንድ ትርፍ ተንሸራታቾች</string>
     <string name="sound_effects_eq_curve_hint">የድግግሞሽ ኩርባዎን ለመቅረጽ ነጥቦቹን ይጎትቱ</string>
     <string name="sound_effects_eq_sliders_hint">ባንዱን ለማስተካከል ተንሸራታች ይጎትቱ</string>
     <string name="sound_effects_section_extra">ማሻሻያዎች</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 ዲባቢ</string>
     <string name="sound_effects_eq_export">ቅድመ ዝግጅት ወደ ውጪ ላክ</string>
     <string name="sound_effects_eq_import">ቅድመ ዝግጅት አስመጣ</string>
-    <string name="sound_effects_eq_save_as">አስቀምጥ እንደ…</string>
     <string name="sound_effects_eq_exported">ቅድመ ዝግጅት በተሳካ ሁኔታ ወደ ውጭ ተልኳል።</string>
     <string name="sound_effects_eq_imported">ቅድመ ዝግጅት በተሳካ ሁኔታ መጥቷል።</string>
     <string name="sound_effects_eq_export_failed">ቅድመ ዝግጅትን ወደ ውጭ መላክ አልተሳካም።</string>
-    <string name="sound_effects_eq_import_failed">ቅድመ ዝግጅት ማስመጣት አልተሳካም።</string>
     <string name="sound_effects_eq_invalid_file">ልክ ያልሆነ ቅድመ ዝግጅት ፋይል</string>
 </resources>

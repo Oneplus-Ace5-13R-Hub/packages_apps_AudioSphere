@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Hljóðbrellur</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Nota AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere er ekki í boði</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Hátalari</string>
     <string name="sound_effects_headphones">Heyrnartól</string>
-    <string name="sound_effects_off_headphones">Slökkt fyrir heyrnartól</string>
     <string name="sound_effects_blocked">Í hléi meðan %s spilar</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Gáfað</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Talað mál</string>
     <string name="sound_effects_scene_short_video">Stutt myndband</string>
     <string name="sound_effects_eq_title">Tónjafnari</string>
-    <string name="sound_effects_eq_speaker">Hátalari</string>
-    <string name="sound_effects_eq_headphones">Heyrnartól</string>
     <string name="sound_effects_eq_reset">Endurstilla</string>
     <string name="sound_effects_preset_pop">Popp</string>
     <string name="sound_effects_preset_rock">Rokk</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Heldur hljóðstyrk í samræmi við allt efni</string>
     <string name="sound_effects_eq_view_curve">Ferill</string>
     <string name="sound_effects_eq_view_sliders">Rennibrautir</string>
-    <string name="sound_effects_eq_view_curve_summary">Teiknaðu tíðni svörunarferilinn þinn</string>
-    <string name="sound_effects_eq_view_sliders_summary">Nákvæmar ávinningsrennibrautir fyrir hvert band</string>
     <string name="sound_effects_eq_curve_hint">Dragðu punktana til að móta tíðniferilinn þinn</string>
     <string name="sound_effects_eq_sliders_hint">Dragðu sleðann til að stilla hljómsveitina</string>
     <string name="sound_effects_section_extra">Aukabætur</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Flytja út forstilling</string>
     <string name="sound_effects_eq_import">Flytja inn forstillingu</string>
-    <string name="sound_effects_eq_save_as">Vista sem…</string>
     <string name="sound_effects_eq_exported">Forstilling var flutt út</string>
     <string name="sound_effects_eq_imported">Forstilling var flutt inn</string>
     <string name="sound_effects_eq_export_failed">Mistókst að flytja út forstillingu</string>
-    <string name="sound_effects_eq_import_failed">Mistókst að flytja inn forstillingu</string>
     <string name="sound_effects_eq_invalid_file">Ógild forstillingarskrá</string>
 </resources>

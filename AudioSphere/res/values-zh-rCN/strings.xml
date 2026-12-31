@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">音效</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">使用 AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere 不可用</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">扬声器</string>
     <string name="sound_effects_headphones">耳机</string>
-    <string name="sound_effects_off_headphones">已为耳机关闭</string>
     <string name="sound_effects_blocked">%s 播放时已暂停</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">智能</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">语音</string>
     <string name="sound_effects_scene_short_video">短视频</string>
     <string name="sound_effects_eq_title">均衡器</string>
-    <string name="sound_effects_eq_speaker">扬声器</string>
-    <string name="sound_effects_eq_headphones">耳机</string>
     <string name="sound_effects_eq_reset">恢复默认</string>
     <string name="sound_effects_preset_pop">流行</string>
     <string name="sound_effects_preset_rock">摇滚</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">保持不同内容的音量一致</string>
     <string name="sound_effects_eq_view_curve">曲线</string>
     <string name="sound_effects_eq_view_sliders">滑块</string>
-    <string name="sound_effects_eq_view_curve_summary">绘制频率响应曲线</string>
-    <string name="sound_effects_eq_view_sliders_summary">精确的每频段增益滑块</string>
     <string name="sound_effects_eq_curve_hint">拖动点来塑造频率曲线</string>
     <string name="sound_effects_eq_sliders_hint">拖动滑块来调整其频段</string>
     <string name="sound_effects_section_extra">增强功能</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1分贝</string>
     <string name="sound_effects_eq_export">导出预设</string>
     <string name="sound_effects_eq_import">导入预设</string>
-    <string name="sound_effects_eq_save_as">另存为...</string>
     <string name="sound_effects_eq_exported">预设导出成功</string>
     <string name="sound_effects_eq_imported">预设导入成功</string>
     <string name="sound_effects_eq_export_failed">导出预设失败</string>
-    <string name="sound_effects_eq_import_failed">导入预设失败</string>
     <string name="sound_effects_eq_invalid_file">预设文件无效</string>
 </resources>

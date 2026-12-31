@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ശബ്‌ദ ഇഫക്റ്റുകൾ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ഉപയോഗിക്കുക</string>
     <string name="sound_effects_unavailable">AudioSphere ലഭ്യമല്ല</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">സ്പീക്കർ</string>
     <string name="sound_effects_headphones">ഹെഡ്ഫോണുകൾ</string>
-    <string name="sound_effects_off_headphones">ഹെഡ്ഫോണുകൾക്ക് ഓഫാണ്</string>
     <string name="sound_effects_blocked">%s പ്ലേ ചെയ്യുമ്പോൾ താൽക്കാലികമായി നിർത്തി</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ബുദ്ധിമാനം</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">സംസാരം</string>
     <string name="sound_effects_scene_short_video">ഷോർട്ട് വീഡിയോ</string>
     <string name="sound_effects_eq_title">ഇക്വലൈസർ</string>
-    <string name="sound_effects_eq_speaker">സ്പീക്കർ</string>
-    <string name="sound_effects_eq_headphones">ഹെഡ്ഫോണുകൾ</string>
     <string name="sound_effects_eq_reset">റീസെറ്റ് ചെയ്യുക</string>
     <string name="sound_effects_preset_pop">പോപ്പ്</string>
     <string name="sound_effects_preset_rock">പാറ</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ഉള്ളടക്കത്തിലുടനീളം വോളിയം സ്ഥിരത നിലനിർത്തുന്നു</string>
     <string name="sound_effects_eq_view_curve">വക്രം</string>
     <string name="sound_effects_eq_view_sliders">സ്ലൈഡറുകൾ</string>
-    <string name="sound_effects_eq_view_curve_summary">നിങ്ങളുടെ ആവൃത്തി പ്രതികരണ വക്രം വരയ്ക്കുക</string>
-    <string name="sound_effects_eq_view_sliders_summary">കൃത്യമായ ഓരോ ബാൻഡ് നേട്ട സ്ലൈഡറുകൾ</string>
     <string name="sound_effects_eq_curve_hint">നിങ്ങളുടെ ഫ്രീക്വൻസി കർവ് രൂപപ്പെടുത്താൻ പോയിൻ്റുകൾ വലിച്ചിടുക</string>
     <string name="sound_effects_eq_sliders_hint">അതിൻ്റെ ബാൻഡ് ക്രമീകരിക്കാൻ ഒരു സ്ലൈഡർ വലിച്ചിടുക</string>
     <string name="sound_effects_section_extra">മെച്ചപ്പെടുത്തലുകൾ</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 ഡിബി</string>
     <string name="sound_effects_eq_export">കയറ്റുമതി പ്രീസെറ്റ്</string>
     <string name="sound_effects_eq_import">പ്രീസെറ്റ് ഇറക്കുമതി ചെയ്യുക</string>
-    <string name="sound_effects_eq_save_as">ഇതായി സംരക്ഷിക്കുക...</string>
     <string name="sound_effects_eq_exported">പ്രീസെറ്റ് കയറ്റുമതി ചെയ്തു</string>
     <string name="sound_effects_eq_imported">പ്രീസെറ്റ് വിജയകരമായി ഇറക്കുമതി ചെയ്തു</string>
     <string name="sound_effects_eq_export_failed">പ്രീസെറ്റ് കയറ്റുമതി ചെയ്യാനായില്ല</string>
-    <string name="sound_effects_eq_import_failed">പ്രീസെറ്റ് ഇമ്പോർട്ടുചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു</string>
     <string name="sound_effects_eq_invalid_file">അസാധുവായ പ്രീസെറ്റ് ഫയൽ</string>
 </resources>

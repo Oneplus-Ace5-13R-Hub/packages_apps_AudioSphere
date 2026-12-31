@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Гукавыя эфекты</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Выкарыстоўваць AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere недаступны</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Дынамік</string>
     <string name="sound_effects_headphones">Навушнікі</string>
-    <string name="sound_effects_off_headphones">Выключана для навушнікаў</string>
     <string name="sound_effects_blocked">Прыпынена, пакуль грае %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Інтэлектуальны</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Маўленне</string>
     <string name="sound_effects_scene_short_video">Кароткія відэа</string>
     <string name="sound_effects_eq_title">Эквалайзер</string>
-    <string name="sound_effects_eq_speaker">Дынамік</string>
-    <string name="sound_effects_eq_headphones">Навушнікі</string>
     <string name="sound_effects_eq_reset">Скінуць</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Захоўвае стабільны ўзровень гучнасці ў змесціве</string>
     <string name="sound_effects_eq_view_curve">Крывая</string>
     <string name="sound_effects_eq_view_sliders">Паўзункі</string>
-    <string name="sound_effects_eq_view_curve_summary">Намалюйце крывую АЧХ</string>
-    <string name="sound_effects_eq_view_sliders_summary">Паўзункі дакладнага ўзмацнення для кожнага дыяпазону</string>
     <string name="sound_effects_eq_curve_hint">Перацягніце кропкі, каб сфармаваць крывую частоты</string>
     <string name="sound_effects_eq_sliders_hint">Перацягніце паўзунок, каб наладзіць яго дыяпазон</string>
     <string name="sound_effects_section_extra">Паляпшэнні</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Экспарт налад</string>
     <string name="sound_effects_eq_import">Імпарт папярэдняй налады</string>
-    <string name="sound_effects_eq_save_as">Захаваць як…</string>
     <string name="sound_effects_eq_exported">Налад паспяхова экспартаваны</string>
     <string name="sound_effects_eq_imported">Налад паспяхова імпартаваны</string>
     <string name="sound_effects_eq_export_failed">Не ўдалося экспартаваць налад</string>
-    <string name="sound_effects_eq_import_failed">Не ўдалося імпартаваць налад</string>
     <string name="sound_effects_eq_invalid_file">Няправільны файл налад</string>
 </resources>

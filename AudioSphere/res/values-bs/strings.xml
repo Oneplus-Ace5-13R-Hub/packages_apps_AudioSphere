@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Zvučni efekti</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Koristi AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere nije dostupan</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Zvučnik</string>
     <string name="sound_effects_headphones">Slušalice</string>
-    <string name="sound_effects_off_headphones">Isključeno za slušalice</string>
     <string name="sound_effects_blocked">Pauzirano dok %s reprodukuje zvuk</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Inteligentan</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Govor</string>
     <string name="sound_effects_scene_short_video">Kratki video</string>
     <string name="sound_effects_eq_title">Ekvilajzer</string>
-    <string name="sound_effects_eq_speaker">Zvučnik</string>
-    <string name="sound_effects_eq_headphones">Slušalice</string>
     <string name="sound_effects_eq_reset">Ponovo postavi</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Održava dosljednu jačinu zvuka u cijelom sadržaju</string>
     <string name="sound_effects_eq_view_curve">Curve</string>
     <string name="sound_effects_eq_view_sliders">Klizači</string>
-    <string name="sound_effects_eq_view_curve_summary">Nacrtajte svoju krivu frekvencijskog odziva</string>
-    <string name="sound_effects_eq_view_sliders_summary">Precizni klizači pojačanja po opsegu</string>
     <string name="sound_effects_eq_curve_hint">Povucite tačke da oblikujete svoju krivu frekvencije</string>
     <string name="sound_effects_eq_sliders_hint">Prevucite klizač da podesite njegovu traku</string>
     <string name="sound_effects_section_extra">Poboljšanja</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Izvezi unapred podešenu vrednost</string>
     <string name="sound_effects_eq_import">Uvezi unaprijed postavljeno</string>
-    <string name="sound_effects_eq_save_as">Sačuvaj kao…</string>
     <string name="sound_effects_eq_exported">Preset je uspješno izvezen</string>
     <string name="sound_effects_eq_imported">Preset je uspješno uvezen</string>
     <string name="sound_effects_eq_export_failed">Izvoz unaprijed postavljenih postavki nije uspio</string>
-    <string name="sound_effects_eq_import_failed">Uvoz unaprijed postavljenih postavki nije uspio</string>
     <string name="sound_effects_eq_invalid_file">Nevažeći unapred postavljeni fajl</string>
 </resources>

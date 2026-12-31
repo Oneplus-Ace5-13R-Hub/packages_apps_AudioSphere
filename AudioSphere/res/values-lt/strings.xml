@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Garso efektai</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Naudoti AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere nepasiekiamas</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Garsiakalbis</string>
     <string name="sound_effects_headphones">Ausinės</string>
-    <string name="sound_effects_off_headphones">Išjungta ausinėms</string>
     <string name="sound_effects_blocked">Pristabdyta, kol groja %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intelektualus</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Šnekamasis turinys</string>
     <string name="sound_effects_scene_short_video">Trumpas vaizdo įrašas</string>
     <string name="sound_effects_eq_title">Vienodintuvas</string>
-    <string name="sound_effects_eq_speaker">Garsiakalbis</string>
-    <string name="sound_effects_eq_headphones">Ausinės</string>
     <string name="sound_effects_eq_reset">Nustatyti iš naujo</string>
     <string name="sound_effects_preset_pop">Populiarioji muzika</string>
     <string name="sound_effects_preset_rock">Rokas</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Išlaiko vienodą turinį visame turinyje</string>
     <string name="sound_effects_eq_view_curve">Kreivė</string>
     <string name="sound_effects_eq_view_sliders">Slankikliai</string>
-    <string name="sound_effects_eq_view_curve_summary">Nubrėžkite dažnio atsako kreivę</string>
-    <string name="sound_effects_eq_view_sliders_summary">Tikslūs per juostą stiprinimo slankikliai</string>
     <string name="sound_effects_eq_curve_hint">Vilkite taškus, kad suformuotumėte dažnio kreivę</string>
     <string name="sound_effects_eq_sliders_hint">Vilkite slankiklį, kad sureguliuotumėte jo juostą</string>
     <string name="sound_effects_section_extra">Patobulinimai</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Eksportuoti išankstinį nustatymą</string>
     <string name="sound_effects_eq_import">Importuoti išankstinį nustatymą</string>
-    <string name="sound_effects_eq_save_as">Išsaugoti kaip…</string>
     <string name="sound_effects_eq_exported">Išankstinis nustatymas sėkmingai eksportuotas</string>
     <string name="sound_effects_eq_imported">Išankstinis nustatymas sėkmingai importuotas</string>
     <string name="sound_effects_eq_export_failed">Nepavyko eksportuoti išankstinio nustatymo</string>
-    <string name="sound_effects_eq_import_failed">Nepavyko importuoti išankstinio nustatymo</string>
     <string name="sound_effects_eq_invalid_file">Neteisingas iš anksto nustatytas failas</string>
 </resources>

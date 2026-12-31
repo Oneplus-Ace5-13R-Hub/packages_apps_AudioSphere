@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ସାଉଣ୍ଡ ଇଫେକ୍ଟ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="sound_effects_unavailable">AudioSphere ଉପଲବ୍ଧ ନାହିଁ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ସ୍ପିକର</string>
     <string name="sound_effects_headphones">ହେଡଫୋନ</string>
-    <string name="sound_effects_off_headphones">ହେଡଫୋନ ପାଇଁ ବନ୍ଦ</string>
     <string name="sound_effects_blocked">%s ଚାଲୁଥିବା ସମୟରେ ବିରାମ ଦିଆଯାଇଛି</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ବୁଦ୍ଧିମାନ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">କଥିତ ବିଷୟବସ୍ତୁ</string>
     <string name="sound_effects_scene_short_video">ଛୋଟ ଭିଡିଓ</string>
     <string name="sound_effects_eq_title">ଇକୁଆଲାଇଜର୍</string>
-    <string name="sound_effects_eq_speaker">ସ୍ପିକର</string>
-    <string name="sound_effects_eq_headphones">ହେଡଫୋନ</string>
     <string name="sound_effects_eq_reset">ରିସେଟ୍‌</string>
     <string name="sound_effects_preset_pop">ପପ୍</string>
     <string name="sound_effects_preset_rock">ରକ୍</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ବିଷୟବସ୍ତୁ ମଧ୍ୟରେ ଭଲ୍ୟୁମ୍ ସ୍ଥିର ରଖେ</string>
     <string name="sound_effects_eq_view_curve">ବକ୍ର</string>
     <string name="sound_effects_eq_view_sliders">ସ୍ଲାଇଡର୍ସ</string>
-    <string name="sound_effects_eq_view_curve_summary">ତୁମର ଫ୍ରିକ୍ୱେନ୍ସି ପ୍ରତିକ୍ରିୟା ବକ୍ର ଅଙ୍କନ କର</string>
-    <string name="sound_effects_eq_view_sliders_summary">ପ୍ରତି ବ୍ୟାଣ୍ଡ ଲାଭ ସ୍ଲାଇଡର୍ସ</string>
     <string name="sound_effects_eq_curve_hint">ତୁମର ଫ୍ରିକ୍ୱେନ୍ସି ବକ୍ରକୁ ଆକୃଷ୍ଟ କରିବାକୁ ପଏଣ୍ଟଗୁଡିକ ଡ୍ରାଗ୍ କର</string>
     <string name="sound_effects_eq_sliders_hint">ଏହାର ବ୍ୟାଣ୍ଡ ଆଡଜଷ୍ଟ କରିବାକୁ ଏକ ସ୍ଲାଇଡର୍ ଟାଣନ୍ତୁ</string>
     <string name="sound_effects_section_extra">ଉନ୍ନତି</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ରପ୍ତାନି ପ୍ରିସେଟ୍</string>
     <string name="sound_effects_eq_import">ପ୍ରିସେଟ୍ ଆମଦାନୀ କରନ୍ତୁ</string>
-    <string name="sound_effects_eq_save_as">ପରି ସେଭ୍ କରନ୍ତୁ…</string>
     <string name="sound_effects_eq_exported">ପ୍ରିସେଟ୍ ସଫଳତାର ସହିତ ରପ୍ତାନି ହେଲା</string>
     <string name="sound_effects_eq_imported">ପ୍ରିସେଟ୍ ସଫଳତାର ସହିତ ଆମଦାନୀ ହୋଇଛି</string>
     <string name="sound_effects_eq_export_failed">ପ୍ରିସେଟ୍ ରପ୍ତାନି କରିବାରେ ବିଫଳ</string>
-    <string name="sound_effects_eq_import_failed">ପ୍ରିସେଟ୍ ଆମଦାନି କରିବାରେ ବିଫଳ</string>
     <string name="sound_effects_eq_invalid_file">ପ୍ରିସେଟ୍ ଫାଇଲ୍ ବୈଧ ନୁହେଁ</string>
 </resources>

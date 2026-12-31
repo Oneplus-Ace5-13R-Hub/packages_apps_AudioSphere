@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efectos de sonido</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Usar AudioSphere</string>
     <string name="sound_effects_switch_summary">Si lo desactivas, el altavoz y los auriculares usan el sonido predeterminado del sistema.</string>
     <string name="sound_effects_unavailable">AudioSphere no está disponible</string>
@@ -14,7 +13,6 @@
     <string name="sound_effects_speaker">Altavoz</string>
     <string name="sound_effects_bluetooth">Bluetooth</string>
     <string name="sound_effects_headphones">Auriculares</string>
-    <string name="sound_effects_off_headphones">Desactivado para auriculares</string>
     <string name="sound_effects_off">Desactivado</string>
     <string name="sound_effects_off_summary">Usando el sonido predeterminado del sistema</string>
     <string name="sound_effects_blocked">En pausa mientras %s reproduce audio</string>
@@ -42,8 +40,6 @@
     <string name="sound_effects_scene_voice">Voz</string>
     <string name="sound_effects_scene_short_video">Vídeo corto</string>
     <string name="sound_effects_eq_title">Ecualizador</string>
-    <string name="sound_effects_eq_speaker">Altavoz</string>
-    <string name="sound_effects_eq_headphones">Auriculares</string>
     <string name="sound_effects_eq_all">Todos los dispositivos</string>
     <string name="sound_effects_eq_reset">Restablecer</string>
     <string name="sound_effects_preset_pop">Pop</string>
@@ -60,8 +56,6 @@
     <string name="sound_effects_dolby_volume_summary">Mantiene un volumen constante entre contenidos</string>
     <string name="sound_effects_eq_view_curve">Curva</string>
     <string name="sound_effects_eq_view_sliders">Deslizadores</string>
-    <string name="sound_effects_eq_view_curve_summary">Dibuja tu curva de respuesta de frecuencia</string>
-    <string name="sound_effects_eq_view_sliders_summary">Deslizadores de ganancia precisos por banda</string>
     <string name="sound_effects_eq_curve_hint">Arrastra los puntos para dar forma a tu curva de frecuencia</string>
     <string name="sound_effects_eq_sliders_hint">Arrastra un deslizador para ajustar su banda</string>
     <string name="sound_effects_section_extra">Mejoras</string>
@@ -73,11 +67,9 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Exportar preajuste</string>
     <string name="sound_effects_eq_import">Importar preajuste</string>
-    <string name="sound_effects_eq_save_as">Guardar como…</string>
     <string name="sound_effects_eq_exported">Preajuste exportado correctamente</string>
     <string name="sound_effects_eq_imported">Preajuste importado correctamente</string>
     <string name="sound_effects_eq_export_failed">Error al exportar el preajuste</string>
-    <string name="sound_effects_eq_import_failed">Error al importar el preajuste</string>
     <string name="sound_effects_eq_invalid_file">Archivo de preajuste no válido</string>
     <string name="app_name">AudioSphere</string>
 </resources>

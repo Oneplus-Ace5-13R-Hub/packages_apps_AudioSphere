@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">AudioSphere</string>
     <string name="sound_effects_title">Sound effects</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Use AudioSphere</string>
     <string name="sound_effects_switch_summary">Off uses the system default sound for both speaker and headphones.</string>
     <string name="sound_effects_unavailable">AudioSphere isn\'t available</string>
@@ -15,7 +14,6 @@
     <string name="sound_effects_speaker">Speaker</string>
     <string name="sound_effects_bluetooth">Bluetooth</string>
     <string name="sound_effects_headphones">Headphones</string>
-    <string name="sound_effects_off_headphones">Off for headphones</string>
     <string name="sound_effects_off">Off</string>
     <string name="sound_effects_off_summary">Using the system default sound</string>
     <string name="sound_effects_blocked">Paused while %s plays</string>
@@ -35,16 +33,14 @@
     <string name="sound_effects_scene_auto">Auto</string>
     <string name="sound_effects_boost_title">Enhance sound</string>
     <string name="sound_effects_boost_summary">Raises output level on all devices while AudioSphere is on</string>
-    <string name="sound_effects_off_spatial">Paused while spatial audio is on</string>
     <string name="sound_effects_scene_standard">Standard</string>
     <string name="sound_effects_scene_video">Video</string>
+    <string name="sound_effects_off_spatial">Paused while spatial audio is on</string>
     <string name="sound_effects_scene_music">Music</string>
     <string name="sound_effects_scene_gaming">Gaming</string>
     <string name="sound_effects_scene_voice">Spoken word</string>
     <string name="sound_effects_scene_short_video">Short video</string>
     <string name="sound_effects_eq_title">Equalizer</string>
-    <string name="sound_effects_eq_speaker">Speaker</string>
-    <string name="sound_effects_eq_headphones">Headphones</string>
     <string name="sound_effects_eq_all">All devices</string>
     <string name="sound_effects_eq_reset">Reset</string>
     <string name="sound_effects_preset_pop">Pop</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Keeps volume consistent across content</string>
     <string name="sound_effects_eq_view_curve">Curve</string>
     <string name="sound_effects_eq_view_sliders">Sliders</string>
-    <string name="sound_effects_eq_view_curve_summary">Draw your frequency response curve</string>
-    <string name="sound_effects_eq_view_sliders_summary">Precise per-band gain sliders</string>
     <string name="sound_effects_eq_curve_hint">Drag the points to shape your frequency curve</string>
     <string name="sound_effects_eq_sliders_hint">Drag a slider to adjust its band</string>
     <string name="sound_effects_section_extra">Enhancements</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Export preset</string>
     <string name="sound_effects_eq_import">Import preset</string>
-    <string name="sound_effects_eq_save_as">Save as…</string>
     <string name="sound_effects_eq_exported">Preset exported successfully</string>
     <string name="sound_effects_eq_imported">Preset imported successfully</string>
     <string name="sound_effects_eq_export_failed">Failed to export preset</string>
-    <string name="sound_effects_eq_import_failed">Failed to import preset</string>
     <string name="sound_effects_eq_invalid_file">Invalid preset file</string>
 </resources>

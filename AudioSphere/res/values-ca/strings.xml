@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efectes de so</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Utilitza AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere no està disponible</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Altaveu</string>
     <string name="sound_effects_headphones">Auriculars</string>
-    <string name="sound_effects_off_headphones">Desactivat per als auriculars</string>
     <string name="sound_effects_blocked">En pausa mentre %s reprodueix àudio</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intel·ligent</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Veu</string>
     <string name="sound_effects_scene_short_video">Vídeo curt</string>
     <string name="sound_effects_eq_title">Equalitzador</string>
-    <string name="sound_effects_eq_speaker">Altaveu</string>
-    <string name="sound_effects_eq_headphones">Auriculars</string>
     <string name="sound_effects_eq_reset">Restableix</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Manté el volum consistent en tot el contingut</string>
     <string name="sound_effects_eq_view_curve">Corba</string>
     <string name="sound_effects_eq_view_sliders">Lliscants</string>
-    <string name="sound_effects_eq_view_curve_summary">Dibuixa la teva corba de resposta en freqüència</string>
-    <string name="sound_effects_eq_view_sliders_summary">Controls lliscants de guany per banda precisos</string>
     <string name="sound_effects_eq_curve_hint">Arrossegueu els punts per donar forma a la vostra corba de freqüència</string>
     <string name="sound_effects_eq_sliders_hint">Arrossegueu un control lliscant per ajustar-ne la banda</string>
     <string name="sound_effects_section_extra">Millores</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Exporta el valor predefinit</string>
     <string name="sound_effects_eq_import">Importa el valor predefinit</string>
-    <string name="sound_effects_eq_save_as">Desa com a...</string>
     <string name="sound_effects_eq_exported">El valor predefinit s\'ha exportat correctament</string>
     <string name="sound_effects_eq_imported">El valor predefinit s\'ha importat correctament</string>
     <string name="sound_effects_eq_export_failed">No s\'ha pogut exportar el valor predefinit</string>
-    <string name="sound_effects_eq_import_failed">No s\'ha pogut importar el valor predefinit</string>
     <string name="sound_effects_eq_invalid_file">Fitxer predefinit no vàlid</string>
 </resources>

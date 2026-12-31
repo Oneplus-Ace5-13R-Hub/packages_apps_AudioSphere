@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Klankeffekte</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Gebruik AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere is nie beskikbaar nie</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Luidspreker</string>
     <string name="sound_effects_headphones">Kopfone</string>
-    <string name="sound_effects_off_headphones">Af vir kopfone</string>
     <string name="sound_effects_blocked">Gepouseer terwyl %s speel</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Intelligent</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Gesproke woord</string>
     <string name="sound_effects_scene_short_video">Kort video</string>
     <string name="sound_effects_eq_title">Gelykmaker</string>
-    <string name="sound_effects_eq_speaker">Luidspreker</string>
-    <string name="sound_effects_eq_headphones">Kopfone</string>
     <string name="sound_effects_eq_reset">Stel terug</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Hou volume konsekwent oor inhoud</string>
     <string name="sound_effects_eq_view_curve">Kromme</string>
     <string name="sound_effects_eq_view_sliders">Sliders</string>
-    <string name="sound_effects_eq_view_curve_summary">Teken jou frekwensie-responskromme</string>
-    <string name="sound_effects_eq_view_sliders_summary">Presiese per-band-versterkingsglyers</string>
     <string name="sound_effects_eq_curve_hint">Sleep die punte om jou frekwensiekurwe te vorm</string>
     <string name="sound_effects_eq_sliders_hint">Sleep \'n skuifbalk om sy band aan te pas</string>
     <string name="sound_effects_section_extra">Verbeterings</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Uitvoer voorafinstelling</string>
     <string name="sound_effects_eq_import">Voer voorafinstelling in</string>
-    <string name="sound_effects_eq_save_as">Stoor as …</string>
     <string name="sound_effects_eq_exported">Voorinstelling suksesvol uitgevoer</string>
     <string name="sound_effects_eq_imported">Voorinstelling suksesvol ingevoer</string>
     <string name="sound_effects_eq_export_failed">Kon nie voorafinstelling uitvoer nie</string>
-    <string name="sound_effects_eq_import_failed">Kon nie voorafinstelling invoer nie</string>
     <string name="sound_effects_eq_invalid_file">Ongeldige voorafopgestelde lêer</string>
 </resources>

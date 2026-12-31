@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ਧੁਨੀ ਪ੍ਰਭਾਵ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ਵਰਤੋ</string>
     <string name="sound_effects_unavailable">AudioSphere ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ਸਪੀਕਰ</string>
     <string name="sound_effects_headphones">ਹੈੱਡਫ਼ੋਨ</string>
-    <string name="sound_effects_off_headphones">ਹੈੱਡਫ਼ੋਨਾਂ ਲਈ ਬੰਦ</string>
     <string name="sound_effects_blocked">%s ਦੇ ਚੱਲਣ ਦੌਰਾਨ ਰੋਕਿਆ ਗਿਆ</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ਬੁੱਧੀਮਾਨ</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">ਬੋਲੀ ਗਈ ਸਮੱਗਰੀ</string>
     <string name="sound_effects_scene_short_video">ਛੋਟੇ ਵੀਡੀਓ</string>
     <string name="sound_effects_eq_title">ਇਕਿਉਲਾਈਜ਼ਰ</string>
-    <string name="sound_effects_eq_speaker">ਸਪੀਕਰ</string>
-    <string name="sound_effects_eq_headphones">ਹੈੱਡਫ਼ੋਨ</string>
     <string name="sound_effects_eq_reset">ਰੀਸੈਟ ਕਰੋ</string>
     <string name="sound_effects_preset_pop">ਪੋਪ</string>
     <string name="sound_effects_preset_rock">ਰੌਕ</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ਸਮਗਰੀ ਵਿੱਚ ਵੌਲਯੂਮ ਇਕਸਾਰ ਰੱਖਦਾ ਹੈ</string>
     <string name="sound_effects_eq_view_curve">ਕਰਵ</string>
     <string name="sound_effects_eq_view_sliders">ਸਲਾਈਡਰ</string>
-    <string name="sound_effects_eq_view_curve_summary">ਆਪਣੀ ਬਾਰੰਬਾਰਤਾ ਪ੍ਰਤੀਕਿਰਿਆ ਕਰਵ ਖਿੱਚੋ</string>
-    <string name="sound_effects_eq_view_sliders_summary">ਸਟੀਕ ਪ੍ਰਤੀ-ਬੈਂਡ ਲਾਭ ਸਲਾਈਡਰ</string>
     <string name="sound_effects_eq_curve_hint">ਆਪਣੀ ਬਾਰੰਬਾਰਤਾ ਵਕਰ ਨੂੰ ਆਕਾਰ ਦੇਣ ਲਈ ਬਿੰਦੂਆਂ ਨੂੰ ਖਿੱਚੋ</string>
     <string name="sound_effects_eq_sliders_hint">ਇਸਦੇ ਬੈਂਡ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰਨ ਲਈ ਇੱਕ ਸਲਾਈਡਰ ਨੂੰ ਘਸੀਟੋ</string>
     <string name="sound_effects_section_extra">ਸੁਧਾਰ</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ਪ੍ਰੀਸੈਟ ਨਿਰਯਾਤ ਕਰੋ</string>
     <string name="sound_effects_eq_import">ਪ੍ਰੀਸੈਟ ਆਯਾਤ ਕਰੋ</string>
-    <string name="sound_effects_eq_save_as">ਇਸ ਤੌਰ \'ਤੇ ਸੁਰੱਖਿਅਤ ਕਰੋ...</string>
     <string name="sound_effects_eq_exported">ਪ੍ਰੀਸੈਟ ਸਫਲਤਾਪੂਰਵਕ ਨਿਰਯਾਤ ਕੀਤਾ ਗਿਆ</string>
     <string name="sound_effects_eq_imported">ਪ੍ਰੀਸੈਟ ਸਫਲਤਾਪੂਰਵਕ ਆਯਾਤ ਕੀਤਾ ਗਿਆ</string>
     <string name="sound_effects_eq_export_failed">ਪ੍ਰੀਸੈਟ ਨਿਰਯਾਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
-    <string name="sound_effects_eq_import_failed">ਪ੍ਰੀਸੈਟ ਆਯਾਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="sound_effects_eq_invalid_file">ਅਵੈਧ ਪ੍ਰੀਸੈਟ ਫ਼ਾਈਲ</string>
 </resources>

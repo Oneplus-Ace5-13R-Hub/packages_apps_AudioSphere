@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">સાઉન્ડ ઇફેક્ટ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphereનો ઉપયોગ કરો</string>
     <string name="sound_effects_unavailable">AudioSphere ઉપલબ્ધ નથી</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">સ્પીકર</string>
     <string name="sound_effects_headphones">હેડફોન</string>
-    <string name="sound_effects_off_headphones">હેડફોન માટે બંધ</string>
     <string name="sound_effects_blocked">%s પ્લે કરે ત્યારે થોભાવેલું</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">બુદ્ધિશાળી</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">બોલાતી સામગ્રી</string>
     <string name="sound_effects_scene_short_video">શૉર્ટ વિડિયો</string>
     <string name="sound_effects_eq_title">ઇકવીલાઇઝર</string>
-    <string name="sound_effects_eq_speaker">સ્પીકર</string>
-    <string name="sound_effects_eq_headphones">હેડફોન</string>
     <string name="sound_effects_eq_reset">ફરીથી સેટ કરો</string>
     <string name="sound_effects_preset_pop">પૉપ</string>
     <string name="sound_effects_preset_rock">રૉક</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">સમગ્ર સામગ્રીમાં વોલ્યુમ સુસંગત રાખે છે</string>
     <string name="sound_effects_eq_view_curve">વળાંક</string>
     <string name="sound_effects_eq_view_sliders">સ્લાઇડર્સ</string>
-    <string name="sound_effects_eq_view_curve_summary">તમારા આવર્તન પ્રતિભાવ વળાંક દોરો</string>
-    <string name="sound_effects_eq_view_sliders_summary">ચોક્કસ પ્રતિ-બેન્ડ ગેઇન સ્લાઇડર્સ</string>
     <string name="sound_effects_eq_curve_hint">તમારા આવર્તન વળાંકને આકાર આપવા માટે બિંદુઓને ખેંચો</string>
     <string name="sound_effects_eq_sliders_hint">તેના બેન્ડને સમાયોજિત કરવા માટે સ્લાઇડરને ખેંચો</string>
     <string name="sound_effects_section_extra">ઉન્નત્તિકરણો</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">પ્રીસેટ નિકાસ કરો</string>
     <string name="sound_effects_eq_import">પ્રીસેટ આયાત કરો</string>
-    <string name="sound_effects_eq_save_as">આ રીતે સાચવો...</string>
     <string name="sound_effects_eq_exported">પ્રીસેટ સફળતાપૂર્વક નિકાસ કર્યું</string>
     <string name="sound_effects_eq_imported">પ્રીસેટ સફળતાપૂર્વક આયાત કર્યું</string>
     <string name="sound_effects_eq_export_failed">પ્રીસેટ નિકાસ કરવામાં નિષ્ફળ</string>
-    <string name="sound_effects_eq_import_failed">પ્રીસેટ આયાત કરવામાં નિષ્ફળ</string>
     <string name="sound_effects_eq_invalid_file">અમાન્ય પ્રીસેટ ફાઇલ</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">אפקטים קוליים</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">שימוש ב-AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere לא זמין</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">רמקול</string>
     <string name="sound_effects_headphones">אוזניות</string>
-    <string name="sound_effects_off_headphones">כבוי לאוזניות</string>
     <string name="sound_effects_blocked">מושהה בזמן הניגון של %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">חכם</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">דיבור</string>
     <string name="sound_effects_scene_short_video">סרטונים קצרים</string>
     <string name="sound_effects_eq_title">אקולייזר</string>
-    <string name="sound_effects_eq_speaker">רמקול</string>
-    <string name="sound_effects_eq_headphones">אוזניות</string>
     <string name="sound_effects_eq_reset">אפס</string>
     <string name="sound_effects_preset_pop">פופ</string>
     <string name="sound_effects_preset_rock">רוק</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">שומר על נפח עקבי בכל התוכן</string>
     <string name="sound_effects_eq_view_curve">עקומה</string>
     <string name="sound_effects_eq_view_sliders">סליידרים</string>
-    <string name="sound_effects_eq_view_curve_summary">צייר את עקומת תגובת התדר שלך</string>
-    <string name="sound_effects_eq_view_sliders_summary">מחווני רווח מדויקים לכל פס</string>
     <string name="sound_effects_eq_curve_hint">גרור את הנקודות כדי לעצב את עקומת התדר שלך</string>
     <string name="sound_effects_eq_sliders_hint">גרור מחוון כדי להתאים את הרצועה שלו</string>
     <string name="sound_effects_section_extra">שיפורים</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ייצוא מוגדר מראש</string>
     <string name="sound_effects_eq_import">ייבוא הגדרה מראש</string>
-    <string name="sound_effects_eq_save_as">שמור כ…</string>
     <string name="sound_effects_eq_exported">ההגדרה מראש יצאה בהצלחה</string>
     <string name="sound_effects_eq_imported">הקביעה מראש יובאה בהצלחה</string>
     <string name="sound_effects_eq_export_failed">ייצוא הקביעה מראש נכשל</string>
-    <string name="sound_effects_eq_import_failed">ייבוא הקביעה מראש נכשל</string>
     <string name="sound_effects_eq_invalid_file">קובץ מוגדר מראש לא חוקי</string>
 </resources>

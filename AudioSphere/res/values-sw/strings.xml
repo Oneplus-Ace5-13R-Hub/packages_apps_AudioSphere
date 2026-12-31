@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Athari za sauti</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Tumia AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere haipatikani</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Spika</string>
     <string name="sound_effects_headphones">Vipokea sauti vya kichwani</string>
-    <string name="sound_effects_off_headphones">Imezimwa kwa vipokea sauti vya kichwani</string>
     <string name="sound_effects_blocked">Imesitishwa wakati %s inacheza</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Werevu</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Mazungumzo</string>
     <string name="sound_effects_scene_short_video">Video fupi</string>
     <string name="sound_effects_eq_title">Kisawazishaji</string>
-    <string name="sound_effects_eq_speaker">Spika</string>
-    <string name="sound_effects_eq_headphones">Vipokea sauti vya kichwani</string>
     <string name="sound_effects_eq_reset">Weka upya</string>
     <string name="sound_effects_preset_pop">Muziki Pendwa</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Huweka sauti sawa katika maudhui yote</string>
     <string name="sound_effects_eq_view_curve">Mviringo</string>
     <string name="sound_effects_eq_view_sliders">Vitelezi</string>
-    <string name="sound_effects_eq_view_curve_summary">Chora mkondo wako wa majibu ya marudio</string>
-    <string name="sound_effects_eq_view_sliders_summary">Vitelezi sahihi vya kupata kila bendi</string>
     <string name="sound_effects_eq_curve_hint">Buruta pointi ili kuunda mzunguko wako wa mzunguko</string>
     <string name="sound_effects_eq_sliders_hint">Buruta kitelezi ili kurekebisha mkanda wake</string>
     <string name="sound_effects_section_extra">Viboreshaji</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Hamisha mipangilio ya awali</string>
     <string name="sound_effects_eq_import">Ingiza uwekaji awali</string>
-    <string name="sound_effects_eq_save_as">Hifadhi kama...</string>
     <string name="sound_effects_eq_exported">Uwekaji awali wa EQ umehamishwa</string>
     <string name="sound_effects_eq_imported">Uwekaji awali wa EQ umeingizwa kwa mafanikio</string>
     <string name="sound_effects_eq_export_failed">Imeshindwa kuhamisha uwekaji awali</string>
-    <string name="sound_effects_eq_import_failed">Imeshindwa kuleta uwekaji awali</string>
     <string name="sound_effects_eq_invalid_file">Faili iliyowekwa awali batili</string>
 </resources>

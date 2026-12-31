@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ئاۋاز ئۈنۈمى</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere ئىشلىتىش</string>
     <string name="sound_effects_unavailable">AudioSphere نى ئىشلەتكىلى بولمايدۇ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">ياڭراتقۇ</string>
     <string name="sound_effects_headphones">تىڭشىغۇچ</string>
-    <string name="sound_effects_off_headphones">تىڭشىغۇچ ئۈچۈن تاقاق</string>
     <string name="sound_effects_blocked">%s قويۇۋاتقاندا ۋاقىتلىق توختىتىلدى</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ئەقلىي</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">سۆز</string>
     <string name="sound_effects_scene_short_video">قىسقا سىن</string>
     <string name="sound_effects_eq_title">تەڭپۇڭلىغۇچ</string>
-    <string name="sound_effects_eq_speaker">ياڭراتقۇ</string>
-    <string name="sound_effects_eq_headphones">تىڭشىغۇچ</string>
     <string name="sound_effects_eq_reset">ئەسلىگە قايتۇر</string>
     <string name="sound_effects_preset_pop">پوپ</string>
     <string name="sound_effects_preset_rock">روك</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ھەجىم مەزمۇنىنى ئىزچىل ساقلايدۇ</string>
     <string name="sound_effects_eq_view_curve">ئەگرى سىزىق</string>
     <string name="sound_effects_eq_view_sliders">سىيرىلغۇچ</string>
-    <string name="sound_effects_eq_view_curve_summary">چاستوتا ئىنكاس ئەگرى سىزىقىڭىزنى سىزىڭ</string>
-    <string name="sound_effects_eq_view_sliders_summary">ھەر بىر گۇرۇپپىغا ئېنىق سىيرىلغۇچ</string>
     <string name="sound_effects_eq_curve_hint">نۇقتىلارنى سۆرەپ چاستوتىڭىزنىڭ ئەگرى سىزىقىنى شەكىللەندۈرىدۇ</string>
     <string name="sound_effects_eq_sliders_hint">بەلۋاغنى تەڭشەش ئۈچۈن سىيرىلغۇچنى سۆرەپ چىقىڭ</string>
     <string name="sound_effects_section_extra">قوشۇمچە ئىقتىدارلار</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ئالدىن تەييارلانغان ھۆججەتنى چىقىرىش</string>
     <string name="sound_effects_eq_import">ئالدىن تەييارلانغان ھۆججەتنى ئەكىرىڭ</string>
-    <string name="sound_effects_eq_save_as">ساقلىۋېلىڭ…</string>
     <string name="sound_effects_eq_exported">مۇۋەپپەقىيەتلىك ئېكسپورت قىلىندى</string>
     <string name="sound_effects_eq_imported">مۇۋەپپەقىيەتلىك ئىمپورت قىلىنغان</string>
     <string name="sound_effects_eq_export_failed">ئالدىن ئېكسپورت قىلىنمىدى</string>
-    <string name="sound_effects_eq_import_failed">ئالدىن زاكاس قىلالمىدى</string>
     <string name="sound_effects_eq_invalid_file">ئالدىن بېكىتىلگەن ھۆججەت ئىناۋەتسىز</string>
 </resources>

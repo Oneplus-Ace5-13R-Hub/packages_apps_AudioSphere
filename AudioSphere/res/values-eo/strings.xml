@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Sonefektoj</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Uzi AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere ne disponeblas</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Laŭtparolilo</string>
     <string name="sound_effects_headphones">Kapaŭskultiloj</string>
-    <string name="sound_effects_off_headphones">Malŝaltita por kapaŭskultiloj</string>
     <string name="sound_effects_blocked">Paŭzigita dum %s ludas</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Inteligenta</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Parolado</string>
     <string name="sound_effects_scene_short_video">Mallonga video</string>
     <string name="sound_effects_eq_title">Egaligilo</string>
-    <string name="sound_effects_eq_speaker">Laŭtparolilo</string>
-    <string name="sound_effects_eq_headphones">Kapaŭskultiloj</string>
     <string name="sound_effects_eq_reset">Restarigi</string>
     <string name="sound_effects_preset_pop">Popmuziko</string>
     <string name="sound_effects_preset_rock">Rokmuziko</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Tenas volumenon konsekvenca tra enhavo</string>
     <string name="sound_effects_eq_view_curve">Kurbo</string>
     <string name="sound_effects_eq_view_sliders">Glitiloj</string>
-    <string name="sound_effects_eq_view_curve_summary">Desegnu vian frekvencrespondan kurbon</string>
-    <string name="sound_effects_eq_view_sliders_summary">Precizaj po-bandaj gajnoglitiloj</string>
     <string name="sound_effects_eq_curve_hint">Trenu la punktojn por formi vian frekvencan kurbon</string>
     <string name="sound_effects_eq_sliders_hint">Trenu glitilon por ĝustigi ĝian bandon</string>
     <string name="sound_effects_section_extra">Plibonigoj</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Eksporto antaŭdifinita</string>
     <string name="sound_effects_eq_import">Importi antaŭdifinitajn</string>
-    <string name="sound_effects_eq_save_as">Konservu kiel…</string>
     <string name="sound_effects_eq_exported">Antaŭagordita eksportita sukcese</string>
     <string name="sound_effects_eq_imported">Antaŭagordita importita sukcese</string>
     <string name="sound_effects_eq_export_failed">Malsukcesis eksporti antaŭdifinitan</string>
-    <string name="sound_effects_eq_import_failed">Malsukcesis importi antaŭdifinita</string>
     <string name="sound_effects_eq_invalid_file">Nevalida antaŭdifinita dosiero</string>
 </resources>

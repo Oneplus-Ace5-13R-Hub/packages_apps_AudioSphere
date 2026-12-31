@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">ხმის ეფექტები</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere-ის გამოყენება</string>
     <string name="sound_effects_unavailable">AudioSphere მიუწვდომელია</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">დინამიკი</string>
     <string name="sound_effects_headphones">ყურსასმენები</string>
-    <string name="sound_effects_off_headphones">გამორთულია ყურსასმენებისთვის</string>
     <string name="sound_effects_blocked">დაპაუზებულია, სანამ %s უკრავს</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ინტელექტუალური</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">მეტყველება</string>
     <string name="sound_effects_scene_short_video">მოკლე ვიდეო</string>
     <string name="sound_effects_eq_title">ექვალაიზერი</string>
-    <string name="sound_effects_eq_speaker">დინამიკი</string>
-    <string name="sound_effects_eq_headphones">ყურსასმენები</string>
     <string name="sound_effects_eq_reset">გადატვირთვა</string>
     <string name="sound_effects_preset_pop">პოპი</string>
     <string name="sound_effects_preset_rock">როკი</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">ინარჩუნებს მოცულობას თანმიმდევრულ კონტენტზე</string>
     <string name="sound_effects_eq_view_curve">მრუდი</string>
     <string name="sound_effects_eq_view_sliders">სლაიდერები</string>
-    <string name="sound_effects_eq_view_curve_summary">დახაზეთ თქვენი სიხშირის პასუხის მრუდი</string>
-    <string name="sound_effects_eq_view_sliders_summary">ზუსტი თითო ჯგუფის მომატების სლაიდერები</string>
     <string name="sound_effects_eq_curve_hint">გადაიტანეთ წერტილები, რათა ჩამოაყალიბოთ თქვენი სიხშირის მრუდი</string>
     <string name="sound_effects_eq_sliders_hint">გადაიტანეთ სლაიდერი მისი ზოლის დასარეგულირებლად</string>
     <string name="sound_effects_section_extra">გაძლიერებები</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 დბ</string>
     <string name="sound_effects_eq_export">წინასწარ დაყენებული ექსპორტი</string>
     <string name="sound_effects_eq_import">წინასწარ დაყენებული იმპორტი</string>
-    <string name="sound_effects_eq_save_as">შენახვა როგორც…</string>
     <string name="sound_effects_eq_exported">წინასწარ დაყენებული ექსპორტი წარმატებით განხორციელდა</string>
     <string name="sound_effects_eq_imported">წინასწარ დაყენებული იმპორტი წარმატებით განხორციელდა</string>
     <string name="sound_effects_eq_export_failed">წინასწარ დაყენებული ექსპორტი ვერ მოხერხდა</string>
-    <string name="sound_effects_eq_import_failed">წინასწარ დაყენებული იმპორტი ვერ მოხერხდა</string>
     <string name="sound_effects_eq_invalid_file">წინასწარ დაყენებული ფაილი არასწორია</string>
 </resources>

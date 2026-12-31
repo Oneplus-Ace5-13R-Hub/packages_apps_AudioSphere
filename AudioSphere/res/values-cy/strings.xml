@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Effeithiau sain</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Defnyddio AudioSphere</string>
     <string name="sound_effects_unavailable">Nid yw AudioSphere ar gael</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Seinydd</string>
     <string name="sound_effects_headphones">Clustffonau</string>
-    <string name="sound_effects_off_headphones">I ffwrdd ar gyfer clustffonau</string>
     <string name="sound_effects_blocked">Wedi\'i seibio tra bod %s yn chwarae</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Deallus</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Gair llafar</string>
     <string name="sound_effects_scene_short_video">Fideo byr</string>
     <string name="sound_effects_eq_title">Cyfartalydd</string>
-    <string name="sound_effects_eq_speaker">Seinydd</string>
-    <string name="sound_effects_eq_headphones">Clustffonau</string>
     <string name="sound_effects_eq_reset">Ailosod</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Roc</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Yn cadw cyfaint yn gyson ar draws cynnwys</string>
     <string name="sound_effects_eq_view_curve">Cromlin</string>
     <string name="sound_effects_eq_view_sliders">llithryddion</string>
-    <string name="sound_effects_eq_view_curve_summary">Lluniwch eich cromlin ymateb amledd</string>
-    <string name="sound_effects_eq_view_sliders_summary">Llithryddion cynnydd manwl gywir fesul band</string>
     <string name="sound_effects_eq_curve_hint">Llusgwch y pwyntiau i siapio eich cromlin amledd</string>
     <string name="sound_effects_eq_sliders_hint">Llusgwch llithrydd i addasu ei fand</string>
     <string name="sound_effects_section_extra">Gwelliannau</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Allforio rhagosodiad</string>
     <string name="sound_effects_eq_import">Mewnforio rhagosodiad</string>
-    <string name="sound_effects_eq_save_as">Cadw fel…</string>
     <string name="sound_effects_eq_exported">Allforiwyd rhagosodiad yn llwyddiannus</string>
     <string name="sound_effects_eq_imported">Rhagosodiad wedi\'i fewnforio yn llwyddiannus</string>
     <string name="sound_effects_eq_export_failed">Wedi methu ag allforio rhagosodiad</string>
-    <string name="sound_effects_eq_import_failed">Wedi methu â mewnforio rhagosodiad</string>
     <string name="sound_effects_eq_invalid_file">Ffeil rhagosodedig annilys</string>
 </resources>

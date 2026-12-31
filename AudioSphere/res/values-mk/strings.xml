@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Звучни ефекти</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Користи AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere не е достапен</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Звучник</string>
     <string name="sound_effects_headphones">Слушалки</string>
-    <string name="sound_effects_off_headphones">Исклучено за слушалки</string>
     <string name="sound_effects_blocked">Паузирано додека %s пушта звук</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Интелектуален</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Говор</string>
     <string name="sound_effects_scene_short_video">Кратко видео</string>
     <string name="sound_effects_eq_title">Еквилајзер</string>
-    <string name="sound_effects_eq_speaker">Звучник</string>
-    <string name="sound_effects_eq_headphones">Слушалки</string>
     <string name="sound_effects_eq_reset">Ресетирај</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Ја одржува гласноста конзистентна низ содржината</string>
     <string name="sound_effects_eq_view_curve">Крива</string>
     <string name="sound_effects_eq_view_sliders">Лизгачи</string>
-    <string name="sound_effects_eq_view_curve_summary">Нацртајте ја кривата на одговор на фреквенцијата</string>
-    <string name="sound_effects_eq_view_sliders_summary">Прецизни лизгачи за добивка по бенд</string>
     <string name="sound_effects_eq_curve_hint">Повлечете ги точките за да ја обликувате кривата на фреквенцијата</string>
     <string name="sound_effects_eq_sliders_hint">Повлечете го лизгачот за да ја прилагодите неговата лента</string>
     <string name="sound_effects_section_extra">Подобрувања</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Извези претходно поставено</string>
     <string name="sound_effects_eq_import">Увезете претходно поставено</string>
-    <string name="sound_effects_eq_save_as">Зачувај како…</string>
     <string name="sound_effects_eq_exported">Успешно е извезено претходно поставеното</string>
     <string name="sound_effects_eq_imported">Успешно е увезено претходно поставеното</string>
     <string name="sound_effects_eq_export_failed">Не успеа да се извезе претходно поставеното</string>
-    <string name="sound_effects_eq_import_failed">Не успеа да се увезе претходно поставеното</string>
     <string name="sound_effects_eq_invalid_file">Неважечка претходно поставена датотека</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Ses efektleri</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere\'i kullan</string>
     <string name="sound_effects_unavailable">AudioSphere kullanılamıyor</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Hoparlör</string>
     <string name="sound_effects_headphones">Kulaklık</string>
-    <string name="sound_effects_off_headphones">Kulaklık için kapalı</string>
     <string name="sound_effects_blocked">%s çalarken duraklatıldı</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Akıllı</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Konuşma</string>
     <string name="sound_effects_scene_short_video">Kısa video</string>
     <string name="sound_effects_eq_title">Ekolayzer</string>
-    <string name="sound_effects_eq_speaker">Hoparlör</string>
-    <string name="sound_effects_eq_headphones">Kulaklık</string>
     <string name="sound_effects_eq_reset">Sıfırla</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">İçerik genelinde ses düzeyinin tutarlı olmasını sağlar</string>
     <string name="sound_effects_eq_view_curve">Eğri</string>
     <string name="sound_effects_eq_view_sliders">Kaydırıcılar</string>
-    <string name="sound_effects_eq_view_curve_summary">Frekans tepki eğrinizi çizin</string>
-    <string name="sound_effects_eq_view_sliders_summary">Bant başına hassas kazanç kaydırıcıları</string>
     <string name="sound_effects_eq_curve_hint">Frekans eğrinizi şekillendirmek için noktaları sürükleyin</string>
     <string name="sound_effects_eq_sliders_hint">Bandını ayarlamak için bir kaydırıcıyı sürükleyin</string>
     <string name="sound_effects_section_extra">Geliştirmeler</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Ön ayarı dışa aktar</string>
     <string name="sound_effects_eq_import">Ön ayarı içe aktar</string>
-    <string name="sound_effects_eq_save_as">Farklı kaydet…</string>
     <string name="sound_effects_eq_exported">Ön ayar başarıyla dışa aktarıldı</string>
     <string name="sound_effects_eq_imported">Ön ayar başarıyla içe aktarıldı</string>
     <string name="sound_effects_eq_export_failed">Ön ayar dışa aktarılamadı</string>
-    <string name="sound_effects_eq_import_failed">Ön ayar içe aktarılamadı</string>
     <string name="sound_effects_eq_invalid_file">Geçersiz ön ayar dosyası</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Үн эффекттери</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere колдонуу</string>
     <string name="sound_effects_unavailable">AudioSphere жеткиликсиз</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Динамик</string>
     <string name="sound_effects_headphones">Кулакчын</string>
-    <string name="sound_effects_off_headphones">Кулакчын үчүн өчүк</string>
     <string name="sound_effects_blocked">%s ойнотуп жатканда тындырылды</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Акылдуу</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Кеп</string>
     <string name="sound_effects_scene_short_video">Кыска видео</string>
     <string name="sound_effects_eq_title">Эквалайзер</string>
-    <string name="sound_effects_eq_speaker">Динамик</string>
-    <string name="sound_effects_eq_headphones">Кулакчын</string>
     <string name="sound_effects_eq_reset">Кайра коюу</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Мазмун боюнча ырааттуу көлөмүн сактайт</string>
     <string name="sound_effects_eq_view_curve">Ийри</string>
     <string name="sound_effects_eq_view_sliders">Слайдерлер</string>
-    <string name="sound_effects_eq_view_curve_summary">Жыштык жооп ийри сызыгыңызды тартыңыз</string>
-    <string name="sound_effects_eq_view_sliders_summary">Так ар бир тилкеде пайда болгон слайдерлер</string>
     <string name="sound_effects_eq_curve_hint">Жыштыгыңыздын ийри сызыгын калыптандыруу үчүн чекиттерди сүйрөңүз</string>
     <string name="sound_effects_eq_sliders_hint">Анын тилкесин тууралоо үчүн сыдырманы сүйрөңүз</string>
     <string name="sound_effects_section_extra">Жакшыртуулар</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Алдын ала коюлган экспорт</string>
     <string name="sound_effects_eq_import">Алдын ала коюлган импорт</string>
-    <string name="sound_effects_eq_save_as">Төмөнкү катары сактоо…</string>
     <string name="sound_effects_eq_exported">Алдын ала орнотуу ийгиликтүү экспорттолду</string>
     <string name="sound_effects_eq_imported">Алдын ала коюлган ийгиликтүү импорттолду</string>
     <string name="sound_effects_eq_export_failed">Алдын ала орнотуу экспорттолбой калды</string>
-    <string name="sound_effects_eq_import_failed">Алдын ала орнотуу импорттолбой калды</string>
     <string name="sound_effects_eq_invalid_file">Алдын ала коюлган файл жараксыз</string>
 </resources>

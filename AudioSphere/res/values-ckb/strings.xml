@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">کاریگەرییە دەنگییەکان</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">بەکارهێنانی AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere بەردەست نییە</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">بڵندگۆ</string>
     <string name="sound_effects_headphones">بیستۆک</string>
-    <string name="sound_effects_off_headphones">ناچالاکە بۆ بیستۆک</string>
     <string name="sound_effects_blocked">ڕاگیراوە لە کاتێکدا %s لێدەدات</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">زیرەک</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">قسەکردن</string>
     <string name="sound_effects_scene_short_video">ڤیدیۆی کورت</string>
     <string name="sound_effects_eq_title">یەکسانکەر</string>
-    <string name="sound_effects_eq_speaker">بڵندگۆ</string>
-    <string name="sound_effects_eq_headphones">بیستۆک</string>
     <string name="sound_effects_eq_reset">ڕێکخستنەوە</string>
     <string name="sound_effects_preset_pop">پۆپ</string>
     <string name="sound_effects_preset_rock">ڕۆک</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">دەنگ بە یەکسانی دەهێڵێتەوە لە سەرانسەری ناوەڕۆکدا</string>
     <string name="sound_effects_eq_view_curve">کێشراو</string>
     <string name="sound_effects_eq_view_sliders">سلایدەرەکان</string>
-    <string name="sound_effects_eq_view_curve_summary">کێوی وەڵامدانەوەی فرێکوێنسی خۆت بکێشە</string>
-    <string name="sound_effects_eq_view_sliders_summary">خلیسکەرەکانی بەدەستهێنانی وردی هەر باندێک</string>
     <string name="sound_effects_eq_curve_hint">خاڵەکان ڕابکێشە بۆ ئەوەی کێوی فرێکوێنسییەکەت لە قاڵب بدەیت</string>
     <string name="sound_effects_eq_sliders_hint">خلیسکەرێک ڕابکێشە بۆ ڕێکخستنی باندەکەی</string>
     <string name="sound_effects_section_extra">پێشکەوتنەکان</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">پێشوەختە هەناردەکردن</string>
     <string name="sound_effects_eq_import">پێشبڕکێی هاوردەکردن</string>
-    <string name="sound_effects_eq_save_as">پاشەکەوت بکە وەک...</string>
     <string name="sound_effects_eq_exported">پێشبڕکێ بە سەرکەوتوویی هەناردە کرا</string>
     <string name="sound_effects_eq_imported">پێشبڕکێ بە سەرکەوتوویی هاوردە کراوە</string>
     <string name="sound_effects_eq_export_failed">شکستی هێنا لە هەناردەکردنی پێشبڕکێ</string>
-    <string name="sound_effects_eq_import_failed">شکستی هێنا لە هاوردەکردنی پێشبڕکێ</string>
     <string name="sound_effects_eq_invalid_file">فایلێکی پێشوەختەی نادروست</string>
 </resources>

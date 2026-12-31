@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efek suara</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Gunakan AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere tidak tersedia</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Speaker</string>
     <string name="sound_effects_headphones">Headphone</string>
-    <string name="sound_effects_off_headphones">Nonaktif untuk headphone</string>
     <string name="sound_effects_blocked">Dijeda saat %s memutar audio</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Cerdas</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Ucapan</string>
     <string name="sound_effects_scene_short_video">Video pendek</string>
     <string name="sound_effects_eq_title">Ekualiser</string>
-    <string name="sound_effects_eq_speaker">Speaker</string>
-    <string name="sound_effects_eq_headphones">Headphone</string>
     <string name="sound_effects_eq_reset">Reset</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Menjaga volume tetap konsisten di seluruh konten</string>
     <string name="sound_effects_eq_view_curve">Kurva</string>
     <string name="sound_effects_eq_view_sliders">Penggeser</string>
-    <string name="sound_effects_eq_view_curve_summary">Gambarkan kurva respons frekuensi Anda</string>
-    <string name="sound_effects_eq_view_sliders_summary">Penggeser penguatan per pita yang tepat</string>
     <string name="sound_effects_eq_curve_hint">Seret titik untuk membentuk kurva frekuensi Anda</string>
     <string name="sound_effects_eq_sliders_hint">Seret penggeser untuk menyesuaikan pitanya</string>
     <string name="sound_effects_section_extra">Peningkatan</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1dB</string>
     <string name="sound_effects_eq_export">Ekspor prasetel</string>
     <string name="sound_effects_eq_import">Impor prasetel</string>
-    <string name="sound_effects_eq_save_as">Simpan sebagai…</string>
     <string name="sound_effects_eq_exported">Preset berhasil diekspor</string>
     <string name="sound_effects_eq_imported">Preset berhasil diimpor</string>
     <string name="sound_effects_eq_export_failed">Gagal mengekspor preset</string>
-    <string name="sound_effects_eq_import_failed">Gagal mengimpor preset</string>
     <string name="sound_effects_eq_invalid_file">File prasetel tidak valid</string>
 </resources>

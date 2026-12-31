@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">အသံအထူးပြုလုပ်ချက်များ</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">AudioSphere သုံးရန်</string>
     <string name="sound_effects_unavailable">AudioSphere မရနိုင်ပါ</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">စပီကာ</string>
     <string name="sound_effects_headphones">နားကြပ်</string>
-    <string name="sound_effects_off_headphones">နားကြပ်အတွက် ပိတ်ထားသည်</string>
     <string name="sound_effects_blocked">%s ဖွင့်နေစဉ် ခဏရပ်ထားသည်</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ဉာဏ်ရည်မြင့်</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">စကားပြော</string>
     <string name="sound_effects_scene_short_video">ဗီဒီယိုတို</string>
     <string name="sound_effects_eq_title">မျှခြေညှိခြင်း</string>
-    <string name="sound_effects_eq_speaker">စပီကာ</string>
-    <string name="sound_effects_eq_headphones">နားကြပ်</string>
     <string name="sound_effects_eq_reset">ပြန်သတ်မှတ်ရန်</string>
     <string name="sound_effects_preset_pop">ပေါ့ပ်ဂီတ</string>
     <string name="sound_effects_preset_rock">ရော့(ခ်)</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">အကြောင်းအရာတစ်လျှောက် အသံအတိုးအကျယ်ကို တသမတ်တည်းထားပါ။</string>
     <string name="sound_effects_eq_view_curve">မျဉ်းကွေး</string>
     <string name="sound_effects_eq_view_sliders">ဆလိုက်ဒါများ</string>
-    <string name="sound_effects_eq_view_curve_summary">သင်၏ကြိမ်နှုန်းတုံ့ပြန်မှုမျဉ်းကွေးကိုဆွဲပါ။</string>
-    <string name="sound_effects_eq_view_sliders_summary">တီးဝိုင်းအလိုက် အမြတ်အစွန်းများ အတိအကျ</string>
     <string name="sound_effects_eq_curve_hint">သင်၏ ကြိမ်နှုန်းမျဉ်းကို ပုံသွင်းရန် အမှတ်များကို ဖိဆွဲပါ။</string>
     <string name="sound_effects_eq_sliders_hint">၎င်း၏တီးဝိုင်းကို ချိန်ညှိရန် ဆလိုက်ဒါတစ်ခုကို ဆွဲယူပါ။</string>
     <string name="sound_effects_section_extra">မြှင့်တင်မှုများ</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">ကြိုတင်သတ်မှတ်မှုကို ထုတ်ယူပါ။</string>
     <string name="sound_effects_eq_import">ကြိုတင်သတ်မှတ်ထည့်သွင်းပါ။</string>
-    <string name="sound_effects_eq_save_as">အဖြစ်သိမ်းဆည်းပါ...</string>
     <string name="sound_effects_eq_exported">ကြိုတင်သတ်မှတ်မှုကို အောင်မြင်စွာ ထုတ်ယူပြီးပါပြီ။</string>
     <string name="sound_effects_eq_imported">ကြိုတင်သတ်မှတ်မှုကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။</string>
     <string name="sound_effects_eq_export_failed">ကြိုတင်သတ်မှတ်မှုကို ထုတ်ယူ၍မရပါ။</string>
-    <string name="sound_effects_eq_import_failed">ကြိုတင်သတ်မှတ်မှုကို ထည့်သွင်း၍မရပါ။</string>
     <string name="sound_effects_eq_invalid_file">ကြိုတင်သတ်မှတ်ဖိုင် မမှန်ကန်ပါ။</string>
 </resources>

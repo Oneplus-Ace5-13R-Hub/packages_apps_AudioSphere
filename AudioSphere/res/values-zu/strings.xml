@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Imiphumela yomsindo</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Sebenzisa i-AudioSphere</string>
     <string name="sound_effects_unavailable">I-AudioSphere ayitholakali</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Isipikha</string>
     <string name="sound_effects_headphones">Ama-headphone</string>
-    <string name="sound_effects_off_headphones">Kuvaliwe kuma-headphone</string>
     <string name="sound_effects_blocked">Kumisiwe ngenkathi i-%s idlala</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Ehlakaniphile</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Inkulumo</string>
     <string name="sound_effects_scene_short_video">Ividiyo emfushane</string>
     <string name="sound_effects_eq_title">I-Equalizer</string>
-    <string name="sound_effects_eq_speaker">Isipikha</string>
-    <string name="sound_effects_eq_headphones">Ama-headphone</string>
     <string name="sound_effects_eq_reset">Setha kabusha</string>
     <string name="sound_effects_preset_pop">I-Pop</string>
     <string name="sound_effects_preset_rock">I-Rock</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Igcina ivolumu ingashintshi kukho konke okuqukethwe</string>
     <string name="sound_effects_eq_view_curve">Ijika</string>
     <string name="sound_effects_eq_view_sliders">Izilayidi</string>
-    <string name="sound_effects_eq_view_curve_summary">Dweba ijika lakho lempendulo yemvamisa</string>
-    <string name="sound_effects_eq_view_sliders_summary">Izilayidi zokuzuza kwebhendi ngayinye</string>
     <string name="sound_effects_eq_curve_hint">Hudula amaphoyinti ukuze ulolonge ijika lakho lemvamisa</string>
     <string name="sound_effects_eq_sliders_hint">Hudula isilayidi ukuze ulungise ibhendi yaso</string>
     <string name="sound_effects_section_extra">Izithuthukisi</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Khipha ukusetha ngaphambilini</string>
     <string name="sound_effects_eq_import">Ngenisa ukusetha ngaphambilini</string>
-    <string name="sound_effects_eq_save_as">Londoloza njenge...</string>
     <string name="sound_effects_eq_exported">Ukusetha ngaphambilini kuthunyelwe ngempumelelo</string>
     <string name="sound_effects_eq_imported">Ukusetha ngaphambilini kungeniswe ngempumelelo</string>
     <string name="sound_effects_eq_export_failed">Yehlulekile ukuthumela ukusetha ngaphambilini</string>
-    <string name="sound_effects_eq_import_failed">Yehlulekile ukungenisa ukusetha ngaphambilini</string>
     <string name="sound_effects_eq_invalid_file">Ifayela elimisiwe elingavumelekile</string>
 </resources>

@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Efektet zanore</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Përdor AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere nuk ofrohet</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Altoparlanti</string>
     <string name="sound_effects_headphones">Kufjet</string>
-    <string name="sound_effects_off_headphones">Joaktiv për kufjet</string>
     <string name="sound_effects_blocked">Në pauzë ndërsa luan %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Inteligjent</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Fjalë e folur</string>
     <string name="sound_effects_scene_short_video">Video e shkurtër</string>
     <string name="sound_effects_eq_title">Barazuesi</string>
-    <string name="sound_effects_eq_speaker">Altoparlanti</string>
-    <string name="sound_effects_eq_headphones">Kufjet</string>
     <string name="sound_effects_eq_reset">Rivendos</string>
     <string name="sound_effects_preset_pop">Pop</string>
     <string name="sound_effects_preset_rock">Rok</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">E mban volumin konsistent në të gjithë përmbajtjen</string>
     <string name="sound_effects_eq_view_curve">Kurbë</string>
     <string name="sound_effects_eq_view_sliders">Rrëshqitës</string>
-    <string name="sound_effects_eq_view_curve_summary">Vizatoni kurbën tuaj të përgjigjes së frekuencës</string>
-    <string name="sound_effects_eq_view_sliders_summary">Rrëshqitës të saktë të fitimit për brez</string>
     <string name="sound_effects_eq_curve_hint">Zvarritni pikat për të formuar kurbën tuaj të frekuencës</string>
     <string name="sound_effects_eq_sliders_hint">Zvarritni një rrëshqitës për të rregulluar brezin e tij</string>
     <string name="sound_effects_section_extra">Përmirësimet</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 dB</string>
     <string name="sound_effects_eq_export">Eksporto paracaktimin</string>
     <string name="sound_effects_eq_import">Importoni paracaktuar</string>
-    <string name="sound_effects_eq_save_as">Ruaje si…</string>
     <string name="sound_effects_eq_exported">Paracaktimi u eksportua me sukses</string>
     <string name="sound_effects_eq_imported">Paracaktimi u importua me sukses</string>
     <string name="sound_effects_eq_export_failed">Eksportimi i paracaktimit dështoi</string>
-    <string name="sound_effects_eq_import_failed">Importimi i paracaktimit dështoi</string>
     <string name="sound_effects_eq_invalid_file">Skedar i paracaktuar i pavlefshëm</string>
 </resources>

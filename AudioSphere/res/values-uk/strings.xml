@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">Звукові ефекти</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">Використовувати AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere недоступний</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">Динамік</string>
     <string name="sound_effects_headphones">Навушники</string>
-    <string name="sound_effects_off_headphones">Вимкнено для навушників</string>
     <string name="sound_effects_blocked">Призупинено, поки грає %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">Інтелектуальний</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">Мовлення</string>
     <string name="sound_effects_scene_short_video">Коротке відео</string>
     <string name="sound_effects_eq_title">Еквалайзер</string>
-    <string name="sound_effects_eq_speaker">Динамік</string>
-    <string name="sound_effects_eq_headphones">Навушники</string>
     <string name="sound_effects_eq_reset">Скинути</string>
     <string name="sound_effects_preset_pop">Поп</string>
     <string name="sound_effects_preset_rock">Рок</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">Зберігає стабільність гучності в усьому вмісті</string>
     <string name="sound_effects_eq_view_curve">Крива</string>
     <string name="sound_effects_eq_view_sliders">Повзунки</string>
-    <string name="sound_effects_eq_view_curve_summary">Намалюйте свою частотну характеристику</string>
-    <string name="sound_effects_eq_view_sliders_summary">Точні повзунки посилення для кожної смуги</string>
     <string name="sound_effects_eq_curve_hint">Перетягніть точки, щоб сформувати криву частоти</string>
     <string name="sound_effects_eq_sliders_hint">Перетягніть повзунок, щоб налаштувати його смугу</string>
     <string name="sound_effects_section_extra">Покращення</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 дБ</string>
     <string name="sound_effects_eq_export">Експорт попереднього налаштування</string>
     <string name="sound_effects_eq_import">Імпорт попереднього налаштування</string>
-    <string name="sound_effects_eq_save_as">Зберегти як…</string>
     <string name="sound_effects_eq_exported">Попереднє налаштування успішно експортовано</string>
     <string name="sound_effects_eq_imported">Попереднє налаштування успішно імпортовано</string>
     <string name="sound_effects_eq_export_failed">Не вдалося експортувати стиль</string>
-    <string name="sound_effects_eq_import_failed">Не вдалося імпортувати стиль</string>
     <string name="sound_effects_eq_invalid_file">Недійсний файл попереднього налаштування</string>
 </resources>

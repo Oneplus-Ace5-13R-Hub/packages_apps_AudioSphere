@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="sound_effects_title">المؤثرات الصوتية</string>
-    <string name="sound_effects_summary">AudioSphere</string>
     <string name="sound_effects_switch">استخدام AudioSphere</string>
     <string name="sound_effects_unavailable">AudioSphere غير متاح</string>
     <string name="sound_effects_stage_label">AudioSphere</string>
     <string name="sound_effects_speaker">مكبر الصوت</string>
     <string name="sound_effects_headphones">سماعات الرأس</string>
-    <string name="sound_effects_off_headphones">متوقف لسماعات الرأس</string>
     <string name="sound_effects_blocked">متوقف مؤقتًا أثناء تشغيل %s</string>
     <string name="sound_effects_now">%1$s · %2$s</string>
     <string name="sound_effects_mode_smart">ذكي</string>
@@ -28,8 +26,6 @@
     <string name="sound_effects_scene_voice">محتوى منطوق</string>
     <string name="sound_effects_scene_short_video">فيديو قصير</string>
     <string name="sound_effects_eq_title">المعادِل</string>
-    <string name="sound_effects_eq_speaker">مكبر الصوت</string>
-    <string name="sound_effects_eq_headphones">سماعات الرأس</string>
     <string name="sound_effects_eq_reset">إعادة التعيين</string>
     <string name="sound_effects_preset_pop">بوب</string>
     <string name="sound_effects_preset_rock">روك</string>
@@ -61,8 +57,6 @@
     <string name="sound_effects_dolby_volume_summary">يحافظ على اتساق مستوى الصوت عبر المحتوى</string>
     <string name="sound_effects_eq_view_curve">منحنى</string>
     <string name="sound_effects_eq_view_sliders">المتزلجون</string>
-    <string name="sound_effects_eq_view_curve_summary">ارسم منحنى استجابة التردد الخاص بك</string>
-    <string name="sound_effects_eq_view_sliders_summary">أشرطة تمرير دقيقة للكسب لكل نطاق</string>
     <string name="sound_effects_eq_curve_hint">اسحب النقاط لتشكيل منحنى التردد الخاص بك</string>
     <string name="sound_effects_eq_sliders_hint">اسحب شريط التمرير لضبط نطاقه</string>
     <string name="sound_effects_section_extra">التحسينات</string>
@@ -74,10 +68,8 @@
     <string name="sound_effects_eq_increment">+1 ديسيبل</string>
     <string name="sound_effects_eq_export">تصدير الإعداد المسبق</string>
     <string name="sound_effects_eq_import">استيراد الإعداد المسبق</string>
-    <string name="sound_effects_eq_save_as">حفظ باسم...</string>
     <string name="sound_effects_eq_exported">تم تصدير الإعداد المسبق بنجاح</string>
     <string name="sound_effects_eq_imported">تم استيراد الإعداد المسبق بنجاح</string>
     <string name="sound_effects_eq_export_failed">فشل تصدير الإعداد المسبق</string>
-    <string name="sound_effects_eq_import_failed">فشل استيراد الإعداد المسبق</string>
     <string name="sound_effects_eq_invalid_file">ملف الإعداد المسبق غير صالح</string>
 </resources>
