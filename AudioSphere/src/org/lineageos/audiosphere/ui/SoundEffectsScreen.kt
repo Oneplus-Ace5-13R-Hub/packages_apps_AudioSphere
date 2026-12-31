@@ -171,7 +171,7 @@ private fun performHaptic(vibrator: Vibrator) {
 // Screen
 // ============================================================================
 @Composable
-fun SoundEffectsScreen(contentPadding: PaddingValues) {
+fun SoundEffectsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     val context = LocalContext.current
     val controller = remember { AudioSphereController.getInstance(context) }
     val state by controller.state.collectAsState()
@@ -225,6 +225,8 @@ fun SoundEffectsScreen(contentPadding: PaddingValues) {
     }
 
     SettingsScroll(contentPadding) {
+        AudioSphereBanner(onBack = onBack)
+
         ScreenHeader()
 
         MasterCard(

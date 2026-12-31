@@ -12,8 +12,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 fun AudioSphereApp(onFinish: () -> Unit) {
     BackHandler(onBack = onFinish)
     CompositionLocalProvider(LocalAudioSpherePalette provides rememberAudioSpherePalette()) {
-        AudioSphereScaffold(onBack = onFinish) { padding ->
-            SoundEffectsScreen(contentPadding = padding)
+        AudioSphereScaffold { padding ->
+            SoundEffectsScreen(contentPadding = padding, onBack = onFinish)
         }
     }
 }
