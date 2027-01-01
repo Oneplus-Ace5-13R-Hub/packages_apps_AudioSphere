@@ -21,7 +21,7 @@
 designed for AOSP-based custom ROMs. It combines intelligent sound modes,
 device- and scene-aware profiles, a 10-band equalizer with curve and slider
 editors, spatial audio controls and the Dolby Volume Leveler in a modern
-Jetpack Compose interface with a dark neon glass design.
+Jetpack Compose interface with light and dark themes.
 
 The package is device-agnostic and integrates cleanly into a ROM through its
 product makefile. It is intended for custom ROMs that ship the OPlus/Sony Dolby
@@ -39,13 +39,22 @@ audio effect stack and spatializer support.
 - **Dolby Volume Leveler** integration through the Dolby DAP CPDP interface.
 - **Speaker enhancement** option and automatic output-device detection for
   speaker, headphones and Bluetooth.
-- **Neon glass UI** with the AudioSphere HQ banner and full localization.
+- **Light and dark themes** with the AudioSphere HQ banner and full localization.
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/audiosphere-ui.jpg" width="320" alt="AudioSphere neon glass interface">
-</p>
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/light-main.png" width="270" alt="AudioSphere light theme main screen"><br><sub>Light · Main</sub></td>
+    <td align="center"><img src="docs/screenshots/light-equalizer.png" width="270" alt="AudioSphere light theme equalizer curve"><br><sub>Light · Equalizer curve</sub></td>
+    <td align="center"><img src="docs/screenshots/light-sliders.png" width="270" alt="AudioSphere light theme sliders and enhancements"><br><sub>Light · Sliders &amp; enhancements</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/dark-main.png" width="270" alt="AudioSphere dark theme main screen"><br><sub>Dark · Main</sub></td>
+    <td align="center"><img src="docs/screenshots/dark-equalizer.png" width="270" alt="AudioSphere dark theme equalizer curve"><br><sub>Dark · Equalizer curve</sub></td>
+    <td align="center"><img src="docs/screenshots/dark-sliders.png" width="270" alt="AudioSphere dark theme sliders and enhancements"><br><sub>Dark · Sliders &amp; enhancements</sub></td>
+  </tr>
+</table>
 
 ## Compatibility
 

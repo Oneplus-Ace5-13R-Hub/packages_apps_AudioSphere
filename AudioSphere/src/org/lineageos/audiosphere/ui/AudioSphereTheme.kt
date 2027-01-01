@@ -7,6 +7,7 @@ package org.lineageos.audiosphere.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -19,7 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
-/** Palette used by the AudioSphere sound effects screen. */
+/** Palette used by the AudioSphere sound effects screen in both system themes. */
 data class AudioSpherePalette(
     val isDark: Boolean,
     val background: Color,
@@ -100,9 +101,10 @@ val LightAudioSpherePalette = AudioSpherePalette(
 
 val LocalAudioSpherePalette = staticCompositionLocalOf { DarkAudioSpherePalette }
 
-/** AudioSphere always uses the dark neon glass look shown in the design. */
+/** Palette follows the system light or dark theme. */
 @Composable
-fun rememberAudioSpherePalette(): AudioSpherePalette = DarkAudioSpherePalette
+fun rememberAudioSpherePalette(): AudioSpherePalette =
+    if (isSystemInDarkTheme()) DarkAudioSpherePalette else LightAudioSpherePalette
 
 /** Full-screen backdrop: deep navy base with soft cyan and violet aurora glows. */
 @Composable

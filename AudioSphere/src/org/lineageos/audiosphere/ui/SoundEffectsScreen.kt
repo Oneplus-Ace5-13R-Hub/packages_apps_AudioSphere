@@ -1881,14 +1881,19 @@ private fun BandTuner(
 @Composable
 private fun ResetButton(enabled: Boolean, onClick: () -> Unit) {
     val ax = LocalAudioSpherePalette.current
+    val background = if (ax.isDark) {
+        Brush.linearGradient(listOf(Color(0xFF0A3448), Color(0xFF07202F)))
+    } else {
+        Brush.linearGradient(
+            listOf(ax.primary.copy(alpha = 0.18f), ax.primary.copy(alpha = 0.08f)),
+        )
+    }
     Row(
         modifier = Modifier
             .width(84.dp)
             .height(36.dp)
             .clip(CircleShape)
-            .background(
-                Brush.linearGradient(listOf(Color(0xFF0A3448), Color(0xFF07202F))),
-            )
+            .background(background)
             .border(
                 1.dp,
                 ax.primary.copy(alpha = if (enabled) 0.65f else 0.25f),
