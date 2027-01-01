@@ -71,6 +71,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -394,9 +395,7 @@ private fun DevicePill(state: AudioSphereState) {
     val ax = LocalAudioSpherePalette.current
     Row(
         modifier = Modifier
-            .clip(CircleShape)
-            .background(ax.glassElevated)
-            .border(1.dp, ax.outline, CircleShape)
+            .glass(ax, CircleShape, elevated = true)
             .padding(horizontal = 10.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -484,9 +483,7 @@ private fun AudioSphereTabs(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(ax.glass)
-            .border(1.dp, ax.outline, shape)
+            .glass(ax, shape)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -494,12 +491,41 @@ private fun AudioSphereTabs(
             val active = selected == index
             val itemShape = RoundedCornerShape(16.dp)
             val background = if (active) {
-                Modifier.background(cyanGradient())
+                Modifier
+                    .shadow(
+                        elevation = 8.dp,
+                        shape = itemShape,
+                        clip = false,
+                        ambientColor = ax.primary.copy(alpha = 0.55f),
+                        spotColor = ax.primary.copy(alpha = 0.55f),
+                    )
+                    .background(cyanGradient())
+                    .drawBehind {
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                listOf(
+                                    Color.White.copy(alpha = 0.30f),
+                                    Color.Transparent,
+                                    Color.Black.copy(alpha = 0.12f),
+                                ),
+                            ),
+                        )
+                    }
             } else {
                 Modifier
             }
             val border = if (active) {
-                Modifier.border(1.dp, ax.primary.copy(alpha = 0.55f), itemShape)
+                Modifier.border(
+                    1.dp,
+                    Brush.linearGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.65f),
+                            ax.primary.copy(alpha = 0.70f),
+                            ax.accent.copy(alpha = 0.45f),
+                        ),
+                    ),
+                    itemShape,
+                )
             } else {
                 Modifier
             }
@@ -630,23 +656,36 @@ private fun ModeCard(
     val cardBackground = if (selected) {
         Brush.verticalGradient(
             listOf(
-                ax.primary.copy(alpha = 0.16f),
-                ax.glassElevated,
+                ax.primary.copy(alpha = 0.24f),
+                ax.glassElevatedTop,
+                ax.glassElevatedBottom,
             ),
         )
     } else {
         Brush.verticalGradient(
             listOf(
-                ax.glassElevated.copy(alpha = 0.8f),
+                ax.glassElevatedTop.copy(alpha = 0.86f),
                 ax.glass,
             ),
         )
     }
-    val cardBorder by animateColorAsState(
-        targetValue = if (selected) ax.primary else ax.outline,
-        animationSpec = tween(220),
-        label = "mode-card-border",
-    )
+    val cardBorder = if (selected) {
+        Brush.linearGradient(
+            listOf(
+                Color.White.copy(alpha = 0.55f),
+                ax.primary,
+                ax.accent.copy(alpha = 0.75f),
+            ),
+        )
+    } else {
+        Brush.linearGradient(
+            listOf(
+                ax.glassPanelRim.copy(alpha = 0.45f),
+                ax.outline,
+                ax.accent.copy(alpha = 0.28f),
+            ),
+        )
+    }
     val titleColor by animateColorAsState(
         targetValue = if (selected) ax.primary else ax.text,
         animationSpec = tween(220),
@@ -666,14 +705,20 @@ private fun ModeCard(
     )
     val glow = if (selected) {
         Modifier.shadow(
-            elevation = 10.dp,
+            elevation = 16.dp,
             shape = shape,
             clip = false,
-            ambientColor = ax.primary.copy(alpha = 0.45f),
-            spotColor = ax.primary.copy(alpha = 0.45f),
+            ambientColor = ax.primary.copy(alpha = 0.55f),
+            spotColor = ax.primary.copy(alpha = 0.55f),
         )
     } else {
-        Modifier
+        Modifier.shadow(
+            elevation = 6.dp,
+            shape = shape,
+            clip = false,
+            ambientColor = ax.shadow.copy(alpha = 0.45f),
+            spotColor = ax.shadow.copy(alpha = 0.45f),
+        )
     }
     Column(
         modifier = modifier
@@ -681,10 +726,31 @@ private fun ModeCard(
             .then(glow)
             .clip(shape)
             .background(cardBackground)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = if (selected) 0.22f else 0.12f),
+                            Color.Transparent,
+                            Color.Black.copy(alpha = if (ax.isDark) 0.14f else 0.03f),
+                        ),
+                    ),
+                )
+                drawRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            ax.highlight.copy(alpha = ax.highlight.alpha * 0.5f),
+                            Color.Transparent,
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width * 0.75f, size.height * 0.45f),
+                    ),
+                )
+            }
             .border(
-                if (selected) 1.5.dp else 1.dp,
-                cardBorder,
-                shape,
+                width = if (selected) 1.5.dp else 1.dp,
+                brush = cardBorder,
+                shape = shape,
             )
             .clickable(enabled = enabled) { onSelect(mode) }
             .alpha(if (enabled) 1f else 0.5f)
@@ -965,19 +1031,67 @@ private fun SceneChips(
                 val background = if (selected) {
                     cyanGradient()
                 } else {
-                    Brush.linearGradient(listOf(ax.glassElevated, ax.glassElevated))
+                    Brush.verticalGradient(
+                        listOf(ax.glassElevatedTop, ax.glassElevatedBottom),
+                    )
+                }
+                val chipShadow = if (selected) {
+                    Modifier.shadow(
+                        elevation = 8.dp,
+                        shape = shape,
+                        clip = false,
+                        ambientColor = ax.primary.copy(alpha = 0.55f),
+                        spotColor = ax.primary.copy(alpha = 0.55f),
+                    )
+                } else {
+                    Modifier.shadow(
+                        elevation = 4.dp,
+                        shape = shape,
+                        clip = false,
+                        ambientColor = ax.shadow.copy(alpha = 0.4f),
+                        spotColor = ax.shadow.copy(alpha = 0.4f),
+                    )
+                }
+                val chipBorder = if (selected) {
+                    Brush.linearGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.65f),
+                            ax.primary.copy(alpha = 0.90f),
+                            ax.accent.copy(alpha = 0.55f),
+                        ),
+                    )
+                } else {
+                    Brush.linearGradient(
+                        listOf(
+                            ax.glassPanelRim.copy(alpha = 0.40f),
+                            ax.outline,
+                            ax.accent.copy(alpha = 0.20f),
+                        ),
+                    )
                 }
                 Box(
                     modifier = Modifier
                         .width(chipWidth)
                         .height(38.dp)
+                        .then(chipShadow)
                         .clip(shape)
                         .background(background)
-                        .border(
-                            1.dp,
-                            if (selected) ax.primary.copy(alpha = 0.85f) else ax.outline,
-                            shape,
-                        )
+                        .drawBehind {
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    listOf(
+                                        Color.White.copy(
+                                            alpha = if (selected) 0.30f else 0.12f,
+                                        ),
+                                        Color.Transparent,
+                                        Color.Black.copy(
+                                            alpha = if (ax.isDark) 0.12f else 0.03f,
+                                        ),
+                                    ),
+                                ),
+                            )
+                        }
+                        .border(1.dp, chipBorder, shape)
                         .clickable(enabled = enabled) { onSelect(item) }
                         .alpha(if (enabled) 1f else 0.5f)
                         .padding(horizontal = 4.dp),
@@ -1166,9 +1280,7 @@ private fun ActionButton(
     Box(
         modifier = Modifier
             .size(36.dp)
-            .clip(CircleShape)
-            .background(ax.glassElevated)
-            .border(1.dp, ax.outline, CircleShape)
+            .glass(ax, CircleShape, elevated = true)
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center,
     ) {
@@ -1195,9 +1307,7 @@ private fun EqSegmentedControl(
         Row(
             modifier = Modifier
                 .fillMaxWidth(0.78f)
-                .clip(CircleShape)
-                .background(ax.glassElevated)
-                .border(1.dp, ax.outline, CircleShape)
+                .glass(ax, CircleShape, elevated = true)
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -1244,13 +1354,46 @@ private fun SegmentedItem(
     val background = if (selected) {
         Modifier
             .background(cyanGradient())
-            .border(1.dp, ax.primary.copy(alpha = 0.6f), CircleShape)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.30f),
+                            Color.Transparent,
+                            Color.Black.copy(alpha = 0.12f),
+                        ),
+                    ),
+                )
+            }
+            .border(
+                1.dp,
+                Brush.linearGradient(
+                    listOf(
+                        Color.White.copy(alpha = 0.65f),
+                        ax.primary.copy(alpha = 0.75f),
+                        ax.accent.copy(alpha = 0.45f),
+                    ),
+                ),
+                CircleShape,
+            )
+    } else {
+        Modifier
+    }
+    val shadow = if (selected) {
+        Modifier.shadow(
+            elevation = 7.dp,
+            shape = CircleShape,
+            clip = false,
+            ambientColor = ax.primary.copy(alpha = 0.55f),
+            spotColor = ax.primary.copy(alpha = 0.55f),
+        )
     } else {
         Modifier
     }
     Row(
         modifier = modifier
             .height(36.dp)
+            .then(shadow)
             .clip(CircleShape)
             .then(background)
             .clickable(enabled = enabled) { onClick() }
@@ -1309,19 +1452,67 @@ private fun PresetChips(
                 val chipBackground = if (selected) {
                     cyanGradient()
                 } else {
-                    Brush.linearGradient(listOf(ax.glassElevated, ax.glassElevated))
+                    Brush.verticalGradient(
+                        listOf(ax.glassElevatedTop, ax.glassElevatedBottom),
+                    )
+                }
+                val chipShadow = if (selected) {
+                    Modifier.shadow(
+                        elevation = 8.dp,
+                        shape = CircleShape,
+                        clip = false,
+                        ambientColor = ax.primary.copy(alpha = 0.55f),
+                        spotColor = ax.primary.copy(alpha = 0.55f),
+                    )
+                } else {
+                    Modifier.shadow(
+                        elevation = 4.dp,
+                        shape = CircleShape,
+                        clip = false,
+                        ambientColor = ax.shadow.copy(alpha = 0.4f),
+                        spotColor = ax.shadow.copy(alpha = 0.4f),
+                    )
+                }
+                val chipBorder = if (selected) {
+                    Brush.linearGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.65f),
+                            ax.primary.copy(alpha = 0.90f),
+                            ax.accent.copy(alpha = 0.55f),
+                        ),
+                    )
+                } else {
+                    Brush.linearGradient(
+                        listOf(
+                            ax.glassPanelRim.copy(alpha = 0.40f),
+                            ax.outline,
+                            ax.accent.copy(alpha = 0.20f),
+                        ),
+                    )
                 }
                 Box(
                     modifier = Modifier
                         .width(chipWidth)
                         .height(36.dp)
+                        .then(chipShadow)
                         .clip(CircleShape)
                         .background(chipBackground)
-                        .border(
-                            1.dp,
-                            if (selected) ax.primary.copy(alpha = 0.85f) else ax.outline,
-                            CircleShape,
-                        )
+                        .drawBehind {
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    listOf(
+                                        Color.White.copy(
+                                            alpha = if (selected) 0.30f else 0.12f,
+                                        ),
+                                        Color.Transparent,
+                                        Color.Black.copy(
+                                            alpha = if (ax.isDark) 0.12f else 0.03f,
+                                        ),
+                                    ),
+                                ),
+                            )
+                        }
+                        .border(1.dp, chipBorder, CircleShape)
                         .clickable(enabled = enabled) { onSelect(item) }
                         .alpha(if (enabled) 1f else 0.5f)
                         .padding(horizontal = 4.dp),
@@ -1709,8 +1900,20 @@ private fun SliderBank(
                         val segmentTop = minOf(centerY, knobY)
                         val segmentBottom = maxOf(centerY, knobY)
                         if (segmentBottom - segmentTop > 0.5f) {
+                            val segmentBrush = Brush.verticalGradient(
+                                colors = if (isSelected) {
+                                    listOf(ax.accent, ax.primary)
+                                } else {
+                                    listOf(
+                                        ax.accent.copy(alpha = 0.55f),
+                                        ax.primary.copy(alpha = 0.55f),
+                                    )
+                                },
+                                startY = trackTop,
+                                endY = trackBottom,
+                            )
                             drawRoundRect(
-                                color = if (isSelected) ax.primary else ax.primary.copy(alpha = 0.6f),
+                                brush = segmentBrush,
                                 topLeft = Offset(cx - trackW / 2f, segmentTop),
                                 size = Size(trackW, segmentBottom - segmentTop),
                                 cornerRadius = CornerRadius(trackW / 2f, trackW / 2f),
@@ -1719,8 +1922,16 @@ private fun SliderBank(
 
                         if (isSelected) {
                             drawCircle(
-                                color = ax.primary.copy(alpha = 0.18f),
-                                radius = radius + 7.dp.toPx(),
+                                brush = Brush.radialGradient(
+                                    colors = listOf(
+                                        ax.primary.copy(alpha = 0.30f),
+                                        ax.accent.copy(alpha = 0.14f),
+                                        Color.Transparent,
+                                    ),
+                                    center = Offset(cx, knobY),
+                                    radius = radius + 8.dp.toPx(),
+                                ),
+                                radius = radius + 8.dp.toPx(),
                                 center = Offset(cx, knobY),
                             )
                         }
@@ -1729,14 +1940,32 @@ private fun SliderBank(
                             radius = radius + 2.dp.toPx(),
                             center = Offset(cx, knobY),
                         )
+                        val knobBrush = Brush.linearGradient(
+                            colors = if (isSelected) {
+                                listOf(ax.primary, ax.accent)
+                            } else {
+                                listOf(
+                                    ax.primary.copy(alpha = 0.85f),
+                                    ax.accent.copy(alpha = 0.65f),
+                                )
+                            },
+                            start = Offset(cx - radius, knobY - radius),
+                            end = Offset(cx + radius, knobY + radius),
+                        )
                         drawCircle(
-                            color = if (isSelected) ax.primary else ax.secondary,
+                            brush = knobBrush,
                             radius = radius,
                             center = Offset(cx, knobY),
                         )
+                        // Glossy highlight gives the knob a raised 3D glass bead look.
+                        drawCircle(
+                            color = Color.White.copy(alpha = if (isSelected) 0.55f else 0.35f),
+                            radius = radius * 0.28f,
+                            center = Offset(cx - radius * 0.28f, knobY - radius * 0.30f),
+                        )
                         drawCircle(
                             color = ax.background,
-                            radius = radius * 0.35f,
+                            radius = radius * 0.32f,
                             center = Offset(cx, knobY),
                         )
                     }
@@ -1882,21 +2111,50 @@ private fun BandTuner(
 private fun ResetButton(enabled: Boolean, onClick: () -> Unit) {
     val ax = LocalAudioSpherePalette.current
     val background = if (ax.isDark) {
-        Brush.linearGradient(listOf(Color(0xFF0A3448), Color(0xFF07202F)))
+        Brush.linearGradient(
+            listOf(
+                ax.primary.copy(alpha = 0.30f),
+                ax.accent.copy(alpha = 0.18f),
+            ),
+        )
     } else {
         Brush.linearGradient(
-            listOf(ax.primary.copy(alpha = 0.18f), ax.primary.copy(alpha = 0.08f)),
+            listOf(ax.primary.copy(alpha = 0.20f), ax.primary.copy(alpha = 0.08f)),
         )
     }
     Row(
         modifier = Modifier
             .width(84.dp)
             .height(36.dp)
+            .shadow(
+                elevation = if (enabled) 8.dp else 0.dp,
+                shape = CircleShape,
+                clip = false,
+                ambientColor = ax.primary.copy(alpha = 0.50f),
+                spotColor = ax.primary.copy(alpha = 0.50f),
+            )
             .clip(CircleShape)
             .background(background)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.28f),
+                            Color.Transparent,
+                            Color.Black.copy(alpha = 0.10f),
+                        ),
+                    ),
+                )
+            }
             .border(
                 1.dp,
-                ax.primary.copy(alpha = if (enabled) 0.65f else 0.25f),
+                Brush.linearGradient(
+                    listOf(
+                        Color.White.copy(alpha = if (enabled) 0.55f else 0.20f),
+                        ax.primary.copy(alpha = if (enabled) 0.80f else 0.30f),
+                        ax.accent.copy(alpha = if (enabled) 0.55f else 0.20f),
+                    ),
+                ),
                 CircleShape,
             )
             .clickable(enabled = enabled) { onClick() }
@@ -1932,9 +2190,12 @@ private fun RoundIconButton(
     Box(
         modifier = Modifier
             .size(34.dp)
-            .clip(CircleShape)
-            .background(ax.glass)
-            .border(1.dp, ax.outline, CircleShape)
+            .then(
+                if (enabled) Modifier.glass(ax, CircleShape, elevated = true) else Modifier
+                    .clip(CircleShape)
+                    .background(ax.glass)
+                    .border(1.dp, ax.outline, CircleShape),
+            )
             .clickable(enabled = enabled) { onClick() }
             .alpha(if (enabled) 1f else 0.4f),
         contentAlignment = Alignment.Center,
@@ -1961,8 +2222,39 @@ private fun TunerButton(
         modifier = modifier
             .height(36.dp)
             .clip(shape)
-            .background(if (enabled) ax.glass else ax.glass.copy(alpha = 0.5f))
-            .border(1.dp, ax.outline, shape)
+            .background(
+                if (enabled) {
+                    Brush.verticalGradient(listOf(ax.glassElevatedTop, ax.glassElevatedBottom))
+                } else {
+                    Brush.verticalGradient(
+                        listOf(
+                            ax.glass.copy(alpha = 0.5f),
+                            ax.glass.copy(alpha = 0.35f),
+                        ),
+                    )
+                },
+            )
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = if (enabled) 0.14f else 0.05f),
+                            Color.Transparent,
+                        ),
+                    ),
+                )
+            }
+            .border(
+                1.dp,
+                Brush.linearGradient(
+                    listOf(
+                        ax.glassPanelRim.copy(alpha = if (enabled) 0.45f else 0.20f),
+                        ax.outline,
+                        ax.accent.copy(alpha = if (enabled) 0.25f else 0.10f),
+                    ),
+                ),
+                shape,
+            )
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center,
@@ -2160,9 +2452,19 @@ private fun AxSwitch(
             .height(26.dp)
             .clip(CircleShape)
             .background(
-                Brush.horizontalGradient(
+                Brush.verticalGradient(
                     colors = listOf(trackStart, trackEnd),
                 ),
+            )
+            .border(
+                1.dp,
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.45f),
+                        ax.outline.copy(alpha = 0.65f),
+                    ),
+                ),
+                CircleShape,
             )
             .then(if (enabled) Modifier else Modifier.alpha(0.6f))
             .then(clickModifier),
@@ -2172,8 +2474,14 @@ private fun AxSwitch(
                 .align(Alignment.CenterStart)
                 .offset(x = thumbX)
                 .size(20.dp)
+                .shadow(3.dp, CircleShape, clip = false, ambientColor = ax.shadow, spotColor = ax.shadow)
                 .clip(CircleShape)
-                .background(thumb),
+                .background(thumb)
+                .border(
+                    1.dp,
+                    Color.White.copy(alpha = 0.55f),
+                    CircleShape,
+                ),
         )
     }
 }
@@ -2327,12 +2635,46 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
             )
         }
 
+        // Spherical glass highlight inside the radar area.
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = if (active) 0.20f else 0.08f),
+                    ax.primary.copy(alpha = if (active) 0.12f else 0.04f),
+                    Color.Transparent,
+                ),
+                center = Offset(center.x - outerR * 0.30f, center.y - outerR * 0.34f),
+                radius = outerR * 1.15f,
+            ),
+            radius = outerR * 1.15f,
+            center = center,
+        )
+
         // Outer ring with glowing satellites, like the reference radar chart.
         drawCircle(
             color = if (active) ax.primary.copy(alpha = 0.30f) else ax.outline,
             radius = outerR,
             center = center,
             style = Stroke(width = 1.1.dp.toPx()),
+        )
+        // Top-left specular arc for a 3D glass rim.
+        drawArc(
+            color = Color.White.copy(alpha = if (active) 0.55f else 0.25f),
+            startAngle = 198f,
+            sweepAngle = 108f,
+            useCenter = false,
+            topLeft = Offset(center.x - outerR, center.y - outerR),
+            size = Size(outerR * 2f, outerR * 2f),
+            style = Stroke(width = 1.4.dp.toPx(), cap = StrokeCap.Round),
+        )
+        drawArc(
+            color = ax.accent.copy(alpha = if (active) 0.45f else 0.15f),
+            startAngle = 20f,
+            sweepAngle = 110f,
+            useCenter = false,
+            topLeft = Offset(center.x - outerR, center.y - outerR),
+            size = Size(outerR * 2f, outerR * 2f),
+            style = Stroke(width = 1.2.dp.toPx(), cap = StrokeCap.Round),
         )
         val dotCount = 12
         for (i in 0 until dotCount) {
@@ -2395,13 +2737,14 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
         }
         drawPath(
             path = path,
-            brush = Brush.linearGradient(
+            brush = Brush.radialGradient(
                 colors = listOf(
-                    startColor.copy(alpha = if (active) 0.32f else 0.10f),
-                    endColor.copy(alpha = if (active) 0.26f else 0.07f),
+                    startColor.copy(alpha = if (active) 0.40f else 0.12f),
+                    endColor.copy(alpha = if (active) 0.30f else 0.08f),
+                    endColor.copy(alpha = if (active) 0.14f else 0.04f),
                 ),
-                start = Offset(center.x - baseR, center.y - baseR),
-                end = Offset(center.x + baseR, center.y + baseR),
+                center = Offset(center.x - baseR * 0.25f, center.y - baseR * 0.3f),
+                radius = baseR * 1.7f,
             ),
         )
         drawPath(

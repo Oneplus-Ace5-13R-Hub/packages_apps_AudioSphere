@@ -39,7 +39,8 @@ audio effect stack and spatializer support.
 - **Dolby Volume Leveler** integration through the Dolby DAP CPDP interface.
 - **Speaker enhancement** option and automatic output-device detection for
   speaker, headphones and Bluetooth.
-- **Light and dark themes** with the AudioSphere HQ banner and full localization.
+- **Light and dark glass themes** with 3D depth, the AudioSphere HQ banner and
+  full localization.
 
 ## Screenshots
 
@@ -55,24 +56,6 @@ audio effect stack and spatializer support.
     <td align="center"><img src="docs/screenshots/dark-sliders.png" width="270" alt="AudioSphere dark theme sliders and enhancements"><br><sub>Dark · Sliders &amp; enhancements</sub></td>
   </tr>
 </table>
-
-## Compatibility
-
-AudioSphere is built for **AOSP-based custom ROMs** and is not tied to any
-specific device tree. To operate correctly, the ROM should provide:
-
-- The AudioSphere audio effect (`41f6c0f4-5d8f-11ec-bf63-0242ac130002`).
-- A compatible Dolby DAP audio effect (`9d4921da-8225-4f29-aefa-39537a04bcaa`)
-  for the Dolby Volume Leveler, such as the OPlus/Sony Dolby or LunarisDolby
-  stacks.
-- Spatializer support with `ro.audio.spatializer_enabled=true` and
-  `ro.audio.monitorRotation=1`.
-- The `ax_compose` Compose theme module and the AndroidX Compose libraries
-  declared in `AudioSphere/Android.bp`.
-
-On ROMs with a different Dolby or audio-effects stack, adapt
-`AudioSphereEffect.java` and `DolbyEffect.java` to the effect UUIDs and
-parameters exposed by that stack.
 
 ## Integration
 

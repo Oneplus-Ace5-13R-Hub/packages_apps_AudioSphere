@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -140,32 +141,83 @@ fun AudioSphereBackground(modifier: Modifier = Modifier) {
     }
 }
 
-/** Translucent frosted-glass surface with a subtle neon rim and soft shadow. */
+/** Translucent frosted-glass surface with a neon rim, specular sheen and 3D lift. */
 fun Modifier.glass(palette: AudioSpherePalette, shape: Shape, elevated: Boolean = false): Modifier {
     val top = if (elevated) palette.glassElevatedTop else palette.glassTop
     val bottom = if (elevated) palette.glassElevatedBottom else palette.glassBottom
-    val shadow = if (palette.isDark) {
-        Modifier
+    val shadowColor = if (palette.isDark) {
+        Color.Black.copy(alpha = if (elevated) 0.55f else 0.42f)
     } else {
-        Modifier.shadow(
-            elevation = 10.dp,
-            shape = shape,
-            ambientColor = palette.shadow,
-            spotColor = palette.shadow,
+        palette.shadow
+    }
+    val rim = if (palette.isDark) {
+        listOf(
+            palette.glassPanelRim,
+            palette.primary.copy(alpha = if (elevated) 0.55f else 0.70f),
+            palette.outline,
+            palette.accent.copy(alpha = 0.50f),
+        )
+    } else {
+        listOf(
+            Color.White.copy(alpha = 0.98f),
+            palette.primary.copy(alpha = 0.50f),
+            palette.outline,
+            palette.accent.copy(alpha = 0.30f),
         )
     }
-    return shadow
+    return Modifier
+        // Elevation is kept in both themes so the panels feel lifted instead of flat.
+        .shadow(
+            elevation = if (elevated) 18.dp else 12.dp,
+            shape = shape,
+            clip = false,
+            ambientColor = shadowColor,
+            spotColor = shadowColor,
+        )
         .clip(shape)
         .background(Brush.verticalGradient(listOf(top, bottom)))
-        .border(
-            width = 1.dp,
-            brush = Brush.linearGradient(
-                listOf(
-                    palette.primary.copy(alpha = if (elevated) 0.30f else 0.42f),
-                    palette.outline,
-                    palette.accent.copy(alpha = 0.28f),
+        .drawBehind {
+            // Top glass reflection, diagonal glare and a soft inner bottom glow.
+            drawRect(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        palette.glassPanelTop,
+                        Color.Transparent,
+                        palette.glassPanelBottom,
+                    ),
+                    startY = 0f,
+                    endY = size.height,
                 ),
-            ),
+            )
+            drawRect(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        palette.highlight.copy(alpha = palette.highlight.alpha * 0.55f),
+                        Color.Transparent,
+                    ),
+                    start = Offset.Zero,
+                    end = Offset(size.width * 0.72f, size.height * 0.48f),
+                ),
+            )
+            // Inner bevel along the top edge for a 3D glass rim.
+            drawLine(
+                brush = Brush.horizontalGradient(
+                    listOf(
+                        Color.Transparent,
+                        palette.glassPanelRim,
+                        palette.highlight.copy(alpha = palette.highlight.alpha * 0.7f),
+                        palette.glassPanelRim,
+                        Color.Transparent,
+                    ),
+                ),
+                start = Offset(size.width * 0.08f, 1f),
+                end = Offset(size.width * 0.92f, 1f),
+                strokeWidth = 1f,
+            )
+        }
+        .border(
+            width = if (elevated) 1.2.dp else 1.dp,
+            brush = Brush.linearGradient(rim),
             shape = shape,
         )
 }
