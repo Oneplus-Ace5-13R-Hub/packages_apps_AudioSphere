@@ -6,6 +6,7 @@ package org.lineageos.audiosphere.ui
 
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -26,6 +27,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 @Composable
 internal fun SettingsScroll(
     padding: PaddingValues,
+    scrollState: ScrollState = rememberScrollState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -34,10 +36,10 @@ internal fun SettingsScroll(
             // Keep the scroll viewport below the fixed banner/status bar so
             // scrolled content is clipped instead of bleeding behind them.
             .padding(padding)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .verticalScroll(scrollState)
+            .padding(horizontal = 12.dp)
+            .padding(top = 6.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )
 }

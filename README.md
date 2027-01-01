@@ -21,7 +21,7 @@
 designed for AOSP-based custom ROMs. It combines intelligent sound modes,
 device- and scene-aware profiles, a 10-band equalizer with curve and slider
 editors, spatial audio controls and the Dolby Volume Leveler in a modern
-Jetpack Compose interface with light and dark themes.
+Jetpack Compose interface with a dark neon glass design.
 
 The package is device-agnostic and integrates cleanly into a ROM through its
 product makefile. It is intended for custom ROMs that ship the OPlus/Sony Dolby
@@ -29,32 +29,23 @@ audio effect stack and spatializer support.
 
 ## Features
 
-- **Sound modes**: Intelligent, Enveloping, Fidelity, Games and Custom.
+- **Sound modes**: Intelligent, Immersive, Fidelity, Game and Custom.
 - **Sound profiles**: Auto, Standard, Video, Music, Gaming, Spoken word and
   Short video.
 - **10-band equalizer** with interactive frequency curve, per-band sliders,
   Band Tuner, presets and JSON preset import/export.
-- **Sound signature orb** that visualizes the active profile in real time.
+- **Sound signature radar** that visualizes the active profile in real time.
 - **Spatial audio** controls and speaker rotation support.
 - **Dolby Volume Leveler** integration through the Dolby DAP CPDP interface.
-- **Enhance sound** option and automatic output-device detection for speaker,
-  headphones and Bluetooth.
-- **Light and dark themes** with a frosted-glass UI and full localization.
+- **Speaker enhancement** option and automatic output-device detection for
+  speaker, headphones and Bluetooth.
+- **Neon glass UI** with the AudioSphere HQ banner and full localization.
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/light-main.png" width="270" alt="AudioSphere light theme main screen"><br><sub>Light · Main</sub></td>
-    <td align="center"><img src="docs/screenshots/light-equalizer.png" width="270" alt="AudioSphere light theme equalizer curve"><br><sub>Light · Equalizer curve</sub></td>
-    <td align="center"><img src="docs/screenshots/light-sliders.png" width="270" alt="AudioSphere light theme sliders and enhancements"><br><sub>Light · Sliders &amp; enhancements</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/dark-main.png" width="270" alt="AudioSphere dark theme main screen"><br><sub>Dark · Main</sub></td>
-    <td align="center"><img src="docs/screenshots/dark-equalizer.png" width="270" alt="AudioSphere dark theme equalizer curve"><br><sub>Dark · Equalizer curve</sub></td>
-    <td align="center"><img src="docs/screenshots/dark-sliders.png" width="270" alt="AudioSphere dark theme sliders and enhancements"><br><sub>Dark · Sliders &amp; enhancements</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/audiosphere-ui.jpg" width="320" alt="AudioSphere neon glass interface">
+</p>
 
 ## Compatibility
 
@@ -103,7 +94,7 @@ AudioSphere/
 │   │   ├── AudioSphereService.kt
 │   │   └── BootCompletedReceiver.kt
 │   └── res/                       # Localized strings, icons, banner and XML profiles
-└── docs/screenshots/              # Light and dark theme screenshots
+└── docs/screenshots/              # UI design preview
 ```
 
 ## Credits & authorship

@@ -11,16 +11,13 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -52,7 +49,9 @@ import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SpeakerPhone
 import androidx.compose.material.icons.rounded.SurroundSound
 import androidx.compose.material.icons.rounded.Tune
@@ -65,12 +64,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -109,6 +112,7 @@ import org.lineageos.audiosphere.ui.glass
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.launch
 
 private val BAND_LABELS = listOf("31", "62", "125", "250", "500", "1K", "2K", "4K", "8K", "16K")
 
@@ -121,6 +125,10 @@ private fun modeGradient(mode: AudioSphereMode, ax: AudioSpherePalette): List<Co
     AudioSphereMode.GAME -> listOf(ax.accent, ax.warm)
     AudioSphereMode.CUSTOM -> listOf(ax.warm, ax.accent, ax.primary)
 }
+
+private fun cyanGradient(): Brush = Brush.linearGradient(
+    colors = listOf(Color(0xFF087A9B), Color(0xFF16BBDC)),
+)
 
 private fun sceneName(profile: Int): Int = when (profile) {
     AudioSphereApps.PROFILE_MOVIE, AudioSphereApps.PROFILE_MOVIE_PORTRAIT -> R.string.sound_effects_scene_video
@@ -180,7 +188,13 @@ fun SoundEffectsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     val haptic = { performHaptic(vibrator) }
 
     var eqView by remember { mutableStateOf(EqView.CURVE) }
-    var selectedBand by remember { mutableIntStateOf(0) }
+    var selectedBand by remember { mutableIntStateOf(5) }
+    var selectedTab by remember { mutableIntStateOf(0) }
+    val scrollState = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    var soundOffset by remember { mutableIntStateOf(0) }
+    var eqOffset by remember { mutableIntStateOf(0) }
+    var enhanceOffset by remember { mutableIntStateOf(0) }
 
     val spatialBlocks = state.spatial && !state.headphones
     val adjustable = state.available && state.enabled && !spatialBlocks
@@ -224,83 +238,115 @@ fun SoundEffectsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
         }
     }
 
-    SettingsScroll(contentPadding) {
+    SettingsScroll(contentPadding, scrollState) {
         AudioSphereBanner(onBack = onBack)
 
-        ScreenHeader()
-
-        MasterCard(
+        ScreenHeader(
             state = state,
-            spatialBlocks = spatialBlocks,
             onEnabledChange = { controller.setEnabled(it) },
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionTitle(stringResource(R.string.sound_effects_section_mode))
-            ModeGrid(
-                mode = state.mode,
-                enabled = adjustable,
-                onSelect = { controller.setMode(it) },
-            )
-        }
+        SignatureCard(
+            state = state,
+            spatialBlocks = spatialBlocks,
+        )
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionTitle(stringResource(R.string.sound_effects_scene_title))
-            SceneChips(
-                scene = state.scene,
-                enabled = adjustable,
-                onSelect = { controller.setScene(it) },
-            )
-        }
+        AudioSphereTabs(
+            selected = selectedTab,
+            onSelect = { tab ->
+                selectedTab = tab
+                haptic()
+                val target = when (tab) {
+                    0 -> soundOffset
+                    1 -> eqOffset
+                    else -> enhanceOffset
+                }
+                scope.launch { scrollState.animateScrollTo(target.coerceAtLeast(0)) }
+            },
+        )
 
-        AnimatedVisibility(
-            visible = state.mode == AudioSphereMode.CUSTOM,
-            enter = fadeIn(tween(220)) + expandVertically(tween(260)),
-            exit = fadeOut(tween(140)) + shrinkVertically(tween(220)),
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .onGloballyPositioned {
+                    soundOffset = it.positionInParent().y.roundToInt()
+                },
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            EqualizerPanel(
-                state = state,
-                enabled = adjustable,
-                view = eqView,
-                onViewChange = { eqView = it },
-                selectedBand = selectedBand,
-                onSelectBand = { selectedBand = it },
-                onBandChange = { band, db -> controller.setBand(band, db) },
-                onPreset = { controller.setPreset(it) },
-                onResetAll = { controller.resetCustom() },
-                onExport = { exportLauncher.launch("AudioSphere_EQ.json") },
-                onImport = { importLauncher.launch(arrayOf("*/*")) },
-                haptic = haptic,
-            )
+            GlassSection(title = stringResource(R.string.sound_effects_scene_title)) {
+                SceneChips(
+                    scene = state.scene,
+                    enabled = adjustable,
+                    onSelect = { controller.setScene(it) },
+                )
+            }
+            GlassSection(title = stringResource(R.string.sound_effects_section_mode)) {
+                ModeRow(
+                    mode = state.mode,
+                    enabled = adjustable,
+                    onSelect = { controller.setMode(it) },
+                )
+            }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionTitle(stringResource(R.string.sound_effects_section_extra))
-            EnhancementsCard(
-                state = state,
-                adjustable = adjustable,
-                spatialAvailable = spatialAvailable,
-                onSpeakerBoost = { controller.setSpeakerBoost(it) },
-                onSpatial = { controller.setSpeakerSpatialEnabled(it) },
-                onVolumeLeveler = { controller.setDolbyVolumeLeveler(it) },
-            )
-        }
+        EqualizerPanel(
+            state = state,
+            enabled = adjustable,
+            deviceLabel = deviceLabel(state),
+            view = eqView,
+            onViewChange = { eqView = it },
+            selectedBand = selectedBand,
+            onSelectBand = { selectedBand = it },
+            onBandChange = { band, db -> controller.setBand(band, db) },
+            onPreset = { controller.setPreset(it) },
+            onResetAll = { controller.resetCustom() },
+            onExport = { exportLauncher.launch("AudioSphere_EQ.json") },
+            onImport = { importLauncher.launch(arrayOf("*/*")) },
+            haptic = haptic,
+            modifier = Modifier.onGloballyPositioned {
+                eqOffset = it.positionInParent().y.roundToInt()
+            },
+        )
+
+        EnhancementsCard(
+            state = state,
+            adjustable = adjustable,
+            spatialAvailable = spatialAvailable,
+            onSpeakerBoost = { controller.setSpeakerBoost(it) },
+            onSpatial = { controller.setSpeakerSpatialEnabled(it) },
+            onVolumeLeveler = { controller.setDolbyVolumeLeveler(it) },
+            modifier = Modifier.onGloballyPositioned {
+                enhanceOffset = it.positionInParent().y.roundToInt()
+            },
+        )
 
         Spacer(Modifier.height(8.dp))
     }
 }
 
 // ============================================================================
-// Screen header (the artwork itself lives in the scaffold banner above)
+// Screen header
 // ============================================================================
 @Composable
-private fun ScreenHeader() {
+private fun deviceLabel(state: AudioSphereState): String = stringResource(
+    when {
+        state.bluetooth -> R.string.sound_effects_bluetooth
+        state.headphones -> R.string.sound_effects_headphones
+        else -> R.string.sound_effects_speaker
+    },
+)
+
+@Composable
+private fun ScreenHeader(
+    state: AudioSphereState,
+    onEnabledChange: (Boolean) -> Unit,
+) {
     val ax = LocalAudioSpherePalette.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 6.dp, top = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(top = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -314,107 +360,203 @@ private fun ScreenHeader() {
                 text = stringResource(R.string.sound_effects_stage_label).uppercase(),
                 color = ax.primary,
                 fontSize = 11.sp,
-                letterSpacing = 2.5.sp,
+                letterSpacing = 2.2.sp,
                 fontWeight = FontWeight.Bold,
             )
         }
-        Text(
-            text = stringResource(R.string.sound_effects_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = ax.text,
-            fontWeight = FontWeight.Bold,
-        )
-    }
-}
-
-// ============================================================================
-// Master status card
-// ============================================================================
-@Composable
-private fun MasterCard(
-    state: AudioSphereState,
-    spatialBlocks: Boolean,
-    onEnabledChange: (Boolean) -> Unit,
-) {
-    val ax = LocalAudioSpherePalette.current
-    val (headline, detail) = statusInfo(state, spatialBlocks)
-    val active = state.available && state.enabled && state.blockedBy == null && !spatialBlocks
-    val shape = RoundedCornerShape(28.dp)
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .glass(ax, shape)
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(ax.glassElevated)
-                    .border(1.dp, ax.outline, CircleShape)
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = when {
-                        state.bluetooth -> Icons.Rounded.BluetoothAudio
-                        state.headphones -> Icons.Rounded.Headphones
-                        else -> Icons.Rounded.SpeakerPhone
-                    },
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = ax.primary,
-                )
-                Text(
-                    text = stringResource(
-                        when {
-                            state.bluetooth -> R.string.sound_effects_bluetooth
-                            state.headphones -> R.string.sound_effects_headphones
-                            else -> R.string.sound_effects_speaker
-                        },
-                    ),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = ax.text,
-                )
-            }
-            Spacer(Modifier.weight(1f))
+            Text(
+                text = stringResource(R.string.sound_effects_title),
+                modifier = Modifier.weight(1f),
+                color = ax.text,
+                fontSize = 24.sp,
+                lineHeight = 28.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            DevicePill(state)
             AxSwitch(
                 checked = state.enabled,
                 enabled = state.available,
                 onCheckedChange = onEnabledChange,
             )
         }
+    }
+}
 
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+@Composable
+private fun DevicePill(state: AudioSphereState) {
+    val ax = LocalAudioSpherePalette.current
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(ax.glassElevated)
+            .border(1.dp, ax.outline, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(
+            imageVector = when {
+                state.bluetooth -> Icons.Rounded.BluetoothAudio
+                state.headphones -> Icons.Rounded.Headphones
+                else -> Icons.Rounded.SpeakerPhone
+            },
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = ax.primary,
+        )
+        Text(
+            text = deviceLabel(state),
+            color = ax.text,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+// ============================================================================
+// Sound signature card
+// ============================================================================
+@Composable
+private fun SignatureCard(
+    state: AudioSphereState,
+    spatialBlocks: Boolean,
+) {
+    val ax = LocalAudioSpherePalette.current
+    val (headline, detail) = statusInfo(state, spatialBlocks)
+    val active = state.available && state.enabled && state.blockedBy == null && !spatialBlocks
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .glass(ax, RoundedCornerShape(22.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = headline,
-                style = MaterialTheme.typography.titleLarge,
                 color = ax.text,
-                fontWeight = FontWeight.SemiBold,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = detail,
-                style = MaterialTheme.typography.bodyMedium,
                 color = ax.secondary,
+                fontSize = 11.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-
         SignaturePanel(
             active = active,
             mode = state.mode,
             gains = state.gains,
         )
+    }
+}
+
+// ============================================================================
+// Top tab selector (jumps to each section of the page)
+// ============================================================================
+@Composable
+private fun AudioSphereTabs(
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
+    val ax = LocalAudioSpherePalette.current
+    val shape = RoundedCornerShape(20.dp)
+    val tabs = listOf(
+        stringResource(R.string.sound_effects_tab_sound) to Icons.Rounded.GraphicEq,
+        stringResource(R.string.sound_effects_eq_title) to Icons.Rounded.Tune,
+        stringResource(R.string.sound_effects_section_extra) to Icons.Rounded.Refresh,
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ax.glass)
+            .border(1.dp, ax.outline, shape)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        tabs.forEachIndexed { index, (label, icon) ->
+            val active = selected == index
+            val itemShape = RoundedCornerShape(16.dp)
+            val background = if (active) {
+                Modifier.background(cyanGradient())
+            } else {
+                Modifier
+            }
+            val border = if (active) {
+                Modifier.border(1.dp, ax.primary.copy(alpha = 0.55f), itemShape)
+            } else {
+                Modifier
+            }
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(42.dp)
+                    .clip(itemShape)
+                    .then(background)
+                    .then(border)
+                    .clickable { onSelect(index) }
+                    .padding(horizontal = 6.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(17.dp),
+                    tint = if (active) Color.White else ax.primary.copy(alpha = 0.85f),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = label,
+                    color = if (active) Color.White else ax.text.copy(alpha = 0.9f),
+                    fontSize = 12.sp,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GlassSection(
+    title: String,
+    content: @Composable () -> Unit,
+) {
+    val ax = LocalAudioSpherePalette.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .glass(ax, RoundedCornerShape(22.dp))
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = title.uppercase(),
+            color = ax.text.copy(alpha = 0.86f),
+            fontSize = 10.sp,
+            letterSpacing = 1.8.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 2.dp),
+        )
+        content()
     }
 }
 
@@ -430,7 +572,7 @@ private fun statusInfo(state: AudioSphereState, spatialBlocks: Boolean): Pair<St
         !state.enabled -> stringResource(R.string.sound_effects_off)
         spatialBlocks -> stringResource(R.string.sound_effects_off_spatial)
         blocked != null -> stringResource(R.string.sound_effects_blocked, blockedLabel)
-        state.mode == AudioSphereMode.CUSTOM -> stringResource(state.preset.title)
+        state.mode == AudioSphereMode.CUSTOM -> stringResource(state.mode.title)
         state.scene != AudioSphereScene.AUTO -> stringResource(state.scene.title)
         state.mode == AudioSphereMode.SMART && app != null -> stringResource(
             R.string.sound_effects_now,
@@ -453,47 +595,22 @@ private fun statusInfo(state: AudioSphereState, spatialBlocks: Boolean): Pair<St
 }
 
 // ============================================================================
-// Section label
+// Listening mode row
 // ============================================================================
 @Composable
-private fun SectionTitle(text: String) {
-    val ax = LocalAudioSpherePalette.current
-    Text(
-        text = text.uppercase(),
-        color = ax.secondary,
-        fontSize = 11.sp,
-        letterSpacing = 1.8.sp,
-        fontWeight = FontWeight.Bold,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 6.dp, top = 4.dp),
-    )
-}
-
-// ============================================================================
-// Listening mode grid
-// ============================================================================
-@Composable
-private fun ModeGrid(mode: AudioSphereMode, enabled: Boolean, onSelect: (AudioSphereMode) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        AudioSphereMode.entries.chunked(2).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                row.forEach { item ->
-                    ModeCard(
-                        modifier = Modifier.weight(1f),
-                        mode = item,
-                        selected = item == mode,
-                        enabled = enabled,
-                        onSelect = onSelect,
-                    )
-                }
-                if (row.size == 1) {
-                    Spacer(Modifier.weight(1f))
-                }
-            }
+private fun ModeRow(mode: AudioSphereMode, enabled: Boolean, onSelect: (AudioSphereMode) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        AudioSphereMode.entries.forEach { item ->
+            ModeCard(
+                modifier = Modifier.weight(1f),
+                mode = item,
+                selected = item == mode,
+                enabled = enabled,
+                onSelect = onSelect,
+            )
         }
     }
 }
@@ -507,14 +624,24 @@ private fun ModeCard(
     onSelect: (AudioSphereMode) -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val shape = RoundedCornerShape(24.dp)
-    val tileShape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(14.dp)
+    val tileShape = RoundedCornerShape(9.dp)
     val colors = modeGradient(mode, ax)
-    val cardBackground by animateColorAsState(
-        targetValue = if (selected) ax.glassElevated else ax.glass,
-        animationSpec = tween(220),
-        label = "mode-card-bg",
-    )
+    val cardBackground = if (selected) {
+        Brush.verticalGradient(
+            listOf(
+                ax.primary.copy(alpha = 0.16f),
+                ax.glassElevated,
+            ),
+        )
+    } else {
+        Brush.verticalGradient(
+            listOf(
+                ax.glassElevated.copy(alpha = 0.8f),
+                ax.glass,
+            ),
+        )
+    }
     val cardBorder by animateColorAsState(
         targetValue = if (selected) ax.primary else ax.outline,
         animationSpec = tween(220),
@@ -527,18 +654,31 @@ private fun ModeCard(
     )
     val tileBrush = Brush.linearGradient(
         colors = listOf(
-            colors.first().copy(alpha = if (selected) 0.28f else 0.15f),
-            colors.last().copy(alpha = if (selected) 0.22f else 0.11f),
+            colors.first().copy(alpha = if (selected) 0.32f else 0.16f),
+            colors.last().copy(alpha = if (selected) 0.24f else 0.12f),
         ),
     )
     val tileBorder = Brush.linearGradient(
         colors = listOf(
-            colors.first().copy(alpha = if (selected) 0.90f else 0.38f),
-            colors.last().copy(alpha = if (selected) 0.72f else 0.28f),
+            colors.first().copy(alpha = if (selected) 0.90f else 0.40f),
+            colors.last().copy(alpha = if (selected) 0.72f else 0.30f),
         ),
     )
+    val glow = if (selected) {
+        Modifier.shadow(
+            elevation = 10.dp,
+            shape = shape,
+            clip = false,
+            ambientColor = ax.primary.copy(alpha = 0.45f),
+            spotColor = ax.primary.copy(alpha = 0.45f),
+        )
+    } else {
+        Modifier
+    }
     Column(
         modifier = modifier
+            .height(122.dp)
+            .then(glow)
             .clip(shape)
             .background(cardBackground)
             .border(
@@ -548,12 +688,12 @@ private fun ModeCard(
             )
             .clickable(enabled = enabled) { onSelect(mode) }
             .alpha(if (enabled) 1f else 0.5f)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = 6.dp, vertical = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(30.dp)
                 .clip(tileShape)
                 .background(tileBrush)
                 .border(1.dp, tileBorder, tileShape),
@@ -562,22 +702,25 @@ private fun ModeCard(
             ModeGlyph(
                 mode = mode,
                 colors = colors,
-                modifier = Modifier.size(27.dp),
+                modifier = Modifier.size(17.dp),
             )
         }
         Text(
             text = stringResource(mode.title),
-            style = MaterialTheme.typography.titleSmall,
             color = titleColor,
+            fontSize = 10.sp,
+            lineHeight = 11.5.sp,
             fontWeight = FontWeight.SemiBold,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = stringResource(mode.summary),
-            style = MaterialTheme.typography.bodySmall,
             color = ax.secondary,
-            maxLines = 4,
+            fontSize = 8.5.sp,
+            lineHeight = 10.sp,
+            maxLines = 5,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.height(64.dp),
         )
     }
 }
@@ -687,43 +830,30 @@ private fun ModeGlyph(mode: AudioSphereMode, colors: List<Color>, modifier: Modi
                 )
             }
             AudioSphereMode.FIDELITY -> {
-                val gem = Path().apply {
-                    moveTo(12f * s, 2.2f * s)
-                    lineTo(21f * s, 9f * s)
-                    lineTo(12f * s, 21.8f * s)
-                    lineTo(3f * s, 9f * s)
-                    close()
-                }
-                drawPath(gem, softBrush)
-                drawPath(
-                    gem,
-                    fullBrush,
-                    style = Stroke(width = 1.9f * s, join = StrokeJoin.Round),
+                drawRoundRect(
+                    brush = softBrush,
+                    topLeft = Offset(3.2f * s, 3.6f * s),
+                    size = Size(17.6f * s, 16.8f * s),
+                    cornerRadius = CornerRadius(4.2f * s, 4.2f * s),
                 )
-                val facets = Path().apply {
-                    moveTo(3f * s, 9f * s)
-                    lineTo(21f * s, 9f * s)
-                    moveTo(8.2f * s, 9f * s)
-                    lineTo(12f * s, 21.8f * s)
-                    lineTo(15.8f * s, 9f * s)
-                    moveTo(8.2f * s, 9f * s)
-                    lineTo(12f * s, 2.2f * s)
-                    lineTo(15.8f * s, 9f * s)
-                }
-                drawPath(
-                    facets,
-                    fullBrush,
-                    style = Stroke(
-                        width = 1.4f * s,
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round,
-                    ),
-                )
-                drawCircle(
+                drawRoundRect(
                     brush = fullBrush,
-                    radius = 1.45f * s,
-                    center = Offset(12f * s, 13.3f * s),
+                    topLeft = Offset(3.2f * s, 3.6f * s),
+                    size = Size(17.6f * s, 16.8f * s),
+                    cornerRadius = CornerRadius(4.2f * s, 4.2f * s),
+                    style = Stroke(width = 1.8f * s),
                 )
+                val bars = floatArrayOf(7.8f, 12f, 16.2f)
+                val tops = floatArrayOf(8.2f, 6.4f, 8.8f)
+                bars.forEachIndexed { i, xUnit ->
+                    drawLine(
+                        brush = fullBrush,
+                        start = Offset(xUnit * s, tops[i] * s),
+                        end = Offset(xUnit * s, 15.8f * s),
+                        strokeWidth = 1.9f * s,
+                        cap = StrokeCap.Round,
+                    )
+                }
             }
             AudioSphereMode.GAME -> {
                 val pad = Path().apply {
@@ -775,33 +905,34 @@ private fun ModeGlyph(mode: AudioSphereMode, colors: List<Color>, modifier: Modi
                 )
             }
             AudioSphereMode.CUSTOM -> {
-                val xs = floatArrayOf(6.2f, 12f, 17.8f)
-                val ys = floatArrayOf(8.4f, 15.4f, 7f)
-                xs.forEachIndexed { i, xUnit ->
-                    val x = xUnit * s
-                    val y = ys[i] * s
-                    drawRoundRect(
-                        color = colors[i % colors.size].copy(alpha = 0.28f),
-                        topLeft = Offset(x - 0.9f * s, 3.6f * s),
-                        size = Size(1.8f * s, 16.8f * s),
-                        cornerRadius = CornerRadius(0.9f * s, 0.9f * s),
+                val ys = floatArrayOf(7.4f, 12f, 16.6f)
+                val knobs = floatArrayOf(15.5f, 8.6f, 14.2f)
+                ys.forEachIndexed { i, yUnit ->
+                    val y = yUnit * s
+                    val knobX = knobs[i] * s
+                    drawLine(
+                        color = colors[i % colors.size].copy(alpha = 0.30f),
+                        start = Offset(4.6f * s, y),
+                        end = Offset(19.4f * s, y),
+                        strokeWidth = 2.1f * s,
+                        cap = StrokeCap.Round,
                     )
                     drawLine(
                         brush = fullBrush,
-                        start = Offset(x, 3.6f * s),
-                        end = Offset(x, y),
-                        strokeWidth = 1.8f * s,
+                        start = Offset(4.6f * s, y),
+                        end = Offset(knobX, y),
+                        strokeWidth = 2.1f * s,
                         cap = StrokeCap.Round,
                     )
                     drawCircle(
                         color = colors[i % colors.size],
-                        radius = 2.35f * s,
-                        center = Offset(x, y),
+                        radius = 2.5f * s,
+                        center = Offset(knobX, y),
                     )
                     drawCircle(
                         color = Color.White.copy(alpha = 0.88f),
                         radius = 0.85f * s,
-                        center = Offset(x, y),
+                        center = Offset(knobX, y),
                     )
                 }
             }
@@ -819,46 +950,48 @@ private fun SceneChips(
     onSelect: (AudioSphereScene) -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        AudioSphereScene.entries.forEach { item ->
-            val selected = item == scene
-            val chipBackground by animateColorAsState(
-                targetValue = if (selected) ax.primary else ax.glass,
-                animationSpec = tween(200),
-                label = "scene-chip-bg",
-            )
-            val chipBorder by animateColorAsState(
-                targetValue = if (selected) ax.primary else ax.outline,
-                animationSpec = tween(200),
-                label = "scene-chip-border",
-            )
-            val chipContent by animateColorAsState(
-                targetValue = if (selected) ax.background else ax.secondary,
-                animationSpec = tween(200),
-                label = "scene-chip-text",
-            )
-            Box(
-                modifier = Modifier
-                    .height(44.dp)
-                    .clip(CircleShape)
-                    .background(chipBackground)
-                    .border(1.dp, chipBorder, CircleShape)
-                    .clickable(enabled = enabled) { onSelect(item) }
-                    .alpha(if (enabled) 1f else 0.5f)
-                    .padding(horizontal = 18.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(item.title),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = chipContent,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                )
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val gap = 8.dp
+        val chipWidth = ((maxWidth - gap * 3) / 4).coerceAtLeast(60.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            AudioSphereScene.entries.forEach { item ->
+                val selected = item == scene
+                val shape = CircleShape
+                val background = if (selected) {
+                    cyanGradient()
+                } else {
+                    Brush.linearGradient(listOf(ax.glassElevated, ax.glassElevated))
+                }
+                Box(
+                    modifier = Modifier
+                        .width(chipWidth)
+                        .height(38.dp)
+                        .clip(shape)
+                        .background(background)
+                        .border(
+                            1.dp,
+                            if (selected) ax.primary.copy(alpha = 0.85f) else ax.outline,
+                            shape,
+                        )
+                        .clickable(enabled = enabled) { onSelect(item) }
+                        .alpha(if (enabled) 1f else 0.5f)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(item.title),
+                        color = if (selected) Color.White else ax.text.copy(alpha = 0.9f),
+                        fontSize = 11.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
@@ -871,6 +1004,7 @@ private fun SceneChips(
 private fun EqualizerPanel(
     state: AudioSphereState,
     enabled: Boolean,
+    deviceLabel: String,
     view: EqView,
     onViewChange: (EqView) -> Unit,
     selectedBand: Int,
@@ -881,54 +1015,56 @@ private fun EqualizerPanel(
     onExport: () -> Unit,
     onImport: () -> Unit,
     haptic: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(22.dp)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .glass(ax, shape)
-            .alpha(if (enabled) 1f else 0.55f)
-            .padding(vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(ax.glassElevated),
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(ax.glassElevated)
+                        .border(1.dp, ax.outline, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Tune,
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(18.dp),
                         tint = ax.primary,
                     )
                 }
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(1.dp),
                 ) {
                     Text(
-                        text = stringResource(R.string.sound_effects_eq_title),
-                        style = MaterialTheme.typography.titleMedium,
+                        text = stringResource(R.string.sound_effects_eq_title).uppercase(),
                         color = ax.text,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 11.sp,
+                        letterSpacing = 1.4.sp,
+                        fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = stringResource(R.string.sound_effects_eq_all),
-                        style = MaterialTheme.typography.labelMedium,
+                        text = deviceLabel,
                         color = ax.secondary,
+                        fontSize = 11.sp,
                     )
                 }
                 ActionButton(
@@ -942,6 +1078,12 @@ private fun EqualizerPanel(
                     description = stringResource(R.string.sound_effects_eq_import),
                     enabled = enabled,
                     onClick = { haptic(); onImport() },
+                )
+                ActionButton(
+                    icon = Icons.Rounded.Refresh,
+                    description = stringResource(R.string.sound_effects_eq_reset),
+                    enabled = enabled,
+                    onClick = { haptic(); onResetAll() },
                 )
             }
 
@@ -985,7 +1127,7 @@ private fun EqualizerPanel(
                     onSelectBand = onSelectBand,
                     onBandChange = onBandChange,
                     haptic = haptic,
-                    modifier = Modifier.padding(horizontal = 18.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp),
                 )
             } else {
                 SliderBank(
@@ -995,7 +1137,7 @@ private fun EqualizerPanel(
                     onSelectBand = onSelectBand,
                     onBandChange = onBandChange,
                     haptic = haptic,
-                    modifier = Modifier.padding(horizontal = 12.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp),
                 )
             }
         }
@@ -1006,33 +1148,10 @@ private fun EqualizerPanel(
             selectedBand = selectedBand,
             onSelectBand = onSelectBand,
             onBandChange = onBandChange,
+            onResetAll = onResetAll,
             haptic = haptic,
-            modifier = Modifier.padding(horizontal = 18.dp),
+            modifier = Modifier.padding(horizontal = 14.dp),
         )
-
-        if (state.preset == AudioSpherePreset.CUSTOM) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .border(1.dp, ax.outline, CircleShape)
-                        .clickable(enabled = enabled) { haptic(); onResetAll() }
-                        .padding(horizontal = 18.dp, vertical = 10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.sound_effects_eq_reset),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = ax.primary,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-            }
-        }
     }
 }
 
@@ -1046,7 +1165,7 @@ private fun ActionButton(
     val ax = LocalAudioSpherePalette.current
     Box(
         modifier = Modifier
-            .size(42.dp)
+            .size(36.dp)
             .clip(CircleShape)
             .background(ax.glassElevated)
             .border(1.dp, ax.outline, CircleShape)
@@ -1056,7 +1175,7 @@ private fun ActionButton(
         Icon(
             imageVector = icon,
             contentDescription = description,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(18.dp),
             tint = if (enabled) ax.primary else ax.secondary,
         )
     }
@@ -1070,30 +1189,35 @@ private fun EqSegmentedControl(
 ) {
     val ax = LocalAudioSpherePalette.current
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(CircleShape)
-            .background(ax.glassElevated)
-            .border(1.dp, ax.outline, CircleShape)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
     ) {
-        SegmentedItem(
-            modifier = Modifier.weight(1f),
-            label = stringResource(R.string.sound_effects_eq_view_curve),
-            icon = Icons.Rounded.SurroundSound,
-            selected = view == EqView.CURVE,
-            enabled = enabled,
-            onClick = { onChange(EqView.CURVE) },
-        )
-        SegmentedItem(
-            modifier = Modifier.weight(1f),
-            label = stringResource(R.string.sound_effects_eq_view_sliders),
-            icon = Icons.Rounded.Tune,
-            selected = view == EqView.SLIDERS,
-            enabled = enabled,
-            onClick = { onChange(EqView.SLIDERS) },
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(0.78f)
+                .clip(CircleShape)
+                .background(ax.glassElevated)
+                .border(1.dp, ax.outline, CircleShape)
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            SegmentedItem(
+                modifier = Modifier.weight(1f),
+                label = stringResource(R.string.sound_effects_eq_view_curve),
+                icon = Icons.Rounded.SurroundSound,
+                selected = view == EqView.CURVE,
+                enabled = enabled,
+                onClick = { onChange(EqView.CURVE) },
+            )
+            SegmentedItem(
+                modifier = Modifier.weight(1f),
+                label = stringResource(R.string.sound_effects_eq_view_sliders),
+                icon = Icons.Rounded.Tune,
+                selected = view == EqView.SLIDERS,
+                enabled = enabled,
+                onClick = { onChange(EqView.SLIDERS) },
+            )
+        }
     }
 }
 
@@ -1107,21 +1231,28 @@ private fun SegmentedItem(
     onClick: () -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val itemBackground by animateColorAsState(
-        targetValue = if (selected) ax.primary else Color.Transparent,
-        animationSpec = tween(200),
-        label = "segment-bg",
-    )
     val itemContent by animateColorAsState(
-        targetValue = if (selected) ax.background else ax.secondary,
+        targetValue = if (selected) Color.White else ax.text.copy(alpha = 0.86f),
         animationSpec = tween(200),
         label = "segment-content",
     )
+    val itemIcon by animateColorAsState(
+        targetValue = if (selected) Color.White else ax.secondary,
+        animationSpec = tween(200),
+        label = "segment-icon",
+    )
+    val background = if (selected) {
+        Modifier
+            .background(cyanGradient())
+            .border(1.dp, ax.primary.copy(alpha = 0.6f), CircleShape)
+    } else {
+        Modifier
+    }
     Row(
         modifier = modifier
-            .height(42.dp)
+            .height(36.dp)
             .clip(CircleShape)
-            .background(itemBackground)
+            .then(background)
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.Center,
@@ -1130,13 +1261,13 @@ private fun SegmentedItem(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            modifier = Modifier.size(18.dp),
-            tint = itemContent,
+            modifier = Modifier.size(16.dp),
+            tint = itemIcon,
         )
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(7.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
+            fontSize = 11.sp,
             color = itemContent,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
@@ -1151,45 +1282,60 @@ private fun PresetChips(
     onSelect: (AudioSpherePreset) -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    val display = buildList {
+        add(AudioSpherePreset.BASS)
+        add(AudioSpherePreset.TREBLE)
+        add(AudioSpherePreset.CUSTOM)
         AudioSpherePreset.entries.forEach { item ->
-            val selected = item == preset
-            val chipBackground by animateColorAsState(
-                targetValue = if (selected) ax.primary else ax.glassElevated,
-                animationSpec = tween(200),
-                label = "preset-chip-bg",
-            )
-            val chipBorder by animateColorAsState(
-                targetValue = if (selected) ax.primary else ax.outline,
-                animationSpec = tween(200),
-                label = "preset-chip-border",
-            )
-            val chipContent by animateColorAsState(
-                targetValue = if (selected) ax.background else ax.secondary,
-                animationSpec = tween(200),
-                label = "preset-chip-text",
-            )
-            Box(
-                modifier = Modifier
-                    .height(38.dp)
-                    .clip(CircleShape)
-                    .background(chipBackground)
-                    .border(1.dp, chipBorder, CircleShape)
-                    .clickable(enabled = enabled) { onSelect(item) }
-                    .padding(horizontal = 15.dp),
-                contentAlignment = Alignment.Center,
+            if (item != AudioSpherePreset.BASS &&
+                item != AudioSpherePreset.TREBLE &&
+                item != AudioSpherePreset.CUSTOM
             ) {
-                Text(
-                    text = stringResource(item.title),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = chipContent,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                )
+                add(item)
+            }
+        }
+    }
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val gap = 8.dp
+        val chipWidth = ((maxWidth - gap * 2) / 3).coerceAtLeast(84.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            display.forEach { item ->
+                val selected = item == preset
+                val chipBackground = if (selected) {
+                    cyanGradient()
+                } else {
+                    Brush.linearGradient(listOf(ax.glassElevated, ax.glassElevated))
+                }
+                Box(
+                    modifier = Modifier
+                        .width(chipWidth)
+                        .height(36.dp)
+                        .clip(CircleShape)
+                        .background(chipBackground)
+                        .border(
+                            1.dp,
+                            if (selected) ax.primary.copy(alpha = 0.85f) else ax.outline,
+                            CircleShape,
+                        )
+                        .clickable(enabled = enabled) { onSelect(item) }
+                        .alpha(if (enabled) 1f else 0.5f)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(item.title),
+                        fontSize = 11.sp,
+                        color = if (selected) Color.White else ax.text.copy(alpha = 0.9f),
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
@@ -1224,26 +1370,19 @@ private fun CurveEditor(
     var draggedIndex by remember { mutableIntStateOf(-1) }
     var localGains by remember { mutableStateOf(gains.toList()) }
     val selected = selectedBand.coerceIn(0, (bandCount - 1).coerceAtLeast(0))
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(16.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .glass(ax, shape, elevated = true)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
-            text = stringResource(R.string.sound_effects_eq_curve_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = ax.secondary,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-        )
-
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(210.dp)
+                .height(150.dp)
                 .pointerInput(enabled, bandCount) {
                     if (!enabled || bandCount < 2) return@pointerInput
                     detectDragGestures(
@@ -1378,28 +1517,26 @@ private fun CurveEditor(
                     val y = py(index)
                     val isSelected = index == selected || index == draggedIndex
                     if (isSelected) {
-                        drawLine(
-                            color = ax.primary.copy(alpha = 0.45f),
-                            start = Offset(x, centerY),
-                            end = Offset(x, y),
-                            strokeWidth = 1.5f,
-                        )
                         drawCircle(
-                            color = ax.primary.copy(alpha = 0.18f),
-                            radius = 15f,
+                            color = ax.primary.copy(alpha = 0.20f),
+                            radius = 13f,
                             center = Offset(x, y),
                         )
-                    }
-                    drawCircle(color = ax.background, radius = if (isSelected) 7f else 5f, center = Offset(x, y))
-                    if (isSelected) {
+                        drawCircle(color = ax.background, radius = 6.5f, center = Offset(x, y))
                         drawCircle(
                             color = ax.primary,
-                            radius = 4.5f,
+                            radius = 5f,
                             center = Offset(x, y),
                             style = Stroke(width = 2f),
                         )
+                        drawCircle(color = ax.primary, radius = 1.8f, center = Offset(x, y))
                     } else {
-                        drawCircle(color = ax.secondary, radius = 2.5f, center = Offset(x, y))
+                        drawCircle(color = ax.background, radius = 4.5f, center = Offset(x, y))
+                        drawCircle(
+                            color = ax.secondary.copy(alpha = 0.9f),
+                            radius = 2.6f,
+                            center = Offset(x, y),
+                        )
                     }
                 }
             }
@@ -1434,26 +1571,22 @@ private fun CurveEditor(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .background(ax.glass)
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .clip(RoundedCornerShape(12.dp))
+                .background(ax.background.copy(alpha = 0.35f))
+                .padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.sound_effects_eq_band, selected + 1),
-                style = MaterialTheme.typography.labelMedium,
+                text = "${stringResource(R.string.sound_effects_eq_band, selected + 1)}: " +
+                    "${BAND_LABELS.getOrElse(selected) { "" }} Hz",
+                fontSize = 11.sp,
                 color = ax.secondary,
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "${BAND_LABELS.getOrElse(selected) { "" }} Hz",
-                style = MaterialTheme.typography.labelMedium,
-                color = ax.secondary,
+                fontWeight = FontWeight.Medium,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 text = formatDb(gains.getOrElse(selected) { 0 }),
-                style = MaterialTheme.typography.titleSmall,
+                fontSize = 12.sp,
                 color = dBColor(gains.getOrElse(selected) { 0 }),
                 fontWeight = FontWeight.Bold,
             )
@@ -1480,18 +1613,18 @@ private fun SliderBank(
     val latestOnSelect by rememberUpdatedState(onSelectBand)
     val latestHaptic by rememberUpdatedState(haptic)
     val selected = selectedBand.coerceIn(0, (gains.size - 1).coerceAtLeast(0))
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(16.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .glass(ax, shape, elevated = true)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = stringResource(R.string.sound_effects_eq_sliders_hint),
-            style = MaterialTheme.typography.bodySmall,
+            fontSize = 10.sp,
             color = ax.secondary,
             modifier = Modifier.padding(horizontal = 8.dp),
         )
@@ -1517,7 +1650,7 @@ private fun SliderBank(
                     Canvas(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(180.dp)
+                            .height(140.dp)
                             .pointerInput(enabled, band) {
                                 if (!enabled) return@pointerInput
                                 detectTapGestures { offset ->
@@ -1631,6 +1764,7 @@ private fun BandTuner(
     selectedBand: Int,
     onSelectBand: (Int) -> Unit,
     onBandChange: (Int, Int) -> Unit,
+    onResetAll: () -> Unit,
     haptic: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -1638,90 +1772,148 @@ private fun BandTuner(
     val range = AudioSphereController.EQ_RANGE_DB
     val index = selectedBand.coerceIn(0, (gains.size - 1).coerceAtLeast(0))
     val db = gains.getOrElse(index) { 0 }
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(16.dp)
 
-    Column(
+    Row(
         modifier = modifier
             .fillMaxWidth()
             .glass(ax, shape, elevated = true)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = stringResource(R.string.sound_effects_eq_tuner),
-                style = MaterialTheme.typography.titleSmall,
-                color = ax.text,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = stringResource(R.string.sound_effects_eq_tuner_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = ax.secondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            RoundIconButton(
-                icon = Icons.Rounded.ChevronLeft,
-                enabled = enabled && index > 0,
-                onClick = { haptic(); onSelectBand(index - 1) },
-            )
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
-                    text = "${stringResource(R.string.sound_effects_eq_band, index + 1)} · " +
-                        "${BAND_LABELS.getOrElse(index) { "" }} Hz",
-                    style = MaterialTheme.typography.labelMedium,
+                    text = stringResource(R.string.sound_effects_eq_tuner),
+                    fontSize = 13.sp,
+                    color = ax.text,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    text = stringResource(R.string.sound_effects_eq_tuner_desc),
+                    fontSize = 10.sp,
                     color = ax.secondary,
                     maxLines = 1,
-                )
-                Text(
-                    text = formatDb(db),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = dBColor(db),
-                    fontWeight = FontWeight.Bold,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            RoundIconButton(
-                icon = Icons.Rounded.ChevronRight,
-                enabled = enabled && index < gains.lastIndex,
-                onClick = { haptic(); onSelectBand(index + 1) },
-            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                RoundIconButton(
+                    icon = Icons.Rounded.ChevronLeft,
+                    enabled = enabled && index > 0,
+                    onClick = { haptic(); onSelectBand(index - 1) },
+                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(0.dp),
+                ) {
+                    Text(
+                        text = "${stringResource(R.string.sound_effects_eq_band, index + 1)}: " +
+                            "${BAND_LABELS.getOrElse(index) { "" }} Hz",
+                        fontSize = 9.sp,
+                        color = ax.secondary,
+                        maxLines = 1,
+                    )
+                    Text(
+                        text = formatDb(db),
+                        fontSize = 24.sp,
+                        lineHeight = 26.sp,
+                        color = dBColor(db),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                RoundIconButton(
+                    icon = Icons.Rounded.ChevronRight,
+                    enabled = enabled && index < gains.lastIndex,
+                    onClick = { haptic(); onSelectBand(index + 1) },
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                TunerButton(
+                    modifier = Modifier.weight(1f),
+                    label = stringResource(R.string.sound_effects_eq_decrement),
+                    enabled = enabled && db > -range,
+                    onClick = { haptic(); onBandChange(index, db - 1) },
+                )
+                TunerButton(
+                    modifier = Modifier.weight(1f),
+                    label = stringResource(R.string.sound_effects_eq_reset_band),
+                    enabled = enabled && db != 0,
+                    onClick = { haptic(); onBandChange(index, 0) },
+                )
+                TunerButton(
+                    modifier = Modifier.weight(1f),
+                    label = stringResource(R.string.sound_effects_eq_increment),
+                    enabled = enabled && db < range,
+                    onClick = { haptic(); onBandChange(index, db + 1) },
+                )
+            }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            TunerButton(
-                modifier = Modifier.weight(1f),
-                label = stringResource(R.string.sound_effects_eq_decrement),
-                enabled = enabled && db > -range,
-                onClick = { haptic(); onBandChange(index, db - 1) },
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(100.dp)
+                .background(ax.outline.copy(alpha = 0.7f)),
+        )
+
+        ResetButton(
+            enabled = enabled && gains.any { it != 0 },
+            onClick = { haptic(); onResetAll() },
+        )
+    }
+}
+
+@Composable
+private fun ResetButton(enabled: Boolean, onClick: () -> Unit) {
+    val ax = LocalAudioSpherePalette.current
+    Row(
+        modifier = Modifier
+            .width(84.dp)
+            .height(36.dp)
+            .clip(CircleShape)
+            .background(
+                Brush.linearGradient(listOf(Color(0xFF0A3448), Color(0xFF07202F))),
             )
-            TunerButton(
-                modifier = Modifier.weight(1f),
-                label = stringResource(R.string.sound_effects_eq_reset_band),
-                enabled = enabled && db != 0,
-                onClick = { haptic(); onBandChange(index, 0) },
+            .border(
+                1.dp,
+                ax.primary.copy(alpha = if (enabled) 0.65f else 0.25f),
+                CircleShape,
             )
-            TunerButton(
-                modifier = Modifier.weight(1f),
-                label = stringResource(R.string.sound_effects_eq_increment),
-                enabled = enabled && db < range,
-                onClick = { haptic(); onBandChange(index, db + 1) },
-            )
-        }
+            .clickable(enabled = enabled) { onClick() }
+            .alpha(if (enabled) 1f else 0.45f)
+            .padding(horizontal = 6.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Refresh,
+            contentDescription = null,
+            modifier = Modifier.size(13.dp),
+            tint = ax.primary,
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = stringResource(R.string.sound_effects_eq_reset),
+            fontSize = 10.sp,
+            color = ax.primary,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+        )
     }
 }
 
@@ -1734,7 +1926,7 @@ private fun RoundIconButton(
     val ax = LocalAudioSpherePalette.current
     Box(
         modifier = Modifier
-            .size(42.dp)
+            .size(34.dp)
             .clip(CircleShape)
             .background(ax.glass)
             .border(1.dp, ax.outline, CircleShape)
@@ -1745,7 +1937,7 @@ private fun RoundIconButton(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(18.dp),
             tint = if (enabled) ax.primary else ax.secondary,
         )
     }
@@ -1759,20 +1951,21 @@ private fun TunerButton(
     onClick: () -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = modifier
-            .height(46.dp)
+            .height(36.dp)
             .clip(shape)
             .background(if (enabled) ax.glass else ax.glass.copy(alpha = 0.5f))
             .border(1.dp, ax.outline, shape)
             .clickable(enabled = enabled) { onClick() }
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium,
+            fontSize = 10.sp,
+            lineHeight = 11.sp,
             color = if (enabled) ax.text else ax.secondary.copy(alpha = 0.55f),
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
@@ -1792,14 +1985,23 @@ private fun EnhancementsCard(
     onSpeakerBoost: (Boolean) -> Unit,
     onSpatial: (Boolean) -> Unit,
     onVolumeLeveler: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(22.dp)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .glass(ax, shape),
     ) {
+        Text(
+            text = stringResource(R.string.sound_effects_section_extra).uppercase(),
+            color = ax.text.copy(alpha = 0.86f),
+            fontSize = 10.sp,
+            letterSpacing = 1.8.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 18.dp, top = 14.dp, bottom = 2.dp),
+        )
         SwitchRow(
             title = stringResource(R.string.sound_effects_boost_title),
             summary = stringResource(R.string.sound_effects_boost_summary),
@@ -1836,10 +2038,10 @@ private fun RowDivider() {
     val ax = LocalAudioSpherePalette.current
     Box(
         modifier = Modifier
-            .padding(horizontal = 18.dp)
+            .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .height(1.dp)
-            .background(ax.outline.copy(alpha = 0.7f)),
+            .background(ax.outline.copy(alpha = 0.6f)),
     )
 }
 
@@ -1853,47 +2055,51 @@ private fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     val ax = LocalAudioSpherePalette.current
-    val iconTint by animateColorAsState(
-        targetValue = if (checked) ax.primary else ax.secondary,
-        animationSpec = tween(200),
-        label = "switch-row-icon",
-    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .alpha(if (enabled) 1f else 0.5f)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(ax.glassElevated),
+                .size(36.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            ax.primary.copy(alpha = 0.22f),
+                            ax.primary.copy(alpha = 0.06f),
+                        ),
+                    ),
+                )
+                .border(1.dp, ax.primary.copy(alpha = 0.35f), RoundedCornerShape(11.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                tint = iconTint,
+                modifier = Modifier.size(20.dp),
+                tint = ax.primary,
             )
         }
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
+                fontSize = 13.sp,
                 color = ax.text,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
                 text = summary,
-                style = MaterialTheme.typography.bodySmall,
+                fontSize = 10.sp,
+                lineHeight = 13.sp,
                 color = ax.secondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -1921,20 +2127,20 @@ private fun AxSwitch(
     )
     val trackEnd by animateColorAsState(
         targetValue = when {
-            checked && enabled -> ax.accent
-            checked -> ax.accent.copy(alpha = 0.45f)
+            checked && enabled -> Color(0xFF0395B5)
+            checked -> Color(0xFF0395B5).copy(alpha = 0.45f)
             else -> ax.outline
         },
         animationSpec = tween(180),
         label = "trackEnd",
     )
     val thumb by animateColorAsState(
-        targetValue = if (checked) ax.background else ax.secondary,
+        targetValue = if (checked) ax.background else Color(0xFF8A97AB),
         animationSpec = tween(180),
         label = "thumb",
     )
     val thumbX by animateDpAsState(
-        targetValue = if (checked) 24.dp else 2.dp,
+        targetValue = if (checked) 23.dp else 3.dp,
         animationSpec = tween(180),
         label = "thumbX",
     )
@@ -1945,8 +2151,8 @@ private fun AxSwitch(
     }
     Box(
         modifier = Modifier
-            .width(48.dp)
-            .height(28.dp)
+            .width(46.dp)
+            .height(26.dp)
             .clip(CircleShape)
             .background(
                 Brush.horizontalGradient(
@@ -1960,7 +2166,7 @@ private fun AxSwitch(
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .offset(x = thumbX)
-                .size(22.dp)
+                .size(20.dp)
                 .clip(CircleShape)
                 .background(thumb),
         )
@@ -2017,22 +2223,22 @@ private fun SignaturePanel(active: Boolean, mode: AudioSphereMode, gains: IntArr
             .fillMaxWidth()
             .padding(top = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         AuraOrb(
-            modifier = Modifier.size(104.dp),
+            modifier = Modifier.size(108.dp),
             active = active,
             gains = sig,
         )
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             Text(
                 text = stringResource(R.string.sound_effects_signature_title).uppercase(),
                 color = if (active) ax.primary else ax.secondary,
                 fontSize = 10.sp,
-                letterSpacing = 1.8.sp,
+                letterSpacing = 1.7.sp,
                 fontWeight = FontWeight.Bold,
             )
             SignatureMeter(stringResource(R.string.sound_effects_signature_bass), bass, active)
@@ -2051,7 +2257,7 @@ private fun SignatureMeter(label: String, target: Float, active: Boolean) {
         animationSpec = tween(450),
         label = "signature-meter",
     )
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -2059,15 +2265,15 @@ private fun SignatureMeter(label: String, target: Float, active: Boolean) {
             Text(
                 text = label,
                 color = ax.secondary,
-                fontSize = 11.sp,
+                fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 text = "${(animated * 100).roundToInt()}%",
                 color = if (active) ax.text else ax.secondary.copy(alpha = 0.6f),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
             )
         }
         Box(
@@ -2104,7 +2310,7 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        ax.primary.copy(alpha = 0.20f),
+                        ax.primary.copy(alpha = 0.18f),
                         ax.accent.copy(alpha = 0.10f),
                         Color.Transparent,
                     ),
@@ -2116,32 +2322,35 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
             )
         }
 
+        // Outer ring with glowing satellites, like the reference radar chart.
         drawCircle(
-            color = if (active) ax.primary.copy(alpha = 0.22f) else ax.outline,
+            color = if (active) ax.primary.copy(alpha = 0.30f) else ax.outline,
             radius = outerR,
             center = center,
-            style = Stroke(width = 1.dp.toPx()),
+            style = Stroke(width = 1.1.dp.toPx()),
         )
-        drawCircle(
-            color = startColor.copy(alpha = if (active) 0.9f else 0.45f),
-            radius = 3.dp.toPx(),
-            center = Offset(
-                center.x + outerR * cos(-Math.PI.toFloat() / 3f),
-                center.y + outerR * sin(-Math.PI.toFloat() / 3f),
-            ),
-        )
-        drawCircle(
-            color = endColor,
-            radius = 2.dp.toPx(),
-            center = Offset(
-                center.x + outerR * cos(2.4f),
-                center.y + outerR * sin(2.4f),
-            ),
-        )
+        val dotCount = 12
+        for (i in 0 until dotCount) {
+            val angle = (-Math.PI / 2.0 + 2.0 * Math.PI * i / dotCount).toFloat()
+            val dot = Offset(
+                center.x + outerR * cos(angle),
+                center.y + outerR * sin(angle),
+            )
+            val accentDot = i % 3 == 0
+            drawCircle(
+                color = when {
+                    !active -> ax.outline
+                    accentDot -> ax.accent.copy(alpha = 0.95f)
+                    else -> ax.primary.copy(alpha = if (i % 2 == 0) 0.90f else 0.55f)
+                },
+                radius = (if (accentDot) 2.1.dp else 1.5.dp).toPx(),
+                center = dot,
+            )
+        }
 
         val count = gains.size.coerceAtLeast(3)
-        val baseR = size.minDimension * 0.27f
-        val amp = size.minDimension * 0.13f
+        val baseR = size.minDimension * 0.25f
+        val amp = size.minDimension * 0.12f
         val points = List(count) { index ->
             val angle = (-Math.PI / 2.0 + 2.0 * Math.PI * index / count).toFloat()
             val norm = (gains.getOrElse(index) { 0 } / AudioSphereController.EQ_RANGE_DB.toFloat())
@@ -2164,11 +2373,26 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
         }
         path.close()
 
+        if (active) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        ax.accent.copy(alpha = 0.22f),
+                        ax.primary.copy(alpha = 0.10f),
+                        Color.Transparent,
+                    ),
+                    center = center,
+                    radius = baseR * 1.5f,
+                ),
+                radius = baseR * 1.5f,
+                center = center,
+            )
+        }
         drawPath(
             path = path,
             brush = Brush.linearGradient(
                 colors = listOf(
-                    startColor.copy(alpha = if (active) 0.34f else 0.10f),
+                    startColor.copy(alpha = if (active) 0.32f else 0.10f),
                     endColor.copy(alpha = if (active) 0.26f else 0.07f),
                 ),
                 start = Offset(center.x - baseR, center.y - baseR),
@@ -2189,10 +2413,10 @@ private fun AuraOrb(modifier: Modifier = Modifier, active: Boolean, gains: IntAr
             ),
         )
         points.forEach { p ->
-            drawCircle(color = ax.surface, radius = 3.2.dp.toPx(), center = p)
+            drawCircle(color = ax.surface, radius = 3.0.dp.toPx(), center = p)
             drawCircle(
                 color = if (active) ax.primary else ax.secondary.copy(alpha = 0.7f),
-                radius = 1.7.dp.toPx(),
+                radius = 1.6.dp.toPx(),
                 center = p,
             )
         }

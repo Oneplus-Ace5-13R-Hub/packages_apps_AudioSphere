@@ -37,11 +37,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import org.lineageos.audiosphere.R
 
-/** Height / width aspect ratio of the AudioSphere banner artwork (1600 x 639). */
-private const val BANNER_ASPECT = 639f / 1600f
+/** Height / width aspect ratio of the AudioSphere HQ banner artwork (1600 x 495). */
+private const val BANNER_ASPECT = 495f / 1600f
 
-/** 22 units on a 358-wide banner. */
-private const val CORNER = 22f / 358f
+/** 20 units on a 640-wide banner. */
+private const val CORNER = 20f / 640f
 
 private val CARD_EDGE = Color.White.copy(alpha = 0.06f)
 private val BACK_SCRIM = Color.Black.copy(alpha = 0.3f)
@@ -94,27 +94,22 @@ fun AudioSphereBanner(
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Fit,
             )
+            // The back arrow is part of the banner artwork; keep a transparent
+            // touch target over it so the screen remains navigable.
             Surface(
                 onClick = onBack,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(start = BACK_START, top = BACK_TOP)
-                    .size(BACK_SIZE),
+                    .padding(start = 4.dp, top = 4.dp)
+                    .size(42.dp),
                 shape = CircleShape,
-                color = BACK_SCRIM,
+                color = Color.Transparent,
                 contentColor = Color.White,
-                border = BorderStroke(1.dp, BACK_EDGE),
             ) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                        modifier = Modifier.size(BACK_ICON),
-                    )
-                }
+                ) {}
             }
         }
     }

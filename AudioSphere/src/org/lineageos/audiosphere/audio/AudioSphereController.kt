@@ -129,7 +129,7 @@ class AudioSphereController private constructor(private val context: Context) {
         AudioSphereState(
             available = available,
             enabled = prefs.getBoolean(KEY_ENABLED, true),
-            mode = AudioSphereMode.of(prefs.getInt(KEY_MODE, AudioSphereMode.SMART.category)),
+            mode = AudioSphereMode.of(prefs.getInt(KEY_MODE, AudioSphereMode.CUSTOM.category)),
             headphones = false,
             bluetooth = false,
             preset = preset(),
@@ -204,34 +204,52 @@ class AudioSphereController private constructor(private val context: Context) {
         prefs.edit().putBoolean(KEY_DOLBY_VOLUME_LEVELER, enabled).apply()
         _state.value = _state.value.copy(dolbyVolumeLeveler = enabled)
         if (dolbyEffect == null) {
-            dolbyEffect = DolbyEffect(100)
+            dolbyEffect = DolbyEffect(PRIORITY)
         }
         push()
     }
 
     fun setPreset(preset: AudioSpherePreset) {
         val s = _state.value
-        prefs.edit().putInt(KEY_PRESET, preset.type).apply()
-        _state.value = s.copy(preset = preset, gains = gains())
-        pushEq()
+        prefs.edit()
+            .putInt(KEY_PRESET, preset.type)
+            .putInt(KEY_MODE, AudioSphereMode.CUSTOM.category)
+            .apply()
+        _state.value = s.copy(
+            preset = preset,
+            gains = gains(),
+            mode = AudioSphereMode.CUSTOM,
+        )
+        detect(userTriggered = true)
     }
 
     fun setBand(band: Int, db: Int) {
         val s = _state.value
         val value = db.coerceIn(-EQ_RANGE_DB, EQ_RANGE_DB)
-        if (s.preset == AudioSpherePreset.CUSTOM && s.gains[band] == value) return
+        if (s.preset == AudioSpherePreset.CUSTOM &&
+            s.mode == AudioSphereMode.CUSTOM &&
+            s.gains[band] == value
+        ) return
         val gains = s.gains.copyOf().also { it[band] = value }
         saveCustom(gains)
-        _state.value = s.copy(preset = AudioSpherePreset.CUSTOM, gains = gains)
-        pushEq()
+        _state.value = s.copy(
+            preset = AudioSpherePreset.CUSTOM,
+            gains = gains,
+            mode = AudioSphereMode.CUSTOM,
+        )
+        detect(userTriggered = true)
     }
 
     fun resetCustom() {
         val s = _state.value
         val gains = IntArray(BANDS)
         saveCustom(gains)
-        _state.value = s.copy(preset = AudioSpherePreset.CUSTOM, gains = gains)
-        pushEq()
+        _state.value = s.copy(
+            preset = AudioSpherePreset.CUSTOM,
+            gains = gains,
+            mode = AudioSphereMode.CUSTOM,
+        )
+        detect(userTriggered = true)
     }
 
     fun isSpeakerSpatialAvailable(): Boolean = try {
@@ -304,6 +322,7 @@ class AudioSphereController private constructor(private val context: Context) {
         prefs.edit()
             .putString(KEY_EQ, gains.joinToString(","))
             .putInt(KEY_PRESET, AudioSpherePreset.CUSTOM.type)
+            .putInt(KEY_MODE, AudioSphereMode.CUSTOM.category)
             .apply()
     }
 
@@ -470,7 +489,18 @@ class AudioSphereController private constructor(private val context: Context) {
             if (dolbyEffect == null && s.dolbyVolumeLeveler) {
                 dolbyEffect = DolbyEffect(PRIORITY)
             }
-            dolbyEffect?.setVolumeLeveler(on && s.dolbyVolumeLeveler, 0)
+            // Map AudioSphere profile to Dolby profile
+            val dolbyProfile = when (s.profile) {
+                AudioSphereApps.PROFILE_MUSIC -> DolbyEffect.PROFILE_MUSIC_CONST
+                AudioSphereApps.PROFILE_MOVIE -> DolbyEffect.PROFILE_MOVIE_CONST
+                AudioSphereApps.PROFILE_MOVIE_PORTRAIT -> DolbyEffect.PROFILE_MOVIE_CONST
+                AudioSphereApps.PROFILE_GAME1 -> DolbyEffect.PROFILE_GAME1_CONST
+                AudioSphereApps.PROFILE_GAME2 -> DolbyEffect.PROFILE_GAME2_CONST
+                AudioSphereApps.PROFILE_VOICE -> DolbyEffect.PROFILE_VOICE_CONST
+                AudioSphereApps.PROFILE_SHORT_VIDEO -> DolbyEffect.PROFILE_GAME2_CONST
+                else -> DolbyEffect.PROFILE_COMMON_CONST
+            }
+            dolbyEffect?.setVolumeLeveler(on && s.dolbyVolumeLeveler, dolbyProfile)
             if (on) {
                 e.setVolumeIndex(volumeIndex())
                 e.setProfile(internalProfile(s.profile))
