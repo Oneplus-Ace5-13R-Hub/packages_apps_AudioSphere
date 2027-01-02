@@ -1884,14 +1884,22 @@ private fun SliderBank(
                         val knobY = centerY - normalized * (trackH / 2f)
                         val isSelected = band == selected
 
+                        val trackAlpha = if (isSelected) 0.38f else 0.22f
                         drawRoundRect(
-                            color = ax.outline.copy(alpha = if (isSelected) 0.9f else 0.55f),
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    ax.accent.copy(alpha = trackAlpha),
+                                    ax.primary.copy(alpha = trackAlpha),
+                                ),
+                                startY = trackTop,
+                                endY = trackBottom,
+                            ),
                             topLeft = Offset(cx - trackW / 2f, trackTop),
                             size = Size(trackW, trackH),
                             cornerRadius = CornerRadius(trackW / 2f, trackW / 2f),
                         )
                         drawLine(
-                            color = ax.secondary.copy(alpha = 0.35f),
+                            color = ax.highlight,
                             start = Offset(cx - 6.dp.toPx(), centerY),
                             end = Offset(cx + 6.dp.toPx(), centerY),
                             strokeWidth = 1f,
