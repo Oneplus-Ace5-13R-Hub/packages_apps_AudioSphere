@@ -140,8 +140,8 @@ public class DolbyEffect {
             idx = putIntLE(queryBuf, idx, PARAM_VOLUME_LEVELER_ENABLE);
 
             byte[] resultBuf = new byte[4];
-            int result = effect.getParameter(EFFECT_PARAM_CPDP_VALUES, queryBuf, resultBuf);
-            if (result == 0) {
+            int result = effect.getParameter(queryBuf, resultBuf);
+            if (result >= resultBuf.length) {
                 int value = ByteBuffer.wrap(resultBuf).order(ByteOrder.LITTLE_ENDIAN).getInt();
                 return value == 1;
             } else {
