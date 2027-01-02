@@ -2432,8 +2432,8 @@ private fun AxSwitch(
     )
     val trackEnd by animateColorAsState(
         targetValue = when {
-            checked && enabled -> Color(0xFF0395B5)
-            checked -> Color(0xFF0395B5).copy(alpha = 0.45f)
+            checked && enabled -> ax.accent
+            checked -> ax.accent.copy(alpha = 0.45f)
             else -> ax.outline
         },
         animationSpec = tween(180),
@@ -2460,16 +2460,16 @@ private fun AxSwitch(
             .height(26.dp)
             .clip(CircleShape)
             .background(
-                Brush.verticalGradient(
+                Brush.horizontalGradient(
                     colors = listOf(trackStart, trackEnd),
                 ),
             )
             .border(
                 1.dp,
-                Brush.verticalGradient(
+                Brush.horizontalGradient(
                     colors = listOf(
                         Color.White.copy(alpha = 0.45f),
-                        ax.outline.copy(alpha = 0.65f),
+                        if (checked && enabled) ax.accent.copy(alpha = 0.55f) else ax.outline.copy(alpha = 0.65f),
                     ),
                 ),
                 CircleShape,
